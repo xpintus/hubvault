@@ -4,7 +4,7 @@ import { createContext,ReactNode,useCallback,useContext,useEffect,useRef,useStat
 import { confirm } from './confirm';
 import { setActiveUserId } from './offline/db';
 import { getQueueCount } from './offline/syncQueue';
-import { supabase } from './supabase';
+import { supabase, SUPABASE_ANON_KEY, SUPABASE_URL } from './supabase';
 
 interface AuthContextValue {
   session: Session | null;
@@ -12,6 +12,7 @@ interface AuthContextValue {
   profile: Profile | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null; needsLicense?: boolean }>;
+  signUp: (name: string, email: string, password: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
   checkLicenseExpired: () => Promise<boolean>;
@@ -163,6 +164,48 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: null };
   }, [fetchProfile]);
 
+  const signUp = useCallback(async (name: string, email: string, password: string) => {
+    setLoading(true);
+    try {
+      const response = await fetch(`${SUPABASE_URL}/functions/v1/manage-user?action=register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          password,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        setLoading(false);
+        return { error: result.error || `Registration failed (${response.status})` };
+      }
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
+      if (error) {
+        setLoading(false);
+        return { error: error.message };
+      }
+      if (data.session) {
+        setSession(data.session);
+        setActiveUserId(data.session.user.id);
+        await fetchProfile(data.session.user.id);
+      }
+      setLoading(false);
+      return { error: null };
+    } catch (err) {
+      setLoading(false);
+      return { error: err instanceof Error ? err.message : 'Registration failed' };
+    }
+  }, [fetchProfile]);
+
   const signOut = useCallback(async () => {
     const uid = session?.user?.id;
     if (uid) {
@@ -193,7 +236,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [profile]);
 
   return (
-    <AuthContext.Provider value={{ session, user: session?.user ?? null, profile, loading, signIn, signOut, refreshProfile, checkLicenseExpired }}>
+    <AuthContext.Provider value={{ session, user: session?.user ?? null, profile, loading, signIn, signOut, refreshProfile, checkLicenseExpired, signUp }}>
       {children}
     </AuthContext.Provider>
   );

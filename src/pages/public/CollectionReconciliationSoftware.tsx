@@ -2,7 +2,7 @@ import SEO from '@/components/SEO';
 import { ArrowRight,BarChart3,BookOpen,Building2,CalendarCheck,CheckCircle2,CloudOff,FileSpreadsheet,Landmark,LockKeyhole,RefreshCcw,ShieldCheck,Sparkles,Users,WalletCards } from 'lucide-react';
 
 const PAGE_URL='https://www.hubvault.in/collection-reconciliation-software';
-const START_FREE_URL='/#/login';
+const START_FREE_URL='/#/trial-signup';
 const DESCRIPTION='HubVault is collection reconciliation software for logistics and delivery businesses. Track COD cash, online collections, employee dues, recovery, deposits and daily closing across multiple hubs.';
 const FAQS=[
   {question:'What is collection reconciliation software?',answer:'Collection reconciliation software compares expected COD and online collections with cash received, deposits, dues and recovery records so teams can identify matched amounts, shortages and excess.'},
@@ -12,7 +12,7 @@ const FAQS=[
   {question:'How do I start using HubVault?',answer:'Select Get Started Free, create your Hub Admin account at zero cost, then configure your hubs and begin reconciliation immediately.'},
 ];
 const STRUCTURED_DATA=[
-  {'@context':'https://schema.org','@type':'SoftwareApplication',name:'HubVault Collection Reconciliation Software',url:PAGE_URL,applicationCategory:'BusinessApplication',applicationSubCategory:'Collection Reconciliation and Logistics Software',operatingSystem:'Web',description:DESCRIPTION,image:'https://www.hubvault.in/og-image-v2.jpg',offers:{'@type':'Offer',url:'https://www.hubvault.in/#/login',price:'0',priceCurrency:'INR',availability:'https://schema.org/InStock'},featureList:['COD and online collection reconciliation','KhataBook ledger','CMS deposition records','Collector-wise daily closing','Dues and recovery tracking','Multi-hub management','Reports and audit history','Offline data synchronization']},
+  {'@context':'https://schema.org','@type':'SoftwareApplication',name:'HubVault Collection Reconciliation Software',url:PAGE_URL,applicationCategory:'BusinessApplication',applicationSubCategory:'Collection Reconciliation and Logistics Software',operatingSystem:'Web',description:DESCRIPTION,image:'https://www.hubvault.in/og-image-v2.jpg',offers:{'@type':'Offer',url:'https://www.hubvault.in/#/trial-signup',price:'0',priceCurrency:'INR',availability:'https://schema.org/InStock'},featureList:['COD and online collection reconciliation','KhataBook ledger','CMS deposition records','Collector-wise daily closing','Dues and recovery tracking','Multi-hub management','Reports and audit history','Offline data synchronization']},
   {'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQS.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))},
 ];
 

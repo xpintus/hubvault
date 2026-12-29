@@ -3,7 +3,7 @@ import { ArrowRight, Banknote, Check, Clipboard, IndianRupee, Printer, RotateCcw
 import { useMemo,useState } from 'react';
 
 const URL='https://www.hubvault.in/tools/cod-reconciliation-calculator';
-const START_FREE_URL='/#/login';
+const START_FREE_URL='/#/trial-signup';
 const DESCRIPTION='Free COD reconciliation calculator for logistics teams. Compare expected COD with cash and online collections, calculate shortage or excess and copy a ready summary.';
 const FAQS=[
   {question:'How is COD variance calculated?',answer:'Cash received and online received are added together, then expected COD is subtracted. A negative result is a shortage and a positive result is an excess.'},

@@ -23,6 +23,7 @@ const FOOTER_LINKS = {
   'Free Tools': [
     { label: 'Cash Denomination Calculator', path: '/tools/cash-calculator' },
     { label: 'COD Reconciliation Calculator', path: '/tools/cod-reconciliation-calculator' },
+    { label: 'Create Account', path: '/trial-signup' },
     { label: 'Sign In', path: '/login' },
   ],
   Company: [
@@ -172,7 +173,7 @@ export default function PublicLayout() {
                 Login
               </Link>
               <Link
-                to="/login"
+                to="/trial-signup"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2.5 text-sm font-semibold transition-all duration-200 shadow-sm active:scale-[0.98]"
               >
                 Get Started
@@ -229,7 +230,7 @@ export default function PublicLayout() {
                   Login
                 </Link>
                 <Link
-                  to="/login"
+                  to="/trial-signup"
                   onClick={() => setMobileOpen(false)}
                   className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2.5 text-sm font-semibold"
                 >

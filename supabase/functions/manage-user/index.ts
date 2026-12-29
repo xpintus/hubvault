@@ -16,6 +16,20 @@ interface CreateUserBody {
   hub_ids?: string[];
 }
 
+interface CreateBuyerBody {
+  name: string;
+  email: string;
+  password: string;
+  phone: string;
+  company?: string;
+  hub_name?: string;
+  hub_code?: string;
+  hub_location?: string;
+  logistics_company?: string;
+  referral_code?: string;
+  plan_type?: "lifetime" | "monthly";
+}
+
 interface ResetPasswordBody {
   user_id: string;
   new_password: string;
@@ -48,16 +62,239 @@ Deno.serve(async (req: Request) => {
   const url = new URL(req.url);
   const action = url.searchParams.get("action") || "create";
 
-  // Public signup & trial endpoints are permanently disabled.
+  // Trial endpoints remain disabled.
   if (
     action === "create-trial-public" ||
-    action === "create-buyer" ||
     action === "create-trial" ||
-    action === "approve-trial" ||
-    action === "signup" ||
-    action === "register"
+    action === "approve-trial"
   ) {
-    return jsonError(403, "Public signup and trial accounts are disabled. Please contact your administrator.");
+    return jsonError(403, "Trial accounts have been removed.");
+  }
+
+  // Public action: direct account registration (hub_admin, no trial, no expiry)
+  if (action === "register") {
+    if (req.method !== "POST") return jsonError(405, "Method not allowed");
+
+    const adminClient = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+
+    try {
+      const body = await req.json() as { name?: string; email?: string; password?: string };
+      const name = body.name?.trim() || "";
+      const email = body.email?.trim() || "";
+      const password = body.password || "";
+
+      if (name.length < 2) return jsonError(400, "Name must be at least 2 characters");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return jsonError(400, "Invalid email address");
+      if (password.length < 6) return jsonError(400, "Password must be at least 6 characters");
+
+      const { data: existing } = await adminClient
+        .from("profiles")
+        .select("id")
+        .eq("email", email)
+        .maybeSingle();
+      if (existing) return jsonError(409, "An account with this email already exists");
+
+      const { data: newUser, error: createErr } = await adminClient.auth.admin.createUser({
+        email,
+        password,
+        email_confirm: true,
+        user_metadata: {
+          name,
+          role: "hub_admin",
+          can_create_hub: true,
+        },
+      });
+      if (createErr || !newUser.user) {
+        return jsonError(400, createErr?.message || "Failed to create account");
+      }
+
+      const newUserId = newUser.user.id;
+      await adminClient.from("profiles").upsert({
+        id: newUserId,
+        name,
+        email,
+        role: "hub_admin",
+        hub_id: null,
+        can_create_hub: true,
+        is_approved: true,
+        license_status: "activated",
+        license_activated_at: new Date().toISOString(),
+        license_expires_at: null,
+        plan_type: "lifetime",
+        subscription_status: "active",
+        subscription_expires_at: null,
+      }, { onConflict: "id" });
+
+      await adminClient.from("audit_logs").insert({
+        action: "buyer_account_created",
+        performed_by: null,
+        target_user_id: newUserId,
+        details: `Direct account registration: ${name} (${email})`,
+      });
+
+      return jsonResponse(200, { user_id: newUserId, message: "Account created" });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Unknown error";
+      return jsonError(500, msg);
+    }
+  }
+
+  // Public action: create buyer (hub_admin) without authentication (RESTORED)
+  if (action === "create-buyer") {
+    if (req.method !== "POST") return jsonError(405, "Method not allowed");
+
+    const adminClient = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+
+    try {
+      const body = await req.json() as CreateBuyerBody;
+
+      if (!body.name || !body.email || !body.password || !body.phone || !body.hub_name || !body.hub_code) {
+        return jsonError(400, "Name, email, password, phone, hub name, and hub code are required");
+      }
+      const logisticsCompany = body.logistics_company?.trim() || body.company?.trim() || "Other";
+      if (body.name.trim().length < 2) {
+        return jsonError(400, "Name must be at least 2 characters");
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) {
+        return jsonError(400, "Invalid email address");
+      }
+      if (body.password.length < 6) {
+        return jsonError(400, "Password must be at least 6 characters");
+      }
+      if (!/^[+]?[\d\s()-]{7,15}$/.test(body.phone.trim())) {
+        return jsonError(400, "Please enter a valid phone number");
+      }
+
+      const requestedHubCode = body.hub_code.trim().toUpperCase();
+      if (!/^[A-Z0-9-]{3,16}$/.test(requestedHubCode)) {
+        return jsonError(400, "Hub code must contain 3–16 letters, numbers, or hyphens");
+      }
+
+      const { data: existing } = await adminClient
+        .from("profiles")
+        .select("id")
+        .eq("email", body.email.trim())
+        .maybeSingle();
+      if (existing) {
+        return jsonError(409, "An account with this email already exists");
+      }
+
+      const { data: existingHub } = await adminClient
+        .from("hubs")
+        .select("id")
+        .eq("code", requestedHubCode)
+        .maybeSingle();
+      if (existingHub) {
+        return jsonError(409, "This hub code is already in use. Please choose another code");
+      }
+
+      const { data: newUser, error: createErr } = await adminClient.auth.admin.createUser({
+        email: body.email.trim(),
+        password: body.password,
+        email_confirm: true,
+        user_metadata: {
+          name: body.name.trim(),
+          role: "hub_admin",
+          can_create_hub: true,
+        },
+      });
+
+      if (createErr || !newUser.user) {
+        return jsonError(400, createErr?.message || "Failed to create account");
+      }
+
+      const newUserId = newUser.user.id;
+
+      await adminClient.from("profiles").upsert({
+        id: newUserId,
+        name: body.name.trim(),
+        email: body.email.trim(),
+        role: "hub_admin",
+        hub_id: null,
+        can_create_hub: true,
+        phone: body.phone.trim(),
+        company: body.company?.trim() || null,
+        is_approved: true,
+      }, { onConflict: "id" });
+
+      await adminClient.from("audit_logs").insert({
+        action: "buyer_account_created",
+        performed_by: null,
+        target_user_id: newUserId,
+        details: `Workspace signup: ${body.name} (${body.email.trim()})${body.company ? ` — ${body.company.trim()}` : ""}`,
+      });
+
+      await adminClient.from("purchase_requests")
+        .update({ status: "completed", is_read: true })
+        .eq("email", body.email.trim());
+
+      const hubName = body.hub_name.trim();
+      const hubCode = requestedHubCode;
+      const hubLocation = body.hub_location?.trim() || null;
+
+      const { data: newHub, error: hubErr } = await adminClient.from("hubs").insert({
+        name: hubName,
+        code: hubCode,
+        location: hubLocation,
+        logistics_company: logisticsCompany,
+        status: "active",
+        created_by: newUserId,
+      }).select().single();
+
+      if (hubErr || !newHub) {
+        await adminClient.auth.admin.deleteUser(newUserId);
+        const duplicateCode = hubErr?.code === "23505";
+        return jsonError(duplicateCode ? 409 : 500, duplicateCode ? "This hub code is already in use. Please choose another code" : `Account was not created because the hub could not be created: ${hubErr?.message || "Unknown hub error"}`);
+      }
+      const hubId = newHub.id;
+
+      const { error: accessErr } = await adminClient.from("user_hub_access").upsert({
+        user_id: newUserId,
+        hub_id: hubId,
+      }, { onConflict: "user_id,hub_id" });
+      const { error: profileHubErr } = await adminClient.from("profiles").update({ hub_id: hubId }).eq("id", newUserId);
+      if (accessErr || profileHubErr) {
+        await adminClient.from("hubs").delete().eq("id", hubId);
+        await adminClient.auth.admin.deleteUser(newUserId);
+        return jsonError(500, `Account was not created because hub assignment failed: ${accessErr?.message || profileHubErr?.message}`);
+      }
+
+      await adminClient.from("audit_logs").insert({
+        action: "hub_created",
+        performed_by: null,
+        target_user_id: newUserId,
+        target_hub_id: hubId,
+        details: `Auto-created hub "${hubName}" (${hubCode}) for buyer ${body.name}`,
+      });
+
+      await adminClient.from("notifications").insert({
+        user_id: null,
+        type: "buyer_registered",
+        title: "New Hub Workspace Registered",
+        message: `${body.name.trim()} created a HubVault workspace with hub ${hubName} (${hubCode}).`,
+        link: "/hubs",
+        is_read: false,
+        metadata: { user_id: newUserId, hub_id: hubId, email: body.email.trim() },
+      });
+
+      await adminClient.from("profiles").update({
+        license_status: "activated",
+        license_activated_at: new Date().toISOString(),
+        license_expires_at: null,
+        plan_type: "lifetime",
+        subscription_status: "active",
+        subscription_expires_at: null,
+      }).eq("id", newUserId);
+
+      return jsonResponse(200, { user_id: newUserId, hub_id: hubId, message: "Hub Admin account created" });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Unknown error";
+      return jsonError(500, msg);
+    }
   }
 
   const authHeader = req.headers.get("Authorization");

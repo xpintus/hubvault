@@ -28,6 +28,7 @@ import FAQ from '@/pages/public/FAQ';
 import Home from '@/pages/public/Home';
 import Privacy from '@/pages/public/Privacy';
 import Terms from '@/pages/public/Terms';
+import TrialSignup from '@/pages/public/TrialSignup';
 
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
 const Reports = lazy(() => import('@/pages/Reports'));
@@ -118,10 +119,10 @@ export default function App() {
                     <BrowserRouter>
                       <Routes>
                         <Route element={<PublicLayout />}>
-                          <Route path="/buy-hubvault" element={<Navigate to="/login" replace />} />
-                          <Route path="/trial-signup" element={<Navigate to="/login" replace />} />
-                          <Route path="/signup" element={<Navigate to="/login" replace />} />
-                          <Route path="/register" element={<Navigate to="/login" replace />} />
+                          <Route path="/buy-hubvault" element={<Navigate to="/trial-signup" replace />} />
+                          <Route path="/trial-signup" element={<TrialSignup />} />
+                          <Route path="/signup" element={<TrialSignup />} />
+                          <Route path="/register" element={<TrialSignup />} />
                           <Route path="/about" element={<OrganizationPage />} />
                           <Route path="/tools/cash-calculator" element={<CashCalculator />} />
                           <Route path="/tools/cod-reconciliation-calculator" element={<CodReconciliationCalculator />} />
@@ -143,11 +144,11 @@ export default function App() {
                           <Route path="/" element={<Home />} />
                           <Route path="/about" element={<About />} />
                           <Route path="/contact" element={<Contact />} />
-                          <Route path="/trial-signup" element={<Navigate to="/login" replace />} />
-                          <Route path="/signup" element={<Navigate to="/login" replace />} />
-                          <Route path="/register" element={<Navigate to="/login" replace />} />
-                          <Route path="/buy-now" element={<Navigate to="/login" replace />} />
-                          <Route path="/buy-hubvault" element={<Navigate to="/login" replace />} />
+                          <Route path="/trial-signup" element={<TrialSignup />} />
+                          <Route path="/signup" element={<TrialSignup />} />
+                          <Route path="/register" element={<TrialSignup />} />
+                          <Route path="/buy-now" element={<Navigate to="/trial-signup" replace />} />
+                          <Route path="/buy-hubvault" element={<Navigate to="/trial-signup" replace />} />
                           <Route path="/payment" element={<Navigate to="/dashboard" replace />} />
                           <Route path="/faq" element={<FAQ />} />
                           <Route path="/privacy" element={<Privacy />} />

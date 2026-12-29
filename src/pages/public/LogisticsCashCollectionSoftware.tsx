@@ -2,7 +2,7 @@ import SEO from '@/components/SEO';
 import { ArrowRight, Banknote, Building2, CheckCircle2, ClipboardCheck, FileSpreadsheet, History, Landmark, Route, ShieldCheck, Smartphone, UserRoundCheck, UsersRound, WalletCards } from 'lucide-react';
 
 const URL='https://www.hubvault.in/logistics-cash-collection-software';
-const START_FREE_URL='/#/login';
+const START_FREE_URL='/#/trial-signup';
 const DESCRIPTION='Manage collector-wise logistics cash and COD collections with HubVault. Track expected cash, online payments, deposits, shortages, dues, recovery and daily closing.';
 const FAQS=[
   {question:'What is logistics cash collection software?',answer:'It gives logistics teams a collector-wise system to record, reconcile and approve COD cash and online collections from delivery operations.'},
@@ -12,7 +12,7 @@ const FAQS=[
   {question:'Can supervisors verify the daily collection?',answer:'Authorized supervisors can approve or reject collector closings, while approved records remain locked and auditable.'},
 ];
 const STRUCTURED_DATA=[
-  {'@context':'https://schema.org','@type':'SoftwareApplication',name:'HubVault Logistics Cash Collection Software',url:URL,applicationCategory:'BusinessApplication',operatingSystem:'Web',description:DESCRIPTION,image:'https://www.hubvault.in/og-image-v2.jpg',offers:{'@type':'Offer',url:'https://www.hubvault.in/#/login',price:'0',priceCurrency:'INR',availability:'https://schema.org/InStock'},featureList:['Collector-wise cash collection','Cash and online COD tracking','Expected versus actual reconciliation','CMS deposit records','Shortage and excess calculation','Employee dues and recovery','Supervisor-approved daily closing','Excel and PDF reporting']},
+  {'@context':'https://schema.org','@type':'SoftwareApplication',name:'HubVault Logistics Cash Collection Software',url:URL,applicationCategory:'BusinessApplication',operatingSystem:'Web',description:DESCRIPTION,image:'https://www.hubvault.in/og-image-v2.jpg',offers:{'@type':'Offer',url:'https://www.hubvault.in/#/trial-signup',price:'0',priceCurrency:'INR',availability:'https://schema.org/InStock'},featureList:['Collector-wise cash collection','Cash and online COD tracking','Expected versus actual reconciliation','CMS deposit records','Shortage and excess calculation','Employee dues and recovery','Supervisor-approved daily closing','Excel and PDF reporting']},
   {'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQS.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))},
 ];
 const FLOW=[

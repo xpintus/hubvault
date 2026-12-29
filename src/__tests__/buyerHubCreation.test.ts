@@ -2,31 +2,44 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-describe('public signup and trial removal safeguards', () => {
-  it('blocks all public signup and trial actions in manage-user edge function', () => {
+describe('registration restored with direct hub_admin access while trials stay removed', () => {
+  it('keeps public registration page and create-buyer API working with explicit hub code', () => {
+    const page = readFileSync(resolve('src/pages/public/TrialSignup.tsx'), 'utf8');
+    expect(page).toContain("hub_code: ''");
+    expect(page).toContain('hub_code: form.hub_code.trim().toUpperCase()');
+    expect(page).toContain('Hub Code');
+
     const fn = readFileSync(resolve('supabase/functions/manage-user/index.ts'), 'utf8');
-    expect(fn).toContain('action === "create-trial-public"');
     expect(fn).toContain('action === "create-buyer"');
-    expect(fn).toContain('action === "create-trial"');
-    expect(fn).toContain('action === "approve-trial"');
-    expect(fn).toContain('return jsonError(403, "Public signup and trial accounts are disabled.');
-    expect(fn).toContain('created_by_admin: true');
+    expect(fn).toContain('.eq("code", requestedHubCode)');
+    expect(fn).toContain('if (hubErr || !newHub)');
+    expect(fn).toContain('await adminClient.auth.admin.deleteUser(newUserId)');
   });
 
-  it('redirects legacy signup and trial routes to /login and removes self-signup from Login', () => {
-    const app = readFileSync(resolve('src/App.tsx'), 'utf8');
-    const login = readFileSync(resolve('src/pages/Login.tsx'), 'utf8');
+  it('grants direct hub_admin access with no expiry on login signup registration', () => {
+    const fn = readFileSync(resolve('supabase/functions/manage-user/index.ts'), 'utf8');
     const auth = readFileSync(resolve('src/lib/auth.tsx'), 'utf8');
+    expect(fn).toContain('action === "register"');
+    expect(fn).toContain('license_status: "activated"');
+    expect(fn).toContain('subscription_status: "active"');
+    expect(auth).toContain('manage-user?action=register');
+    expect(auth).not.toContain("role: 'guest'");
+  });
 
-    expect(app).toContain('path="/trial-signup" element={<Navigate to="/login" replace />}');
-    expect(app).toContain('path="/signup" element={<Navigate to="/login" replace />}');
-    expect(app).toContain('path="/register" element={<Navigate to="/login" replace />}');
-    expect(app).toContain('path="/trial-users" element={<Navigate to="/dashboard" replace />}');
-    expect(login).not.toContain('Create Account');
-    expect(login).not.toContain('handleSignUp');
-    expect(auth).not.toContain('supabase.auth.signUp');
+  it('blocks trial endpoints and legacy trial_user, guest, and expired logins', () => {
+    const fn = readFileSync(resolve('supabase/functions/manage-user/index.ts'), 'utf8');
+    const auth = readFileSync(resolve('src/lib/auth.tsx'), 'utf8');
+    const login = readFileSync(resolve('src/pages/Login.tsx'), 'utf8');
+
+    expect(fn).toContain('action === "create-trial-public"');
+    expect(fn).toContain('action === "create-trial"');
+    expect(fn).toContain('action === "approve-trial"');
+    expect(fn).toContain('return jsonError(403, "Trial accounts have been removed.");');
+
     expect(auth).toContain("prof.role === 'trial_user' || prof.role === 'guest'");
     expect(auth).toContain("prof.license_status === 'expired'");
     expect(auth).toContain("prof.subscription_status === 'expired'");
+    expect(login).toContain('Create Account');
+    expect(login).toContain('handleSignUp');
   });
 });

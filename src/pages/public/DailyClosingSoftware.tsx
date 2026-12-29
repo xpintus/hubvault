@@ -2,7 +2,7 @@ import SEO from '@/components/SEO';
 import { ArrowRight,CalendarCheck,CheckCircle2,ClipboardList,FileCheck2,FileSpreadsheet,History,IndianRupee,LockKeyhole,RefreshCcw,ShieldCheck,UserCheck,Users,WalletCards,XCircle } from 'lucide-react';
 
 const URL='https://www.hubvault.in/daily-closing-software';
-const START_FREE_URL='/#/login';
+const START_FREE_URL='/#/trial-signup';
 const DESCRIPTION='Complete collector-wise daily cash closing with HubVault. Verify expected cash, actual cash and online collections, resolve variance, approve or reject submissions, lock records and generate closing reports.';
 const FAQS=[
   {question:'What is daily closing software?',answer:'Daily closing software verifies expected and actual collections for a selected date, records shortages or excess, captures approval and produces a traceable final closing record.'},
@@ -13,7 +13,7 @@ const FAQS=[
   {question:'Can HubVault generate a final daily closing report?',answer:'Yes. After all required collector entries are verified, the authorized user can complete the day and generate a report showing closing details and who verified the closing.'},
 ];
 const STRUCTURED_DATA=[
-  {'@context':'https://schema.org','@type':'SoftwareApplication',name:'HubVault Daily Closing Software',url:URL,applicationCategory:'BusinessApplication',operatingSystem:'Web',description:DESCRIPTION,image:'https://www.hubvault.in/og-image-v2.jpg',offers:{'@type':'Offer',url:'https://www.hubvault.in/#/login',price:'0',priceCurrency:'INR',availability:'https://schema.org/InStock'},featureList:['Collector-wise daily closing','Cash and online collection verification','Shortage and excess calculation','Supervisor approval and rejection','Admin-controlled reopening','Approved record locking','Audit history','Employee dues matching','Excel and PDF reports','Final verified-by report']},
+  {'@context':'https://schema.org','@type':'SoftwareApplication',name:'HubVault Daily Closing Software',url:URL,applicationCategory:'BusinessApplication',operatingSystem:'Web',description:DESCRIPTION,image:'https://www.hubvault.in/og-image-v2.jpg',offers:{'@type':'Offer',url:'https://www.hubvault.in/#/trial-signup',price:'0',priceCurrency:'INR',availability:'https://schema.org/InStock'},featureList:['Collector-wise daily closing','Cash and online collection verification','Shortage and excess calculation','Supervisor approval and rejection','Admin-controlled reopening','Approved record locking','Audit history','Employee dues matching','Excel and PDF reports','Final verified-by report']},
   {'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQS.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))},
 ];
 const WORKFLOW=[

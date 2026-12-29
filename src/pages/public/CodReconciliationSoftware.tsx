@@ -2,7 +2,7 @@ import SEO from '@/components/SEO';
 import { ArrowRight,CheckCircle2,ClipboardCheck,IndianRupee,Landmark,RefreshCcw,ShieldCheck,Smartphone,Users,WalletCards } from 'lucide-react';
 
 const URL='https://www.hubvault.in/cod-reconciliation-software';
-const START_FREE_URL='/#/login';
+const START_FREE_URL='/#/trial-signup';
 const DESCRIPTION='Reconcile COD cash and online collections with HubVault. Match expected and actual amounts, identify employee shortages, manage dues and recovery, verify deposits and complete daily closing.';
 const FAQS=[
   {question:'What is COD reconciliation?',answer:'COD reconciliation is the process of matching expected cash-on-delivery collections with cash received, online payments, deposits, shortages and recovery records.'},
@@ -12,7 +12,7 @@ const FAQS=[
   {question:'Does HubVault support cash and online COD collection separately?',answer:'Yes. Expected and actual cash are reconciled separately from expected and actual online collections, reducing confusion when payment modes do not match.'},
 ];
 const STRUCTURED_DATA=[
-  {'@context':'https://schema.org','@type':'SoftwareApplication',name:'HubVault COD Reconciliation Software',url:URL,applicationCategory:'BusinessApplication',operatingSystem:'Web',description:DESCRIPTION,image:'https://www.hubvault.in/og-image-v2.jpg',offers:{'@type':'Offer',url:'https://www.hubvault.in/#/login',price:'0',priceCurrency:'INR',availability:'https://schema.org/InStock'},featureList:['Expected versus actual COD matching','Cash and online variance calculation','Employee shortage and dues tracking','Recovery records','CMS deposit records','Supervisor-approved daily closing','Excel and PDF reports']},
+  {'@context':'https://schema.org','@type':'SoftwareApplication',name:'HubVault COD Reconciliation Software',url:URL,applicationCategory:'BusinessApplication',operatingSystem:'Web',description:DESCRIPTION,image:'https://www.hubvault.in/og-image-v2.jpg',offers:{'@type':'Offer',url:'https://www.hubvault.in/#/trial-signup',price:'0',priceCurrency:'INR',availability:'https://schema.org/InStock'},featureList:['Expected versus actual COD matching','Cash and online variance calculation','Employee shortage and dues tracking','Recovery records','CMS deposit records','Supervisor-approved daily closing','Excel and PDF reports']},
   {'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQS.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))},
 ];
 
