@@ -83,14 +83,6 @@ export default function Dashboard() {
   const [dues, setDues] = useState<Due[]>([]);
   const [dailyClosings, setDailyClosings] = useState<DailyClosing[]>([]);
   const [recoveries, setRecoveries] = useState<Recovery[]>([]);
-  const [drsLatest, setDrsLatest] = useState<{
-    total_ofd: number;
-    delivered: number;
-    overall_percent: number;
-    first_attempt_ofd: number;
-    first_attempt_del: number;
-    report_date: string;
-  } | null>(null);
 
   const dateStr = toISODate(date);
   const todayStr = toISODate(new Date());
@@ -217,18 +209,6 @@ export default function Dashboard() {
           return rest;
         });
         await db.recoveries.bulkPut(pureRecs);
-
-        // Read latest DRS snapshot metrics (if any) for operational overview cards
-        let drsQuery = supabase
-          .from('drs_report_history')
-          .select('total_ofd, delivered, overall_percent, first_attempt_ofd, first_attempt_del, report_date')
-          .is('deleted_at', null)
-          .order('report_date', { ascending: false })
-          .order('created_at', { ascending: false })
-          .limit(1);
-        if (effectiveHubId) drsQuery = drsQuery.eq('hub_id', effectiveHubId);
-        const { data: drsRows } = await drsQuery;
-        setDrsLatest(drsRows?.[0] ?? null);
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Failed to load dashboard data';
@@ -658,16 +638,6 @@ export default function Dashboard() {
     { key: 'excess', label: 'Excess', count: counts.excess },
   ];
 
-  const activeFeCount = useMemo(
-    () => collectors.filter((c) => c.status !== 'inactive').length,
-    [collectors],
-  );
-
-  const fadPercentLabel = useMemo(() => {
-    if (!drsLatest || Number(drsLatest.first_attempt_ofd) <= 0) return '—';
-    return `${((Number(drsLatest.first_attempt_del) / Number(drsLatest.first_attempt_ofd)) * 100).toFixed(1)}%`;
-  }, [drsLatest]);
-
   return (
     <ErrorBoundary fallbackTitle="Dashboard Error">
       <div className="space-y-6 max-w-full overflow-x-hidden">
@@ -725,37 +695,10 @@ export default function Dashboard() {
       {/* Loading Skeletons */}
       {loading ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <SkeletonCard key={i} />)}
+          {[0, 1, 2, 3].map((i) => <SkeletonCard key={i} />)}
         </div>
       ) : (
         <div className="space-y-6">
-          {/* Enterprise Operational KPI Grid (8 core metrics) */}
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {[
-              { label: 'Total FEs', value: String(activeFeCount), sub: 'Active executives', icon: Wallet, tone: 'text-[#101D36]' },
-              { label: 'Waybills Assigned', value: drsLatest ? String(drsLatest.total_ofd) : '—', sub: drsLatest ? `DRS: ${drsLatest.report_date}` : 'Upload DRS sheet', icon: Target, tone: 'text-[#101D36]' },
-              { label: 'Delivered Shipments', value: drsLatest ? String(drsLatest.delivered) : '—', sub: drsLatest ? `DRS: ${drsLatest.report_date}` : 'Upload DRS sheet', icon: CheckCircle2, tone: 'text-[#16A36A]' },
-              { label: 'Delivery Percentage', value: drsLatest ? `${Number(drsLatest.overall_percent || 0).toFixed(1)}%` : '—', sub: drsLatest ? 'Overall delivery rate' : 'No DRS snapshot yet', icon: TrendingUp, tone: 'text-[#101D36]' },
-              { label: 'FAD Percentage', value: fadPercentLabel, sub: drsLatest ? 'First-attempt delivery' : 'No DRS snapshot yet', icon: Scale, tone: 'text-[#315B9A]' },
-              { label: 'Cash Collected', value: formatINR(summary.cash), sub: 'Selected date total', icon: Banknote, tone: 'text-[#16A36A]' },
-              { label: 'Online Collection', value: formatINR(summary.online), sub: 'UPI & bank transfers', icon: Smartphone, tone: 'text-[#315B9A]' },
-              { label: 'Outstanding Dues', value: formatINR(outstandingDues), sub: 'Pending across hub', icon: TrendingDown, tone: outstandingDues > 0 ? 'text-[#DC4545]' : 'text-[#101D36]' },
-            ].map((item) => (
-              <Card key={item.label} className="p-4 sm:p-5 bg-white border border-[#E5EAF1]">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="text-xs font-medium text-[#64748B] truncate">{item.label}</p>
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F2F5FA] text-[#172B4D] border border-[#E5EAF1] shrink-0">
-                    <item.icon className="h-4 w-4" />
-                  </div>
-                </div>
-                <p className={clsx('mt-2 text-xl sm:text-2xl font-bold tracking-tight tabular-nums truncate', item.tone)}>
-                  {item.value}
-                </p>
-                <p className="mt-1 text-[11px] text-[#64748B] truncate">{item.sub}</p>
-              </Card>
-            ))}
-          </div>
-
           {/* SECTION 1: Top Summary & Collection Breakdown */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
