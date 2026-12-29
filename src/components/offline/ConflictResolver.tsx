@@ -30,44 +30,44 @@ export default function ConflictResolver() {
 
   return (
     <Modal open={true} onClose={() => {}} title="Sync Conflict Detected">
-      <div className="p-4 space-y-4">
-        <div className="bg-amber-50 text-amber-800 p-3 rounded-lg flex items-start gap-3">
+      <div className="space-y-4">
+        <div className="bg-[#B45309]/10 border border-[#B45309]/25 text-[#B45309] p-3.5 rounded-xl flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
           <div className="text-sm">
-            <p className="font-medium mb-1">Record was modified by someone else</p>
-            <p>The record you are trying to update has been changed on the server since you went offline. Please choose which version to keep.</p>
+            <p className="font-semibold mb-1">Record was modified by someone else</p>
+            <p className="text-[#0A0A0A]/80">The record you are trying to update has been changed on the server since you went offline. Please choose which version to keep.</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div className="border border-slate-200 rounded-lg p-3">
-            <div className="flex items-center gap-2 text-slate-700 font-medium mb-2 border-b border-slate-100 pb-2">
-              <Server className="w-4 h-4 text-blue-500" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="border border-[#E4E4E7] bg-white rounded-xl p-3.5">
+            <div className="flex items-center gap-2 text-[#0A0A0A] font-semibold mb-2 border-b border-[#E4E4E7] pb-2">
+              <Server className="w-4 h-4 text-[#2563EB]" />
               Server Version
             </div>
-            <pre className="text-xs overflow-auto max-h-40 bg-slate-50 p-2 rounded">
+            <pre className="text-xs overflow-auto max-h-40 bg-[#F5F7FB] text-[#0A0A0A] p-2.5 rounded-lg">
               {JSON.stringify(serverData, null, 2)}
             </pre>
-            <p className="text-xs text-slate-500 mt-2">
+            <p className="text-xs text-[#52525B] mt-2">
               Updated: {serverData.updated_at ? formatDateLong(serverData.updated_at) : 'Unknown'}
             </p>
           </div>
 
-          <div className="border border-slate-200 rounded-lg p-3">
-            <div className="flex items-center gap-2 text-slate-700 font-medium mb-2 border-b border-slate-100 pb-2">
-              <Smartphone className="w-4 h-4 text-emerald-500" />
+          <div className="border border-[#E4E4E7] bg-white rounded-xl p-3.5">
+            <div className="flex items-center gap-2 text-[#0A0A0A] font-semibold mb-2 border-b border-[#E4E4E7] pb-2">
+              <Smartphone className="w-4 h-4 text-[#16A34A]" />
               Your Offline Version
             </div>
-            <pre className="text-xs overflow-auto max-h-40 bg-slate-50 p-2 rounded">
+            <pre className="text-xs overflow-auto max-h-40 bg-[#F5F7FB] text-[#0A0A0A] p-2.5 rounded-lg">
               {JSON.stringify(localData, null, 2)}
             </pre>
-             <p className="text-xs text-slate-500 mt-2">
+            <p className="text-xs text-[#52525B] mt-2">
               Updated: {localData.updated_at ? formatDateLong(localData.updated_at) : 'Unknown'}
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 pt-4 border-t border-slate-200">
+        <div className="flex flex-col gap-2 pt-4 border-t border-[#E4E4E7]">
           <Button
             variant="outline"
             onClick={() => handleResolve('keep_server')}

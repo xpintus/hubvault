@@ -12,17 +12,17 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] text-[#F5F3FF] hover:from-[#9F7AEA] hover:to-[#7C3AED] hover:shadow-glow focus:ring-[#22D3EE]/40 border border-white/15',
-  secondary: 'bg-white/[0.08] text-[#F5F3FF] hover:bg-white/[0.14] focus:ring-[#22D3EE]/35 border border-white/15 backdrop-blur-md',
-  outline: 'border border-white/15 bg-white/[0.04] text-[#F5F3FF] hover:border-[#8B5CF6]/60 hover:bg-white/[0.09] focus:ring-[#22D3EE]/30',
-  ghost: 'text-[#C0B8E0] hover:bg-white/[0.08] hover:text-[#F5F3FF] focus:ring-[#22D3EE]/30',
-  danger: 'bg-[#F87171]/90 text-[#170F35] font-semibold hover:bg-[#F87171] focus:ring-[#F87171]/40 border border-[#F87171]/40',
+  primary: 'bg-[#2563EB] text-white hover:bg-[#1D4ED8] focus:ring-[#2563EB]/30 shadow-sm hover:shadow-glow',
+  secondary: 'bg-[#0A0A0A] text-white hover:bg-[#27272A] focus:ring-[#0A0A0A]/25 shadow-sm',
+  outline: 'border border-[#D4D4D8] bg-white/80 text-[#0A0A0A] hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] focus:ring-[#2563EB]/25 backdrop-blur-sm',
+  ghost: 'text-[#52525B] hover:bg-[#0A0A0A]/[0.06] hover:text-[#0A0A0A] focus:ring-[#2563EB]/20',
+  danger: 'bg-[#DC2626] text-white hover:bg-[#B91C1C] focus:ring-[#DC2626]/30 shadow-sm',
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'px-3 py-1.5 text-xs gap-1.5 min-h-[2rem]',
-  md: 'px-4 py-2 text-sm gap-2 min-h-[2.5rem]',
-  lg: 'px-5 py-2.5 text-sm gap-2 min-h-[2.75rem]',
+  sm: 'px-3.5 py-2 text-xs gap-1.5 min-h-[2.25rem]',
+  md: 'px-4 py-2.5 text-sm gap-2 min-h-[2.75rem]',
+  lg: 'px-5 py-3 text-sm gap-2 min-h-[3rem]',
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -50,36 +50,34 @@ export function Card({ className, children, hover = false, ...rest }: { classNam
 
 export function Badge({ children, color = 'slate', className }: { children: ReactNode; color?: string; className?: string }) {
   const colors: Record<string, string> = {
-    slate: 'bg-white/[0.08] text-[#C0B8E0] ring-white/15',
-    green: 'bg-[#34D399]/15 text-[#34D399] ring-[#34D399]/35',
-    red: 'bg-[#F87171]/15 text-[#F87171] ring-[#F87171]/35',
-    amber: 'bg-[#FBBF24]/15 text-[#FBBF24] ring-[#FBBF24]/35',
-    blue: 'bg-[#22D3EE]/15 text-[#22D3EE] ring-[#22D3EE]/35',
-    yellow: 'bg-[#FBBF24]/15 text-[#FBBF24] ring-[#FBBF24]/35',
-    violet: 'bg-[#8B5CF6]/20 text-[#C4B5FD] ring-[#8B5CF6]/40',
-    pink: 'bg-[#F472B6]/15 text-[#F472B6] ring-[#F472B6]/35',
+    slate: 'bg-[#F1F5F9] text-[#52525B] ring-[#E4E4E7]',
+    green: 'bg-[#16A34A]/10 text-[#16A34A] ring-[#16A34A]/25',
+    red: 'bg-[#DC2626]/10 text-[#DC2626] ring-[#DC2626]/25',
+    amber: 'bg-[#B45309]/10 text-[#B45309] ring-[#B45309]/25',
+    blue: 'bg-[#2563EB]/10 text-[#2563EB] ring-[#2563EB]/25',
+    yellow: 'bg-[#B45309]/10 text-[#B45309] ring-[#B45309]/25',
   };
   return (
-    <span className={clsx('inline-flex items-center gap-1 rounded-lg px-2 py-0.5 text-xs font-medium ring-1 ring-inset', colors[color] || colors.slate, className)}>
+    <span className={clsx('inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset whitespace-nowrap', colors[color] || colors.slate, className)}>
       {children}
     </span>
   );
 }
 
 export function Spinner({ className }: { className?: string }) {
-  return <span className={clsx('inline-block rounded-full border-2 border-[#22D3EE] border-t-transparent animate-spin', className || 'h-5 w-5')} />;
+  return <span className={clsx('inline-block rounded-full border-2 border-[#2563EB] border-t-transparent animate-spin', className || 'h-5 w-5')} />;
 }
 
 export function FullPageSpinner({ message }: { message?: string }) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#170F35] relative overflow-hidden">
-      <div className="aurora-bg">
-        <div className="aurora-blob aurora-blob-violet" />
-        <div className="aurora-blob aurora-blob-cyan" />
+    <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#F5F7FB] relative overflow-hidden">
+      <div className="bg-blue-blobs" aria-hidden="true">
+        <div className="blue-blob blue-blob-1" />
+        <div className="blue-blob blue-blob-2" />
       </div>
-      <div className="relative z-10 flex flex-col items-center gap-3 glass-panel px-8 py-6">
+      <div className="relative z-10 glass-card flex flex-col items-center gap-3 px-8 py-6">
         <Spinner className="h-7 w-7" />
-        {message && <p className="text-sm text-[#C0B8E0] font-medium">{message}</p>}
+        {message && <p className="text-sm text-[#52525B] font-medium">{message}</p>}
       </div>
     </div>
   );
@@ -112,12 +110,21 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={inputId} className="block text-sm font-medium text-[#F5F3FF] mb-1.5">
+          <label htmlFor={inputId} className="block text-sm font-medium text-[#0A0A0A] mb-1.5">
             {label}
           </label>
         )}
-        <input ref={ref} id={inputId} className={clsx('input-base', error && 'border-[#F87171]/70 focus:border-[#F87171] focus:ring-[#F87171]/20', className)} {...rest} />
-        {error ? <p className="mt-1.5 text-xs text-[#F87171] font-medium">{error}</p> : hint ? <p className="mt-1.5 text-xs text-[#C0B8E0]">{hint}</p> : null}
+        <input
+          ref={ref}
+          id={inputId}
+          className={clsx('input-base', error && 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20', className)}
+          {...rest}
+        />
+        {error ? (
+          <p className="mt-1.5 text-xs text-[#DC2626] font-medium">{error}</p>
+        ) : hint ? (
+          <p className="mt-1.5 text-xs text-[#52525B]">{hint}</p>
+        ) : null}
       </div>
     );
   }
@@ -136,24 +143,24 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={selectId} className="block text-sm font-medium text-[#F5F3FF] mb-1.5">
+          <label htmlFor={selectId} className="block text-sm font-medium text-[#0A0A0A] mb-1.5">
             {label}
           </label>
         )}
         <select
           ref={ref}
           id={selectId}
-          className={clsx('input-base appearance-none bg-no-repeat pr-9', error && 'border-[#F87171]/70', className)}
+          className={clsx('input-base appearance-none bg-no-repeat pr-9', error && 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20', className)}
           style={{
-            backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23C0B8E0' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E\")",
-            backgroundPosition: 'right 0.7rem center',
+            backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2352525B' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E\")",
+            backgroundPosition: 'right 0.75rem center',
             backgroundSize: '1rem',
           }}
           {...rest}
         >
           {children}
         </select>
-        {error && <p className="mt-1.5 text-xs text-[#F87171] font-medium">{error}</p>}
+        {error && <p className="mt-1.5 text-xs text-[#DC2626] font-medium">{error}</p>}
       </div>
     );
   }
@@ -171,12 +178,17 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={taId} className="block text-sm font-medium text-[#F5F3FF] mb-1.5">
+          <label htmlFor={taId} className="block text-sm font-medium text-[#0A0A0A] mb-1.5">
             {label}
           </label>
         )}
-        <textarea ref={ref} id={taId} className={clsx('input-base resize-none', error && 'border-[#F87171]/70', className)} {...rest} />
-        {error && <p className="mt-1.5 text-xs text-[#F87171] font-medium">{error}</p>}
+        <textarea
+          ref={ref}
+          id={taId}
+          className={clsx('input-base resize-none', error && 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20', className)}
+          {...rest}
+        />
+        {error && <p className="mt-1.5 text-xs text-[#DC2626] font-medium">{error}</p>}
       </div>
     );
   }
@@ -186,9 +198,13 @@ Textarea.displayName = 'Textarea';
 export function EmptyState({ icon, title, message, action }: { icon?: ReactNode; title: string; message?: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center py-14 px-4 text-center">
-      {icon && <div className="mb-3.5 rounded-2xl bg-white/[0.07] p-3.5 text-[#22D3EE] border border-white/15 backdrop-blur-md">{icon}</div>}
-      <p className="text-sm font-semibold text-[#F5F3FF]">{title}</p>
-      {message && <p className="mt-1 text-sm text-[#C0B8E0] max-w-sm leading-relaxed">{message}</p>}
+      {icon && (
+        <div className="mb-3.5 rounded-2xl bg-[#2563EB]/10 p-3.5 text-[#2563EB] border border-[#2563EB]/15">
+          {icon}
+        </div>
+      )}
+      <p className="text-sm font-semibold text-[#0A0A0A]">{title}</p>
+      {message && <p className="mt-1 text-sm text-[#52525B] max-w-sm leading-relaxed">{message}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );

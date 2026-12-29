@@ -33,17 +33,17 @@ const icons = {
 };
 
 const styles = {
-  success: 'border-[#34D399]/40 bg-[#1B123C]/90 text-[#F5F3FF]',
-  error: 'border-[#F87171]/40 bg-[#1B123C]/90 text-[#F5F3FF]',
-  warning: 'border-[#FBBF24]/40 bg-[#1B123C]/90 text-[#F5F3FF]',
-  info: 'border-[#22D3EE]/40 bg-[#1B123C]/90 text-[#F5F3FF]',
+  success: 'border-[#16A34A]/30 bg-white/95 text-[#0A0A0A]',
+  error: 'border-[#DC2626]/30 bg-white/95 text-[#0A0A0A]',
+  warning: 'border-[#B45309]/30 bg-white/95 text-[#0A0A0A]',
+  info: 'border-[#2563EB]/30 bg-white/95 text-[#0A0A0A]',
 };
 
 const iconColors = {
-  success: 'text-[#34D399] bg-[#34D399]/15',
-  error: 'text-[#F87171] bg-[#F87171]/15',
-  warning: 'text-[#FBBF24] bg-[#FBBF24]/15',
-  info: 'text-[#22D3EE] bg-[#22D3EE]/15',
+  success: 'text-[#16A34A] bg-[#16A34A]/10',
+  error: 'text-[#DC2626] bg-[#DC2626]/10',
+  warning: 'text-[#B45309] bg-[#B45309]/10',
+  info: 'text-[#2563EB] bg-[#2563EB]/10',
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -79,13 +79,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-dropdown backdrop-blur-xl animate-slide-up ${styles[t.type]}`}
+              className={`pointer-events-auto flex items-start gap-3 rounded-[16px] border px-4 py-3 shadow-dropdown backdrop-blur-xl animate-slide-up ${styles[t.type]}`}
             >
-              <div className={`shrink-0 rounded-lg p-1 ${iconColors[t.type]}`}>
+              <div className={`shrink-0 rounded-lg p-1.5 ${iconColors[t.type]}`}>
                 <Icon className="h-4 w-4" />
               </div>
-              <p className="text-sm font-medium flex-1 leading-snug pt-0.5 text-[#F5F3FF]">{t.message}</p>
-              <button onClick={() => remove(t.id)} className="shrink-0 text-[#C0B8E0] hover:text-[#F5F3FF] transition pt-0.5">
+              <p className="text-sm font-medium flex-1 leading-snug pt-0.5 text-[#0A0A0A]">{t.message}</p>
+              <button onClick={() => remove(t.id)} className="shrink-0 text-[#52525B] hover:text-[#0A0A0A] transition pt-0.5">
                 <X className="h-4 w-4" />
               </button>
             </div>

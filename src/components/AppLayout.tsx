@@ -90,21 +90,21 @@ export default function AppLayout() {
   const isSuperAdmin = profile.role === 'super_admin';
 
   return (
-    <div className="app-shell flex h-dvh max-w-full overflow-hidden bg-[#170F35]">
-      {/* Soft slow-moving blurred ambient blobs */}
-      <div className="aurora-bg" aria-hidden="true">
-        <div className="aurora-blob aurora-blob-violet" />
-        <div className="aurora-blob aurora-blob-cyan" />
-        <div className="aurora-blob aurora-blob-pink" />
+    <div className="app-shell flex h-dvh max-w-full overflow-hidden bg-[#F5F7FB]">
+      {/* Very soft slow-moving blurred blue blobs */}
+      <div className="bg-blue-blobs" aria-hidden="true">
+        <div className="blue-blob blue-blob-1" />
+        <div className="blue-blob blue-blob-2" />
+        <div className="blue-blob blue-blob-3" />
       </div>
 
       <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} collapsed={collapsed} onToggleCollapse={() => setCollapsed((c) => !c)} />
       <div className="app-frame flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         {/* Glass Top Header */}
         <header
-          className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-white/[0.12] px-4 lg:px-6"
+          className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-white px-4 lg:px-6 shadow-sm"
           style={{
-            background: 'rgba(23, 15, 53, 0.55)',
+            background: 'rgba(255, 255, 255, 0.72)',
             backdropFilter: 'blur(20px)',
             WebkitBackdropFilter: 'blur(20px)',
           }}
@@ -113,26 +113,26 @@ export default function AppLayout() {
             <button
               onClick={() => setSidebarOpen(true)}
               aria-label="Open navigation"
-              className="lg:hidden text-[#C0B8E0] hover:text-[#F5F3FF] p-2 -ml-2 rounded-xl hover:bg-white/[0.08] transition duration-200 active:scale-95"
+              className="lg:hidden flex h-11 w-11 items-center justify-center text-[#0A0A0A] -ml-2 rounded-xl hover:bg-[#0A0A0A]/[0.06] transition-colors duration-200 active:scale-95"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div className="min-w-0 leading-tight">
-              <div className="hidden sm:flex items-center gap-1 text-[11px] font-medium text-[#C0B8E0]/80 mb-0.5">
-                <Link to="/dashboard" className="hover:text-[#F5F3FF] transition-colors">HubVault</Link>
+              <div className="hidden sm:flex items-center gap-1 text-[11px] font-medium text-[#52525B] mb-0.5">
+                <Link to="/dashboard" className="hover:text-[#0A0A0A] transition-colors">HubVault</Link>
                 {breadcrumbSegments.map((seg, idx) => (
                   <span key={`${seg}-${idx}`} className="inline-flex items-center gap-1 capitalize">
-                    <ChevronRight className="h-3 w-3 text-[#C0B8E0]/45" />
-                    <span className={idx === breadcrumbSegments.length - 1 ? 'text-[#22D3EE]' : ''}>
+                    <ChevronRight className="h-3 w-3 text-[#71717A]" />
+                    <span className={idx === breadcrumbSegments.length - 1 ? 'text-[#2563EB] font-semibold' : ''}>
                       {seg.replace(/-/g, ' ')}
                     </span>
                   </span>
                 ))}
               </div>
               <div className="flex items-center gap-3">
-                <h1 className="truncate text-base lg:text-lg font-semibold tracking-tight text-[#F5F3FF]">{title}</h1>
-                <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] text-[#C0B8E0]">
-                  <Calendar className="h-3 w-3 text-[#8B5CF6]" />
+                <h1 className="truncate text-base lg:text-lg font-bold tracking-tight text-[#0A0A0A]">{title}</h1>
+                <span className="hidden md:inline-flex items-center gap-1.5 text-xs text-[#52525B]">
+                  <Calendar className="h-3.5 w-3.5 text-[#2563EB]" />
                   {formatDateLong(new Date())}
                 </span>
               </div>
@@ -148,11 +148,11 @@ export default function AppLayout() {
               <Link
                 to="/hubs"
                 title={unreadHubNotifications > 0 ? `${unreadHubNotifications} new hub notification(s)` : 'Notifications'}
-                className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.14] bg-white/[0.06] text-[#C0B8E0] hover:bg-white/[0.12] hover:text-[#F5F3FF] hover:border-[#8B5CF6]/50 transition duration-200 active:scale-95"
+                className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white bg-white/75 text-[#52525B] hover:bg-white hover:text-[#0A0A0A] shadow-sm transition-colors duration-200 active:scale-95"
               >
                 <Bell className="h-4 w-4" />
                 {totalUnread > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#F472B6] px-1 text-[9px] font-bold text-[#F5F3FF] tabular-nums">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2563EB] px-1 text-[10px] font-bold text-white tabular-nums">
                     {totalUnread}
                   </span>
                 )}
@@ -166,27 +166,27 @@ export default function AppLayout() {
                   onClick={() => hub.canSwitchHub && setHubMenuOpen((o) => !o)}
                   disabled={!hub.canSwitchHub}
                   className={clsx(
-                    'flex items-center gap-2 rounded-xl border px-2.5 py-1.5 transition duration-200 bg-white/[0.06] backdrop-blur-md active:scale-[0.98]',
+                    'flex items-center gap-2 rounded-xl border px-3 py-1.5 transition-colors duration-200 bg-white/75 shadow-sm active:scale-[0.98]',
                     hub.canSwitchHub
-                      ? 'border-white/[0.14] hover:border-[#22D3EE]/55 hover:bg-white/[0.1] cursor-pointer'
-                      : 'border-white/[0.1] cursor-default'
+                      ? 'border-white hover:border-[#2563EB]/40 hover:bg-white cursor-pointer'
+                      : 'border-white cursor-default'
                   )}
                 >
                   {hub.isAllHubs ? (
-                    <Layers className="h-4 w-4 text-[#22D3EE]" />
+                    <Layers className="h-4 w-4 text-[#2563EB]" />
                   ) : (
-                    <Building2 className="h-4 w-4 text-[#22D3EE]" />
+                    <Building2 className="h-4 w-4 text-[#2563EB]" />
                   )}
                   <div className="text-left leading-tight">
-                    <p className="text-[9px] text-[#C0B8E0] uppercase tracking-wider font-semibold">
+                    <p className="text-[10px] text-[#52525B] uppercase tracking-wider font-semibold">
                       {isSuperAdmin ? 'View' : 'Hub'}
                     </p>
-                    <p className="text-xs font-semibold text-[#F5F3FF] max-w-[100px] sm:max-w-[150px] truncate">
+                    <p className="text-xs font-semibold text-[#0A0A0A] max-w-[100px] sm:max-w-[150px] truncate">
                       {hub.isAllHubs ? 'All Hubs' : hub.selectedHub?.name ?? 'Select Hub'}
                     </p>
                   </div>
                   {hub.canSwitchHub && (
-                    <ChevronDown className={clsx('h-3.5 w-3.5 text-[#C0B8E0] transition-transform duration-200', hubMenuOpen && 'rotate-180')} />
+                    <ChevronDown className={clsx('h-3.5 w-3.5 text-[#52525B] transition-transform duration-200', hubMenuOpen && 'rotate-180')} />
                   )}
                 </button>
                 {hubMenuOpen && hub.canSwitchHub && (
@@ -195,31 +195,31 @@ export default function AppLayout() {
                       <button
                         onClick={() => { hub.selectAllHubs(); setHubMenuOpen(false); }}
                         className={clsx(
-                          'w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium transition-colors hover:bg-white/[0.08]',
-                          hub.isAllHubs ? 'text-[#F5F3FF] bg-[#8B5CF6]/20' : 'text-[#C0B8E0]'
+                          'w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium transition-colors hover:bg-[#F5F7FB]',
+                          hub.isAllHubs ? 'text-[#2563EB] bg-[#EFF6FF]' : 'text-[#52525B]'
                         )}
                       >
-                        <Layers className="h-4 w-4 text-[#22D3EE]" />
+                        <Layers className="h-4 w-4 text-[#2563EB]" />
                         All Hubs
-                        {hub.isAllHubs && <Check className="h-4 w-4 ml-auto text-[#22D3EE]" />}
+                        {hub.isAllHubs && <Check className="h-4 w-4 ml-auto text-[#2563EB]" />}
                       </button>
                     )}
-                    <div className={clsx(isSuperAdmin && 'border-t border-white/[0.1]')}>
+                    <div className={clsx(isSuperAdmin && 'border-t border-[#E4E4E7]')}>
                       {hub.accessibleHubs.map((h) => (
                         <button
                           key={h.id}
                           onClick={() => { hub.selectHub(h.id); setHubMenuOpen(false); }}
                           className={clsx(
-                            'w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium transition-colors hover:bg-white/[0.08]',
-                            hub.selectedHubId === h.id && !hub.isAllHubs ? 'text-[#F5F3FF] bg-[#8B5CF6]/20' : 'text-[#C0B8E0]'
+                            'w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium transition-colors hover:bg-[#F5F7FB]',
+                            hub.selectedHubId === h.id && !hub.isAllHubs ? 'text-[#2563EB] bg-[#EFF6FF]' : 'text-[#0A0A0A]'
                           )}
                         >
-                          <Building2 className="h-4 w-4 text-[#C0B8E0]/80" />
+                          <Building2 className="h-4 w-4 text-[#52525B]" />
                           <div className="min-w-0 flex-1 text-left">
                             <p className="truncate">{h.name}</p>
-                            <p className="text-[11px] text-[#C0B8E0]/75 font-mono">{h.code}</p>
+                            <p className="text-[11px] text-[#52525B] font-mono">{h.code}</p>
                           </div>
-                          {hub.selectedHubId === h.id && !hub.isAllHubs && <Check className="h-4 w-4 text-[#22D3EE]" />}
+                          {hub.selectedHubId === h.id && !hub.isAllHubs && <Check className="h-4 w-4 text-[#2563EB]" />}
                         </button>
                       ))}
                     </div>
@@ -232,29 +232,29 @@ export default function AppLayout() {
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setMenuOpen((o) => !o)}
-                className="flex items-center gap-2 rounded-xl border border-transparent hover:border-white/[0.14] hover:bg-white/[0.08] px-2 py-1 transition duration-200 active:scale-[0.98]"
+                className="flex items-center gap-2 rounded-xl border border-transparent hover:border-white hover:bg-white/80 px-2 py-1 transition-colors duration-200 active:scale-[0.98]"
               >
-                <div className="h-8 w-8 rounded-full bg-gradient-to-br from-[#8B5CF6] to-[#F472B6] text-[#F5F3FF] flex items-center justify-center font-semibold text-xs shadow-sm">
+                <div className="h-8 w-8 rounded-full bg-[#0A0A0A] text-white flex items-center justify-center font-semibold text-xs">
                   {profile.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="hidden md:block text-left leading-tight">
-                  <p className="text-xs font-semibold text-[#F5F3FF] max-w-[130px] truncate">{profile.name}</p>
-                  <p className="text-[11px] text-[#C0B8E0]">{ROLE_LABELS[profile.role]}</p>
+                  <p className="text-xs font-semibold text-[#0A0A0A] max-w-[130px] truncate">{profile.name}</p>
+                  <p className="text-[11px] text-[#52525B]">{ROLE_LABELS[profile.role]}</p>
                 </div>
-                <ChevronDown className={clsx('hidden md:block h-3.5 w-3.5 text-[#C0B8E0] transition-transform duration-200', menuOpen && 'rotate-180')} />
+                <ChevronDown className={clsx('hidden md:block h-3.5 w-3.5 text-[#52525B] transition-transform duration-200', menuOpen && 'rotate-180')} />
               </button>
               {menuOpen && (
                 <div className="absolute right-0 mt-2 w-60 glass-dropdown overflow-hidden animate-scale-in origin-top-right z-50">
-                  <div className="px-4 py-3 border-b border-white/[0.1] bg-white/[0.04]">
-                    <p className="text-sm font-semibold text-[#F5F3FF] truncate">{profile.name}</p>
-                    <p className="text-xs text-[#C0B8E0] truncate">{profile.email}</p>
-                    <span className="mt-2 inline-flex items-center rounded-lg bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-[#C4B5FD] px-2 py-0.5 text-[10px] font-semibold">
+                  <div className="px-4 py-3 border-b border-[#E4E4E7] bg-[#F5F7FB]/80">
+                    <p className="text-sm font-semibold text-[#0A0A0A] truncate">{profile.name}</p>
+                    <p className="text-xs text-[#52525B] truncate">{profile.email}</p>
+                    <span className="mt-2 inline-flex items-center rounded-lg bg-[#EFF6FF] border border-[#DBEAFE] text-[#2563EB] px-2 py-0.5 text-[11px] font-semibold">
                       {ROLE_LABELS[profile.role]}
                     </span>
                   </div>
                   <button
                     onClick={handleSignOut}
-                    className="w-full flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#F87171] hover:bg-[#F87171]/15 transition-colors"
+                    className="w-full flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors"
                   >
                     <LogOut className="h-4 w-4" />
                     Sign out

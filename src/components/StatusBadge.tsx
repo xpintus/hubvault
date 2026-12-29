@@ -4,10 +4,10 @@ import { ArrowDownRight,ArrowUpRight,CheckCircle2,Clock } from 'lucide-react';
 
 export default function StatusBadge({ status, size = 'md' }: { status: EntryStatus; size?: 'sm' | 'md' }) {
   const config: Record<EntryStatus, { color: string; icon: typeof CheckCircle2 }> = {
-    reconciled: { color: 'bg-[#34D399]/15 text-[#34D399] ring-[#34D399]/35', icon: CheckCircle2 },
-    pending: { color: 'bg-[#FBBF24]/15 text-[#FBBF24] ring-[#FBBF24]/35', icon: Clock },
-    shortage: { color: 'bg-[#F87171]/15 text-[#F87171] ring-[#F87171]/35', icon: ArrowDownRight },
-    excess: { color: 'bg-[#22D3EE]/15 text-[#22D3EE] ring-[#22D3EE]/35', icon: ArrowUpRight },
+    reconciled: { color: 'bg-[#16A34A]/10 text-[#16A34A] ring-[#16A34A]/25', icon: CheckCircle2 },
+    pending: { color: 'bg-[#B45309]/10 text-[#B45309] ring-[#B45309]/25', icon: Clock },
+    shortage: { color: 'bg-[#DC2626]/10 text-[#DC2626] ring-[#DC2626]/25', icon: ArrowDownRight },
+    excess: { color: 'bg-[#2563EB]/10 text-[#2563EB] ring-[#2563EB]/25', icon: ArrowUpRight },
   };
   const { color, icon: Icon } = config[status];
   return (

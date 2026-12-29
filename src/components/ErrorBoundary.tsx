@@ -52,15 +52,15 @@ export class ErrorBoundary extends Component<Props, State> {
       const staleChunk = this.isStaleChunkError();
       return (
         <div className="p-6 max-w-lg mx-auto my-12">
-          <Card className="p-6 text-center space-y-4 border border-rose-500/20 bg-rose-500/5">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-500/10 text-rose-600">
+          <Card className="p-6 text-center space-y-4 border border-[#DC2626]/25 bg-white/90">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#DC2626]/10 text-[#DC2626]">
               <AlertCircle className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-neutral-900">
+              <h3 className="text-lg font-bold text-[#0A0A0A]">
                 {this.props.fallbackTitle || 'Something went wrong'}
               </h3>
-              <p className="mt-1 text-xs text-neutral-500">
+              <p className="mt-1 text-sm text-[#52525B]">
                 {staleChunk
                   ? 'A newer HubVault version is available. Reload to update this page.'
                   : this.state.error?.message || 'An unexpected runtime error occurred.'}
