@@ -10,7 +10,6 @@ import { clsx } from 'clsx';
 import {
   AlertCircle,
   BookOpen,
-  BookOpenText,
   Building2,
   CalendarCheck2,
   ChevronLeft,
@@ -50,7 +49,6 @@ const NAV: NavItem[] = [
   { to: '/operations', label: 'Hub Operations', icon: Truck, roles: ['super_admin', 'hub_admin', 'supervisor', 'collector'], section: 'Main' },
 
   // Collections
-  { to: '/dues-book', label: 'Dues Book', icon: BookOpenText, roles: ['super_admin', 'hub_admin', 'supervisor', 'collector'], section: 'Collections' },
   { to: '/dues', label: 'Dues', icon: AlertCircle, roles: ['super_admin', 'hub_admin', 'supervisor'], section: 'Collections' },
   { to: '/recovery', label: 'Recovery', icon: RotateCcw, roles: ['super_admin', 'hub_admin', 'supervisor', 'collector'], section: 'Collections' },
   { to: '/deposits', label: 'CMS Deposition', icon: Landmark, roles: ['super_admin', 'hub_admin', 'supervisor'], section: 'Collections' },

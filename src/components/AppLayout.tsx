@@ -15,7 +15,6 @@ import { useToast } from './ui/Toast';
 
 const TITLES: Record<string, string> = {
   '/dashboard': 'Dashboard',
-  '/dues-book': 'Dues Book',
   '/reports': 'Reports & Analytics',
   '/hubs': 'Hub Management',
   '/collectors': 'Employee Management',
