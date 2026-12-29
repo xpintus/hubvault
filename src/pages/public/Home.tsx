@@ -33,12 +33,7 @@ const OPERATION_TYPES = [
   { icon: Users, label: 'Hub Managers & Cashiers' },
 ];
 
-const SAMPLE_HUBS = [
-  { name: 'Hub A — North', percent: 100, expected: 48200, collected: 48200, status: 'Matched' as const, delayMs: 350 },
-  { name: 'Hub B — Central', percent: 100, expected: 62500, collected: 62500, status: 'Matched' as const, delayMs: 650 },
-  { name: 'Hub C — East', percent: 78, expected: 39000, collected: 30420, status: 'Due' as const, delayMs: 950 },
-  { name: 'Hub D — West', percent: 100, expected: 51800, collected: 51800, status: 'Matched' as const, delayMs: 1250 },
-];
+const SAMPLE_STATUS_CYCLE: Array<'Matched' | 'Due'> = ['Matched', 'Matched', 'Due'];
 
 const HOW_IT_WORKS = [
   {
@@ -88,10 +83,6 @@ const FAQS = [
   },
 ];
 
-function formatSampleINR(value: number) {
-  return `₹${Math.round(value).toLocaleString('en-IN')}`;
-}
-
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -131,168 +122,167 @@ function useRevealOnce<T extends HTMLElement>(threshold = 0.16) {
   return { ref, visible };
 }
 
-function AnimatedDashboardPreview() {
-  const reducedMotion = usePrefersReducedMotion();
-  const totalExpected = SAMPLE_HUBS.reduce((sum, h) => sum + h.expected, 0);
-  const totalCollected = SAMPLE_HUBS.reduce((sum, h) => sum + h.collected, 0);
-  const totalMatched = SAMPLE_HUBS.filter((h) => h.status === 'Matched').length;
-  const totalPending = totalExpected - totalCollected;
+function FlowConnector({ delayOffset = '0s' }: { delayOffset?: string }) {
+  return (
+    <>
+      {/* Desktop Horizontal Connector */}
+      <div className="hidden md:flex items-center relative w-24 lg:w-32 h-10 shrink-0" aria-hidden="true">
+        <div className="hv-flow-line-h h-[2px] w-full rounded-full" />
+        {/* Travelling ₹ note */}
+        <span
+          className="hv-travel-token-x inline-flex items-center justify-center rounded border border-white/30 bg-[#0A0A0A]/90 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-sm"
+          style={{ animationDelay: delayOffset }}
+        >
+          ₹
+        </span>
+        {/* Travelling payment dot */}
+        <span
+          className="hv-travel-token-x h-2.5 w-2.5 rounded-full bg-[#60A5FA] shadow-[0_0_10px_#2563EB]"
+          style={{ animationDelay: `calc(${delayOffset} + 1.4s)` }}
+        />
+      </div>
 
-  const [countProgress, setCountProgress] = useState(reducedMotion ? 1 : 0);
-  const [filledBars, setFilledBars] = useState<boolean[]>(() => SAMPLE_HUBS.map(() => reducedMotion));
-  const [resolvedHubs, setResolvedHubs] = useState<boolean[]>(() => SAMPLE_HUBS.map(() => reducedMotion));
+      {/* Mobile Vertical Connector */}
+      <div className="flex md:hidden justify-center relative w-10 h-16 shrink-0" aria-hidden="true">
+        <div className="hv-flow-line-v w-[2px] h-full rounded-full" />
+        <span
+          className="hv-travel-token-y inline-flex items-center justify-center rounded border border-white/30 bg-[#0A0A0A]/90 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-sm"
+          style={{ animationDelay: delayOffset }}
+        >
+          ₹
+        </span>
+        <span
+          className="hv-travel-token-y h-2.5 w-2.5 rounded-full bg-[#60A5FA] shadow-[0_0_10px_#2563EB]"
+          style={{ animationDelay: `calc(${delayOffset} + 1.4s)` }}
+        />
+      </div>
+    </>
+  );
+}
+
+function CollectionFlowVisual() {
+  const reducedMotion = usePrefersReducedMotion();
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(true);
+  const [cycleIdx, setCycleIdx] = useState(0);
 
   useEffect(() => {
-    if (reducedMotion) {
-      setCountProgress(1);
-      setFilledBars(SAMPLE_HUBS.map(() => true));
-      setResolvedHubs(SAMPLE_HUBS.map(() => true));
-      return;
-    }
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
-    let rafId = 0;
-    const start = performance.now() + 260;
-    const duration = 1400;
+  useEffect(() => {
+    if (reducedMotion || !inView) return;
+    const id = window.setInterval(() => {
+      setCycleIdx((c) => (c + 1) % SAMPLE_STATUS_CYCLE.length);
+    }, 2800);
+    return () => window.clearInterval(id);
+  }, [reducedMotion, inView]);
 
-    const tick = (now: number) => {
-      const elapsed = now - start;
-      if (elapsed <= 0) {
-        rafId = requestAnimationFrame(tick);
-        return;
-      }
-      const raw = Math.min(1, elapsed / duration);
-      const eased = 1 - Math.pow(1 - raw, 3);
-      setCountProgress(eased);
-      if (raw < 1) rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
-
-    const timers: number[] = [];
-    SAMPLE_HUBS.forEach((hub, idx) => {
-      timers.push(
-        window.setTimeout(() => {
-          setFilledBars((prev) => prev.map((v, i) => (i === idx ? true : v)));
-        }, hub.delayMs)
-      );
-      timers.push(
-        window.setTimeout(() => {
-          setResolvedHubs((prev) => prev.map((v, i) => (i === idx ? true : v)));
-        }, hub.delayMs + 560)
-      );
-    });
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      timers.forEach((id) => window.clearTimeout(id));
-    };
-  }, [reducedMotion]);
+  const status = reducedMotion ? 'Matched' : SAMPLE_STATUS_CYCLE[cycleIdx];
+  const isDue = status === 'Due';
 
   return (
     <div
-      className="hv-seq mt-12 lg:mt-14 mx-auto max-w-5xl rounded-2xl border border-white/15 bg-[#111114]/95 shadow-2xl overflow-hidden text-left"
+      ref={containerRef}
+      className={`hv-seq mt-12 lg:mt-16 mx-auto max-w-4xl px-2 ${inView ? '' : 'hv-flow-paused'}`}
       style={{ animationDelay: '340ms' }}
+      aria-label="Collection flow from COD cash and online payment through Hub to HubVault"
     >
-      {/* Window Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/[0.04] px-4 py-3 sm:px-5">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-          <span className="ml-2 text-xs font-medium text-[#D4D4D8]">HubVault Workspace Preview</span>
-        </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2563EB]/45 bg-[#2563EB]/15 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
-          Sample Data — Preview Only
-        </span>
-      </div>
-
-      {/* Preview Body */}
-      <div className="p-4 sm:p-6 space-y-5">
-        {/* Sample Summary Counters */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="rounded-xl border border-white/10 bg-white/[0.05] p-4">
-            <p className="text-xs font-medium text-[#D4D4D8]">Sample Collected</p>
-            <p className="mt-1 text-2xl font-bold text-white tabular-nums">
-              {formatSampleINR(totalCollected * countProgress)}
-            </p>
-            <p className="mt-0.5 text-xs text-[#D4D4D8]">of {formatSampleINR(totalExpected)} expected</p>
+      <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2">
+        {/* Stage 1: Collection */}
+        <div className="flex flex-col items-center gap-2.5 shrink-0">
+          <div className="flex flex-row md:flex-col items-center gap-2.5">
+            <div className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs sm:text-sm font-medium text-white backdrop-blur-md">
+              <Banknote className="h-4 w-4 text-[#60A5FA] shrink-0" />
+              <span>COD cash</span>
+            </div>
+            <div className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs sm:text-sm font-medium text-white backdrop-blur-md">
+              <Smartphone className="h-4 w-4 text-[#60A5FA] shrink-0" />
+              <span>Online payment</span>
+            </div>
           </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.05] p-4">
-            <p className="text-xs font-medium text-[#D4D4D8]">Sample Hubs Matched</p>
-            <p className="mt-1 text-2xl font-bold text-white tabular-nums">
-              {Math.round(totalMatched * countProgress)} / {SAMPLE_HUBS.length}
-            </p>
-            <p className="mt-0.5 text-xs text-[#D4D4D8]">Reconciliation check</p>
-          </div>
-          <div className="rounded-xl border border-white/10 bg-white/[0.05] p-4">
-            <p className="text-xs font-medium text-[#D4D4D8]">Sample Balance Due</p>
-            <p className="mt-1 text-2xl font-bold text-white tabular-nums">
-              {formatSampleINR(totalPending * countProgress)}
-            </p>
-            <p className="mt-0.5 text-xs text-[#D4D4D8]">Tracked for follow-up</p>
-          </div>
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#D4D4D8]">Collection</span>
         </div>
 
-        {/* Animated Hub Bars */}
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] divide-y divide-white/10">
-          <div className="flex items-center justify-between px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#D4D4D8]">
-            <span>Sample Hub</span>
-            <span>Status</span>
+        <FlowConnector delayOffset="0s" />
+
+        {/* Stage 2: Hub */}
+        <div className="flex flex-col items-center gap-2.5 shrink-0">
+          <div className="flex h-16 w-16 sm:h-[72px] sm:w-[72px] items-center justify-center rounded-2xl border border-white/20 bg-white/[0.08] text-white backdrop-blur-md shadow-[0_0_24px_rgba(37,99,235,0.18)]">
+            <Building2 className="h-7 w-7 sm:h-8 sm:w-8 text-[#93C5FD]" strokeWidth={1.8} />
           </div>
-          {SAMPLE_HUBS.map((hub, idx) => {
-            const filled = filledBars[idx];
-            const resolved = resolvedHubs[idx];
-            const isMatched = hub.status === 'Matched';
-            return (
-              <div key={hub.name} className="px-4 py-3.5 space-y-2">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">{hub.name}</p>
-                    <p className="text-xs text-[#D4D4D8] tabular-nums">
-                      {formatSampleINR(hub.collected)} / {formatSampleINR(hub.expected)}
-                    </p>
-                  </div>
-                  <span
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all duration-300 ${
-                      !resolved
-                        ? 'bg-white/10 text-white border border-white/15'
-                        : isMatched
-                          ? 'bg-[#16A34A] text-white'
-                          : 'bg-[#B45309] text-white'
-                    }`}
-                  >
-                    {!resolved ? (
-                      <>
-                        <Clock className="h-3.5 w-3.5" />
-                        Checking…
-                      </>
-                    ) : isMatched ? (
-                      <>
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Matched
-                      </>
-                    ) : (
-                      <>
-                        <Clock className="h-3.5 w-3.5" />
-                        Due
-                      </>
-                    )}
-                  </span>
-                </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/10">
-                  <div
-                    className={`h-full rounded-full transition-transform duration-700 ease-out origin-left ${
-                      !resolved ? 'bg-[#2563EB]' : isMatched ? 'bg-[#16A34A]' : 'bg-[#B45309]'
-                    }`}
-                    style={{
-                      width: `${hub.percent}%`,
-                      transform: filled ? 'scaleX(1)' : 'scaleX(0)',
-                    }}
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#D4D4D8]">Hub</span>
+        </div>
+
+        <FlowConnector delayOffset="0.55s" />
+
+        {/* Stage 3: HubVault */}
+        <div className="flex flex-col items-center gap-2.5 shrink-0">
+          <div className="relative flex items-center justify-center">
+            <div
+              className={`hv-vault-ring absolute -inset-2.5 rounded-[22px] border border-[#2563EB]/60 ${
+                isDue ? 'hv-vault-ring-due' : 'hv-vault-ring-matched'
+              }`}
+              aria-hidden="true"
+            />
+            <div className="relative flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl border border-white/25 bg-white/[0.1] text-white backdrop-blur-md shadow-2xl">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <path
+                  d="M22 4L7 10.5V21C7 30.2 13.4 38.4 22 40.5C30.6 38.4 37 30.2 37 21V10.5L22 4Z"
+                  fill="rgba(37,99,235,0.22)"
+                  stroke="#FFFFFF"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                {isDue ? (
+                  <path
+                    d="M22 15V23M22 28.5V29"
+                    stroke="#F59E0B"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
                   />
-                </div>
-              </div>
-            );
-          })}
+                ) : (
+                  <path
+                    d="M15.5 22.5L20 27L29 17.5"
+                    stroke="#4ADE80"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                )}
+              </svg>
+            </div>
+          </div>
+
+          <span className="text-xs font-semibold uppercase tracking-widest text-white">HubVault</span>
+
+          <div
+            key={status}
+            className={`hv-badge-pop inline-flex min-h-[28px] items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white shadow-sm ${
+              isDue ? 'bg-[#B45309]' : 'bg-[#16A34A]'
+            }`}
+          >
+            {isDue ? (
+              <>
+                <Clock className="h-3.5 w-3.5" />
+                Due
+              </>
+            ) : (
+              <>
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Matched
+              </>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -391,7 +381,7 @@ export default function Home() {
             </div>
           </div>
 
-          <AnimatedDashboardPreview />
+          <CollectionFlowVisual />
         </div>
       </section>
 
