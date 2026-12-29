@@ -460,9 +460,9 @@ export default function Dashboard() {
         value: Math.abs(diff),
         formatted: formatINR(Math.abs(diff)),
         sub: `Shortfall vs Expected (${formatINR(summary.expectedCod)})`,
-        stateClass: 'text-red-500',
+        stateClass: 'text-[#F87171]',
         badge: 'SHORTAGE',
-        badgeClass: 'bg-red-500/10 text-red-500',
+        badgeClass: 'bg-[#F87171]/15 text-[#F87171] ring-1 ring-inset ring-[#F87171]/35',
       };
     } else if (diff > 0) {
       return {
@@ -472,9 +472,9 @@ export default function Dashboard() {
         value: diff,
         formatted: formatINR(diff),
         sub: `Surplus vs Expected (${formatINR(summary.expectedCod)})`,
-        stateClass: 'text-emerald-500',
+        stateClass: 'text-[#34D399]',
         badge: 'EXCESS',
-        badgeClass: 'bg-emerald-500/10 text-emerald-500',
+        badgeClass: 'bg-[#34D399]/15 text-[#34D399] ring-1 ring-inset ring-[#34D399]/35',
       };
     } else {
       return {
@@ -484,9 +484,9 @@ export default function Dashboard() {
         value: 0,
         formatted: '₹0',
         sub: 'Collections match expected COD',
-        stateClass: 'text-emerald-500',
+        stateClass: 'text-[#34D399]',
         badge: 'RECONCILED',
-        badgeClass: 'bg-emerald-500/10 text-emerald-500',
+        badgeClass: 'bg-[#34D399]/15 text-[#34D399] ring-1 ring-inset ring-[#34D399]/35',
       };
     }
   }, [summary.difference, summary.expectedCod]);
@@ -622,12 +622,12 @@ export default function Dashboard() {
   ];
 
   const accentMap: Record<string, { icon: string; ring: string; text: string }> = {
-    brand: { icon: 'bg-brand-500/10 text-brand-600', ring: 'ring-1 ring-brand-500/20', text: 'text-brand-600' },
-    emerald: { icon: 'bg-emerald-500/10 text-emerald-600', ring: 'ring-1 ring-emerald-500/20', text: 'text-emerald-600' },
-    blue: { icon: 'bg-blue-500/10 text-blue-600', ring: 'ring-1 ring-blue-500/20', text: 'text-blue-600' },
-    red: { icon: 'bg-rose-500/10 text-rose-600', ring: 'ring-1 ring-rose-500/20', text: 'text-rose-600' },
-    amber: { icon: 'bg-amber-500/10 text-amber-600', ring: 'ring-1 ring-amber-500/20', text: 'text-amber-600' },
-    slate: { icon: 'bg-neutral-100 text-neutral-600', ring: 'ring-1 ring-neutral-200', text: 'text-neutral-600' },
+    brand: { icon: 'bg-[#8B5CF6]/20 text-[#C4B5FD]', ring: 'ring-1 ring-[#8B5CF6]/40', text: 'text-[#A78BFA]' },
+    emerald: { icon: 'bg-[#34D399]/15 text-[#34D399]', ring: 'ring-1 ring-[#34D399]/35', text: 'text-[#34D399]' },
+    blue: { icon: 'bg-[#22D3EE]/15 text-[#22D3EE]', ring: 'ring-1 ring-[#22D3EE]/35', text: 'text-[#22D3EE]' },
+    red: { icon: 'bg-[#F87171]/15 text-[#F87171]', ring: 'ring-1 ring-[#F87171]/35', text: 'text-[#F87171]' },
+    amber: { icon: 'bg-[#FBBF24]/15 text-[#FBBF24]', ring: 'ring-1 ring-[#FBBF24]/35', text: 'text-[#FBBF24]' },
+    slate: { icon: 'bg-white/[0.08] text-[#C0B8E0]', ring: 'ring-1 ring-white/15', text: 'text-[#C0B8E0]' },
   };
 
   const filterTabs: { key: FilterStatus; label: string; count: number }[] = [
@@ -642,36 +642,37 @@ export default function Dashboard() {
     <ErrorBoundary fallbackTitle="Dashboard Error">
       <div className="space-y-6 max-w-full overflow-x-hidden">
       {/* Page Header */}
-      <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between border-b border-[#E5EAF1] pb-5">
+      <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between border-b border-white/[0.12] pb-5">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight text-[#101D36] truncate">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F3FF] truncate">
               Dashboard
             </h1>
-            <span className="inline-flex items-center rounded-md border border-[#A3E7CB] bg-[#ECFAF4] text-[#118255] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#34D399]/35 bg-[#34D399]/15 text-[#34D399] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#34D399] animate-pulse" />
               Live
             </span>
           </div>
-          <p className="mt-1 text-sm text-[#64748B] truncate">
+          <p className="mt-1 text-sm text-[#C0B8E0] truncate">
             Daily collections, delivery performance, COD reconciliation, and rider dues.
           </p>
           <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-1 font-medium text-[#172033] border border-[#E5EAF1]">
-              <Calendar className="h-3.5 w-3.5 shrink-0 text-[#64748B]" />
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-white/[0.06] px-3 py-1.5 font-medium text-[#F5F3FF] border border-white/[0.14] backdrop-blur-md">
+              <Calendar className="h-3.5 w-3.5 shrink-0 text-[#22D3EE]" />
               {formatDateLong(date)}
             </span>
             {hubCtx.selectedHub && (
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F2F5FA] px-2.5 py-1 font-medium text-[#172B4D] border border-[#CDDAEE] truncate max-w-[240px]">
-                <Building2 className="h-3.5 w-3.5 shrink-0 text-[#315B9A]" />
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#8B5CF6]/15 px-3 py-1.5 font-medium text-[#F5F3FF] border border-[#8B5CF6]/35 truncate max-w-[260px]">
+                <Building2 className="h-3.5 w-3.5 shrink-0 text-[#22D3EE]" />
                 {hubCtx.selectedHub.name}
                 {hubCtx.selectedHub.location && (
-                  <span className="hidden xs:inline text-[#64748B] font-normal">({hubCtx.selectedHub.location})</span>
+                  <span className="hidden xs:inline text-[#C0B8E0] font-normal">({hubCtx.selectedHub.location})</span>
                 )}
               </span>
             )}
             {hubCtx.isAllHubs && (
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F2F5FA] px-2.5 py-1 font-medium text-[#172B4D] border border-[#CDDAEE]">
-                <Building2 className="h-3.5 w-3.5 shrink-0 text-[#315B9A]" />
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#8B5CF6]/15 px-3 py-1.5 font-medium text-[#F5F3FF] border border-[#8B5CF6]/35">
+                <Building2 className="h-3.5 w-3.5 shrink-0 text-[#22D3EE]" />
                 All Hubs
               </span>
             )}
@@ -702,40 +703,40 @@ export default function Dashboard() {
           {/* SECTION 1: Top Summary & Collection Breakdown */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-[#C0B8E0]">
                 Daily Summary & Collections
               </h2>
             </div>
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {topSummaryCards.map((c) => {
                 const a = accentMap[c.accent];
                 return (
                   <Card
                     key={c.title}
                     hover
-                    className="p-4 sm:p-5 group/kpi cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md w-full min-w-0 border border-neutral-200/80 rounded-2xl bg-white"
+                    className="p-4 sm:p-5 group/kpi cursor-pointer w-full min-w-0"
                     role="button"
                     tabIndex={0}
                     onClick={c.openModal}
                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.openModal(); } }}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <div className={clsx('flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl shrink-0 transition-transform group-hover/kpi:scale-105', a.icon, a.ring)}>
+                      <div className={clsx('flex h-11 w-11 items-center justify-center rounded-2xl shrink-0 transition-transform duration-200 group-hover/kpi:scale-105', a.icon, a.ring)}>
                         <c.icon className="h-5 w-5" />
                       </div>
                       {c.badge && (
-                        <span className={clsx('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide uppercase', c.badgeClass)}>
+                        <span className={clsx('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wide uppercase', c.badgeClass)}>
                           {c.badge}
                         </span>
                       )}
                     </div>
-                    <div className="mt-3.5 min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 truncate">{c.title}</p>
-                      <p className={clsx('mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums truncate', c.stateClass || 'text-neutral-900')}>
+                    <div className="mt-4 min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#C0B8E0] truncate">{c.title}</p>
+                      <p className={clsx('mt-1 text-2xl sm:text-3xl font-bold tracking-tight tabular-nums truncate', c.stateClass || 'text-[#F5F3FF]')}>
                         {c.formatted}
                       </p>
-                      <p className="mt-1 text-xs font-medium text-neutral-500 truncate">{c.sub}</p>
-                      <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 opacity-0 -translate-y-1 transition-all duration-200 group-hover/kpi:opacity-100 group-hover/kpi:translate-y-0">
+                      <p className="mt-1 text-xs font-medium text-[#C0B8E0]/85 truncate">{c.sub}</p>
+                      <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#22D3EE] opacity-0 -translate-y-1 transition-all duration-200 group-hover/kpi:opacity-100 group-hover/kpi:translate-y-0">
                         Click for details <ArrowRight className="h-3 w-3" />
                       </span>
                     </div>
@@ -745,28 +746,30 @@ export default function Dashboard() {
             </div>
 
             {/* Collection Breakdown: Cash & Online */}
-            <div className="grid grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {collectionBreakdownCards.map((c) => {
                 const a = accentMap[c.accent];
                 return (
                   <Card
                     key={c.title}
                     hover
-                    className="p-4 sm:p-5 group/kpi cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md w-full min-w-0 border border-neutral-200/80 rounded-2xl bg-white"
+                    className="p-4 sm:p-5 group/kpi cursor-pointer w-full min-w-0"
                     role="button"
                     tabIndex={0}
                     onClick={c.openModal}
                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.openModal(); } }}
                   >
-                    <div className={clsx('flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl shrink-0 transition-transform group-hover/kpi:scale-105', a.icon, a.ring)}>
-                      <c.icon className="h-5 w-5" />
+                    <div className="flex items-center justify-between gap-2">
+                      <div className={clsx('flex h-11 w-11 items-center justify-center rounded-2xl shrink-0 transition-transform duration-200 group-hover/kpi:scale-105', a.icon, a.ring)}>
+                        <c.icon className="h-5 w-5" />
+                      </div>
                     </div>
                     <div className="mt-3.5 min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 truncate">{c.title}</p>
-                      <p className="mt-1 text-xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 tabular-nums truncate">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#C0B8E0] truncate">{c.title}</p>
+                      <p className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F3FF] tabular-nums truncate">
                         {c.formatted}
                       </p>
-                      <p className="mt-1 text-[11px] sm:text-xs font-medium text-neutral-500 truncate">{c.sub}</p>
+                      <p className="mt-1 text-xs font-medium text-[#C0B8E0]/85 truncate">{c.sub}</p>
                     </div>
                   </Card>
                 );
@@ -777,33 +780,33 @@ export default function Dashboard() {
           {/* SECTION 2: Dues & Recovery Overview */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+              <h2 className="text-xs font-semibold uppercase tracking-widest text-[#C0B8E0]">
                 Dues & Recovery Overview
               </h2>
             </div>
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {duesAndRecoveryCards.map((c) => {
                 const a = accentMap[c.accent];
                 return (
                   <Card
                     key={c.title}
                     hover
-                    className="p-4 sm:p-5 group/dues cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md w-full min-w-0 border border-neutral-200/80 rounded-2xl bg-white"
+                    className="p-4 sm:p-5 group/dues cursor-pointer w-full min-w-0"
                     role="button"
                     tabIndex={0}
                     onClick={c.openModal}
                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.openModal(); } }}
                   >
-                    <div className={clsx('flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl shrink-0 transition-transform group-hover/dues:scale-105', a.icon, a.ring)}>
+                    <div className={clsx('flex h-11 w-11 items-center justify-center rounded-2xl shrink-0 transition-transform duration-200 group-hover/dues:scale-105', a.icon, a.ring)}>
                       <c.icon className="h-5 w-5" />
                     </div>
                     <div className="mt-3.5 min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 truncate">{c.title}</p>
-                      <p className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 tabular-nums truncate">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#C0B8E0] truncate">{c.title}</p>
+                      <p className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F3FF] tabular-nums truncate">
                         {c.formatted}
                       </p>
-                      <p className="mt-1 text-xs font-medium text-neutral-500 truncate">{c.sub}</p>
-                      <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 opacity-0 -translate-y-1 transition-all duration-200 group-hover/dues:opacity-100 group-hover/dues:translate-y-0">
+                      <p className="mt-1 text-xs font-medium text-[#C0B8E0]/85 truncate">{c.sub}</p>
+                      <span className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#22D3EE] opacity-0 -translate-y-1 transition-all duration-200 group-hover/dues:opacity-100 group-hover/dues:translate-y-0">
                         Click for details <ArrowRight className="h-3 w-3" />
                       </span>
                     </div>
@@ -818,25 +821,30 @@ export default function Dashboard() {
       {/* SECTION 3: Performance & Date Toolbar */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Reconciliation Rate Card */}
-        <Card className="p-4 sm:p-5 lg:col-span-1 min-w-0 border border-neutral-200/80 rounded-2xl bg-white">
+        <Card className="p-4 sm:p-5 lg:col-span-1 min-w-0">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-extrabold text-neutral-900">Reconciliation Rate</h3>
-              <p className="text-xs text-neutral-500 mt-0.5 font-medium">
+              <h3 className="text-sm font-bold text-[#F5F3FF]">Reconciliation Rate</h3>
+              <p className="text-xs text-[#C0B8E0] mt-0.5 font-medium">
                 {counts.reconciled} of {entries.length} {entries.length === 1 ? 'entry' : 'entries'} reconciled
               </p>
             </div>
             <span className={clsx(
-              'text-2xl sm:text-3xl font-extrabold tabular-nums',
-              reconciledRate === 100 ? 'text-brand-600' : reconciledRate >= 80 ? 'text-neutral-700' : 'text-amber-500'
+              'text-2xl sm:text-3xl font-bold tabular-nums',
+              reconciledRate === 100 ? 'text-[#34D399]' : reconciledRate >= 80 ? 'text-[#22D3EE]' : 'text-[#FBBF24]'
             )}>
               {reconciledRate}%
             </span>
           </div>
 
-          <div className="mt-3.5 h-3 w-full overflow-hidden rounded-full bg-neutral-100 p-0.5">
+          <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-white/[0.08] p-0.5 ring-1 ring-inset ring-white/10">
             <div
-              className={clsx('h-full rounded-full transition-all duration-700 ease-out', reconciledRate === 100 ? 'bg-gradient-to-r from-brand-600 to-emerald-500' : 'bg-gradient-to-r from-brand-600 to-indigo-500')}
+              className={clsx(
+                'h-full rounded-full transition-all duration-700 ease-out bar-grow',
+                reconciledRate === 100
+                  ? 'bg-gradient-to-r from-[#8B5CF6] via-[#22D3EE] to-[#34D399]'
+                  : 'bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE]'
+              )}
               style={{ width: `${reconciledRate}%` }}
             />
           </div>
@@ -844,40 +852,40 @@ export default function Dashboard() {
           {/* Breakdown counts: compact grid for mobile */}
           <div className="mt-4 grid grid-cols-3 gap-2">
             {[
-              { label: 'Reconciled', count: counts.reconciled, color: 'text-brand-600', dot: 'bg-brand-500' },
-              ...(counts.pending > 0 ? [{ label: 'Pending', count: counts.pending, color: 'text-neutral-500', dot: 'bg-neutral-400' }] : []),
-              { label: 'Shortage', count: counts.shortage, color: 'text-rose-500', dot: 'bg-rose-500' },
-              { label: 'Excess', count: counts.excess, color: 'text-emerald-500', dot: 'bg-emerald-500' },
+              { label: 'Reconciled', count: counts.reconciled, color: 'text-[#34D399]', dot: 'bg-[#34D399]' },
+              ...(counts.pending > 0 ? [{ label: 'Pending', count: counts.pending, color: 'text-[#FBBF24]', dot: 'bg-[#FBBF24]' }] : []),
+              { label: 'Shortage', count: counts.shortage, color: 'text-[#F87171]', dot: 'bg-[#F87171]' },
+              { label: 'Excess', count: counts.excess, color: 'text-[#22D3EE]', dot: 'bg-[#22D3EE]' },
             ].map((s) => (
-              <div key={s.label} className="rounded-xl bg-neutral-50 border border-neutral-200/60 p-2 text-center">
-                <div className="flex items-center justify-center gap-1">
+              <div key={s.label} className="rounded-xl bg-white/[0.05] border border-white/[0.1] p-2.5 text-center">
+                <div className="flex items-center justify-center gap-1.5">
                   <span className={clsx('h-1.5 w-1.5 rounded-full shrink-0', s.dot)} />
-                  <span className={clsx('text-sm sm:text-base font-extrabold tabular-nums', s.color)}>{s.count}</span>
+                  <span className={clsx('text-sm sm:text-base font-bold tabular-nums', s.color)}>{s.count}</span>
                 </div>
-                <p className="mt-0.5 text-[10px] sm:text-[11px] font-semibold text-neutral-500 truncate">{s.label}</p>
+                <p className="mt-0.5 text-[10px] sm:text-[11px] font-medium text-[#C0B8E0] truncate">{s.label}</p>
               </div>
             ))}
           </div>
         </Card>
 
         {/* Date Navigation Toolbar Card */}
-        <Card className="p-4 sm:p-5 lg:col-span-2 min-w-0 flex flex-col justify-between border border-neutral-200/80 rounded-2xl bg-white">
+        <Card className="p-4 sm:p-5 lg:col-span-2 min-w-0 flex flex-col justify-between">
           <div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h3 className="text-sm font-extrabold text-neutral-900">Date Navigation</h3>
-                <p className="text-xs font-medium text-neutral-500 mt-0.5">
+                <h3 className="text-sm font-bold text-[#F5F3FF]">Date Navigation</h3>
+                <p className="text-xs font-medium text-[#C0B8E0] mt-0.5">
                   Select date to inspect daily collection activity
                 </p>
               </div>
-              
+
               {/* Controls */}
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center rounded-xl border border-neutral-200 bg-neutral-50 p-1 shadow-xs">
+                <div className="flex items-center rounded-xl border border-white/[0.14] bg-white/[0.06] p-1 backdrop-blur-md">
                   <button
                     onClick={() => setDate(subDays(date, 1))}
                     aria-label="Previous day"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-200/70 transition active:scale-95 min-h-[44px] min-w-[44px]"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-[#C0B8E0] hover:bg-white/[0.1] hover:text-[#F5F3FF] transition active:scale-95 min-h-[44px] min-w-[44px]"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -887,7 +895,7 @@ export default function Dashboard() {
                       value={dateStr}
                       max={todayStr}
                       onChange={(e) => { const d = parseISO(e.target.value); if (d && !isNaN(d.getTime())) setDate(d); }}
-                      className="border-0 bg-transparent px-2 py-1 text-xs sm:text-sm font-bold text-neutral-800 outline-none focus:ring-0 [color-scheme:light] tabular-nums"
+                      className="border-0 bg-transparent px-2 py-1 text-xs sm:text-sm font-semibold text-[#F5F3FF] outline-none focus:ring-0 [color-scheme:dark] tabular-nums"
                     />
                   </div>
                   <button
@@ -895,10 +903,10 @@ export default function Dashboard() {
                     disabled={isNextDisabled}
                     aria-label="Next day"
                     className={clsx(
-                      'flex h-9 w-9 items-center justify-center rounded-lg text-neutral-600 transition active:scale-95 min-h-[44px] min-w-[44px]',
+                      'flex h-9 w-9 items-center justify-center rounded-lg text-[#C0B8E0] transition active:scale-95 min-h-[44px] min-w-[44px]',
                       isNextDisabled
                         ? 'opacity-30 cursor-not-allowed'
-                        : 'hover:bg-neutral-200/70'
+                        : 'hover:bg-white/[0.1] hover:text-[#F5F3FF]'
                     )}
                   >
                     <ChevronRight className="h-4 w-4" />
@@ -908,7 +916,7 @@ export default function Dashboard() {
                   variant={isDateToday(date) ? 'primary' : 'outline'}
                   size="sm"
                   onClick={() => setDate(new Date())}
-                  className="shrink-0 min-h-[44px] px-3.5 font-bold text-xs sm:text-sm"
+                  className="shrink-0 min-h-[44px] px-4 font-semibold text-xs sm:text-sm"
                 >
                   Today
                 </Button>
@@ -916,7 +924,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-neutral-200/80 pt-4">
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/[0.1] pt-4">
             <Button
               variant="outline"
               size="sm"
@@ -937,8 +945,8 @@ export default function Dashboard() {
                 Import Excel
               </Button>
             )}
-            <div className="ml-auto flex items-center gap-1.5 text-xs font-medium text-neutral-500 bg-neutral-50 px-2.5 py-1 rounded-lg border border-neutral-200/60">
-              <Clock className="h-3.5 w-3.5 shrink-0 text-neutral-400" />
+            <div className="ml-auto flex items-center gap-1.5 text-xs font-medium text-[#C0B8E0] bg-white/[0.06] px-3 py-1.5 rounded-xl border border-white/[0.12] tabular-nums">
+              <Clock className="h-3.5 w-3.5 shrink-0 text-[#22D3EE]" />
               <span>{filtered.length} of {entries.length} shown</span>
             </div>
           </div>
@@ -948,12 +956,12 @@ export default function Dashboard() {
       {/* SECTION 4: Search & Filter Toolbar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#C0B8E0]/80" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by employee name, employee ID, or phone…"
-            className="input-base pl-10 min-h-[44px] text-sm rounded-xl border border-neutral-200 bg-white shadow-xs focus:ring-2 focus:ring-brand-500/20"
+            className="input-base pl-10 min-h-[44px] text-sm rounded-2xl backdrop-blur-md"
           />
         </div>
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
@@ -962,16 +970,16 @@ export default function Dashboard() {
               key={f.key}
               onClick={() => setFilter(f.key)}
               className={clsx(
-                'inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition-all active:scale-95 min-h-[44px]',
+                'inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition-all duration-200 active:scale-95 min-h-[44px] border',
                 filter === f.key
-                  ? 'bg-neutral-900 text-white shadow-sm font-bold'
-                  : 'bg-white border border-neutral-200/80 text-neutral-600 hover:border-neutral-300'
+                  ? 'bg-gradient-to-r from-[#8B5CF6]/45 to-[#22D3EE]/25 border-[#8B5CF6]/60 text-[#F5F3FF] shadow-glow font-semibold'
+                  : 'bg-white/[0.06] border-white/[0.12] text-[#C0B8E0] hover:bg-white/[0.1] hover:text-[#F5F3FF]'
               )}
             >
               {f.label}
               <span className={clsx(
-                'rounded-full px-2 py-0.5 text-[10px] font-extrabold tabular-nums',
-                filter === f.key ? 'bg-white/20 text-current' : 'bg-neutral-100 text-neutral-600 border border-neutral-200/60'
+                'rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums',
+                filter === f.key ? 'bg-white/20 text-[#F5F3FF]' : 'bg-white/[0.08] text-[#C0B8E0]'
               )}>
                 {f.count}
               </span>
@@ -983,15 +991,15 @@ export default function Dashboard() {
       {/* SECTION 5: Staff Activity Table & Denomination Summary */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <div className="xl:col-span-2 min-w-0">
-          <Card className="overflow-hidden border border-neutral-200/80 rounded-2xl bg-white shadow-xs">
-            <div className="px-4 sm:px-5 py-4 border-b border-neutral-200/80 flex items-center justify-between">
+          <div className="glass-table-wrap overflow-hidden">
+            <div className="px-4 sm:px-5 py-4 border-b border-white/[0.12] flex items-center justify-between bg-white/[0.03]">
               <div>
-                <h2 className="font-extrabold text-neutral-900 text-sm sm:text-base">Staff Activity</h2>
-                <p className="text-xs font-medium text-neutral-500 mt-0.5">Collection records for {formatDate(date)}</p>
+                <h2 className="font-bold text-[#F5F3FF] text-sm sm:text-base">Staff Activity</h2>
+                <p className="text-xs font-medium text-[#C0B8E0] mt-0.5">Collection records for {formatDate(date)}</p>
               </div>
             </div>
             {loading ? (
-              <div className="py-20 flex justify-center"><Spinner className="h-6 w-6 text-brand-600" /></div>
+              <div className="py-20 flex justify-center"><Spinner className="h-6 w-6" /></div>
             ) : filtered.length === 0 ? (
               <EmptyState
                 icon={<Inbox className="h-8 w-8" />}
@@ -1004,16 +1012,16 @@ export default function Dashboard() {
                 <StaffActivityMobile entries={filtered} canManage={canManage} setViewing={setViewing} setEditing={setEditing} setEntryModalOpen={setEntryModalOpen} handleDelete={handleDelete} />
               </>
             )}
-          </Card>
+          </div>
         </div>
 
         {/* Denomination Summary */}
         <div className="min-w-0">
-          <Card className="p-4 sm:p-5 border border-neutral-200/80 rounded-2xl bg-white shadow-xs">
+          <Card className="p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 mb-1">
               <div>
-                <h3 className="font-extrabold text-neutral-900 text-sm sm:text-base">Denomination Summary</h3>
-                <p className="text-xs font-medium text-neutral-500 mt-0.5">Aggregated notes for {formatDate(date)}</p>
+                <h3 className="font-bold text-[#F5F3FF] text-sm sm:text-base">Denomination Summary</h3>
+                <p className="text-xs font-medium text-[#C0B8E0] mt-0.5">Aggregated notes for {formatDate(date)}</p>
               </div>
               <CopyDenominationButton entries={filtered} />
             </div>
@@ -1069,34 +1077,34 @@ export default function Dashboard() {
               <kpiDetail.icon className="h-6 w-6 sm:h-7 sm:w-7" />
             </div>
             <div className="min-w-0">
-              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 tabular-nums truncate">
+              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F3FF] tabular-nums truncate">
                 {kpiDetail.isGap && kpiDetail.value < 0 ? '-' : kpiDetail.isGap && kpiDetail.value > 0 ? '+' : ''}
                 {formatINR(Math.abs(kpiDetail.value))}
               </p>
-              <p className="text-xs sm:text-sm text-neutral-500 font-medium truncate">{kpiDetail.label}</p>
+              <p className="text-xs sm:text-sm text-[#C0B8E0] font-medium truncate">{kpiDetail.label}</p>
             </div>
           </div>
           <div className="mt-5">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">Amount Breakdown</p>
-            <div className="max-h-80 overflow-y-auto rounded-xl border border-neutral-200">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#C0B8E0]">Amount Breakdown</p>
+            <div className="max-h-80 overflow-y-auto glass-table-wrap">
               <table className="w-full text-sm">
-                <thead className="sticky top-0 bg-neutral-50 text-neutral-500 text-xs uppercase tracking-wide">
+                <thead className="sticky top-0 text-[#C0B8E0] text-xs uppercase tracking-wide">
                   <tr>
                     <th className="text-left px-4 py-2.5 font-semibold">Name / Detail</th>
                     <th className="text-right px-4 py-2.5 font-semibold">Amount</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-200">
+                <tbody className="divide-y divide-white/[0.08]">
                   {kpiDetail.breakdown.length === 0 ? (
-                    <tr><td colSpan={2} className="px-4 py-8 text-center text-neutral-500">No records available</td></tr>
+                    <tr><td colSpan={2} className="px-4 py-8 text-center text-[#C0B8E0]">No records available</td></tr>
                   ) : (
                     kpiDetail.breakdown.map((b, i) => (
-                      <tr key={i} className="hover:bg-neutral-50 transition-colors">
+                      <tr key={i} className="hover:bg-[#8B5CF6]/10 transition-colors">
                         <td className="px-4 py-2.5">
-                          <div className="font-medium text-neutral-800">{b.label}</div>
-                          {b.sub && <div className="text-xs text-neutral-500">{b.sub}</div>}
+                          <div className="font-medium text-[#F5F3FF]">{b.label}</div>
+                          {b.sub && <div className="text-xs text-[#C0B8E0]">{b.sub}</div>}
                         </td>
-                        <td className={clsx('px-4 py-2.5 text-right font-bold tabular-nums', kpiDetail.isGap && b.amount < 0 ? 'text-red-500' : kpiDetail.isGap && b.amount > 0 ? 'text-amber-500' : 'text-neutral-800')}>
+                        <td className={clsx('px-4 py-2.5 text-right font-bold tabular-nums', kpiDetail.isGap && b.amount < 0 ? 'text-[#F87171]' : kpiDetail.isGap && b.amount > 0 ? 'text-[#FBBF24]' : 'text-[#F5F3FF]')}>
                           {kpiDetail.isGap && b.amount < 0 ? '-' : kpiDetail.isGap && b.amount > 0 ? '+' : ''}{formatINR(Math.abs(b.amount))}
                         </td>
                       </tr>
@@ -1198,10 +1206,10 @@ function CopyDenominationButton({ entries }: { entries: CollectionEntry[] }) {
     <button
       onClick={handleCopy}
       className={clsx(
-        'inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-all active:scale-95 shrink-0 min-h-[44px]',
+        'inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-all duration-200 active:scale-95 shrink-0 min-h-[44px]',
         copied
-          ? 'border-brand-600/30 bg-brand-50 text-brand-600'
-          : 'border-neutral-200 bg-[var(--card-bg)] text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700'
+          ? 'border-[#34D399]/40 bg-[#34D399]/15 text-[#34D399]'
+          : 'border-white/[0.14] bg-white/[0.06] text-[#C0B8E0] hover:bg-white/[0.12] hover:text-[#F5F3FF]'
       )}
     >
       {copied ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -1240,21 +1248,21 @@ function ViewEntryModal({ entry, onClose }: { entry: CollectionEntry | null; onC
               { label: 'Online', value: formatINR(entry.online_amount) },
               { label: 'Total Collection', value: formatINR(entry.total_collection) },
             ].map((s) => (
-              <div key={s.label} className="rounded-xl bg-neutral-50 border border-neutral-200 p-3">
-                <p className="text-xs text-neutral-500">{s.label}</p>
-                <p className="text-base font-bold text-neutral-800 tabular-nums mt-0.5">{s.value}</p>
+              <div key={s.label} className="rounded-xl bg-white/[0.06] border border-white/[0.12] p-3">
+                <p className="text-xs text-[#C0B8E0]">{s.label}</p>
+                <p className="text-base font-bold text-[#F5F3FF] tabular-nums mt-0.5">{s.value}</p>
               </div>
             ))}
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3 flex items-center justify-between">
-              <span className="text-sm text-neutral-500">Gap</span>
-              <span className={clsx('font-bold tabular-nums', entry.gap < 0 ? 'text-red-500' : entry.gap > 0 ? 'text-amber-500' : 'text-brand-600')}>
+            <div className="rounded-xl bg-white/[0.06] border border-white/[0.12] p-3 flex items-center justify-between">
+              <span className="text-sm text-[#C0B8E0]">Gap</span>
+              <span className={clsx('font-bold tabular-nums', entry.gap < 0 ? 'text-[#F87171]' : entry.gap > 0 ? 'text-[#22D3EE]' : 'text-[#34D399]')}>
                 {entry.gap < 0 ? '-' : entry.gap > 0 ? '+' : ''}{formatINR(Math.abs(Number(entry.gap)))}
               </span>
             </div>
-            <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3 flex items-center justify-between">
-              <span className="text-sm text-neutral-500">Status</span>
+            <div className="rounded-xl bg-white/[0.06] border border-white/[0.12] p-3 flex items-center justify-between">
+              <span className="text-sm text-[#C0B8E0]">Status</span>
               <StatusBadge status={entry.status} size="sm" />
             </div>
           </div>
@@ -1262,9 +1270,9 @@ function ViewEntryModal({ entry, onClose }: { entry: CollectionEntry | null; onC
             <DenominationPanel value={denom} onChange={() => {}} />
           </div>
           {entry.remarks && (
-            <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3">
-              <p className="text-xs font-semibold text-amber-500 mb-1">Remarks</p>
-              <p className="text-sm text-neutral-800">{entry.remarks}</p>
+            <div className="rounded-xl bg-[#FBBF24]/10 border border-[#FBBF24]/35 p-3">
+              <p className="text-xs font-semibold text-[#FBBF24] mb-1">Remarks</p>
+              <p className="text-sm text-[#F5F3FF]">{entry.remarks}</p>
             </div>
           )}
         </div>

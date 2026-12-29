@@ -37,26 +37,33 @@ export default function Modal({ open, onClose, title, subtitle, children, footer
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4">
-      <div className="absolute inset-0 bg-[#101D36]/40 animate-fade-in" onClick={closable ? onClose : undefined} />
-      <div className={`relative w-[calc(100vw-1rem)] sm:w-full ${sizes[size]} max-h-[90vh] flex flex-col animate-scale-in overflow-hidden rounded-xl border border-[#E5EAF1] bg-white shadow-dropdown`}>
-        <div className="flex items-start justify-between gap-3 border-b border-[#E5EAF1] bg-white px-4 py-4 sm:px-6">
+      <div className="absolute inset-0 bg-[#0D0722]/65 backdrop-blur-sm animate-fade-in" onClick={closable ? onClose : undefined} />
+      <div
+        className={`relative w-[calc(100vw-1rem)] sm:w-full ${sizes[size]} max-h-[90vh] flex flex-col animate-scale-in overflow-hidden rounded-[20px] border border-white/[0.16] shadow-dropdown`}
+        style={{
+          background: 'var(--modal-surface)',
+          backdropFilter: 'blur(24px)',
+          WebkitBackdropFilter: 'blur(24px)',
+        }}
+      >
+        <div className="flex items-start justify-between gap-3 border-b border-white/[0.12] bg-white/[0.03] px-4 py-4 sm:px-6">
           <div className="min-w-0">
-            <h2 className="text-base sm:text-lg font-semibold tracking-tight text-[#101D36]">{title}</h2>
-            {subtitle && <p className="text-xs sm:text-sm text-[#64748B] mt-0.5">{subtitle}</p>}
+            <h2 className="text-base sm:text-lg font-semibold tracking-tight text-[#F5F3FF]">{title}</h2>
+            {subtitle && <p className="text-xs sm:text-sm text-[#C0B8E0] mt-0.5">{subtitle}</p>}
           </div>
           {closable && (
             <button
               onClick={onClose}
               aria-label="Close modal"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-transparent text-[#64748B] transition hover:border-[#E5EAF1] hover:bg-[#F5F7FA] hover:text-[#101D36]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-[#C0B8E0] transition duration-200 hover:border-white/25 hover:bg-white/[0.12] hover:text-[#F5F3FF] active:scale-95"
             >
               <X className="h-4 w-4" />
             </button>
           )}
         </div>
-        <div className="overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 flex-1 space-y-4 bg-white">{children}</div>
+        <div className="overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 flex-1 space-y-4 text-[#F5F3FF]">{children}</div>
         {footer && (
-          <div className="flex justify-end gap-2.5 border-t border-[#E5EAF1] bg-[#F5F7FA] px-4 py-3 sm:px-6">
+          <div className="flex justify-end gap-2.5 border-t border-white/[0.12] bg-white/[0.03] px-4 py-3 sm:px-6">
             {footer}
           </div>
         )}

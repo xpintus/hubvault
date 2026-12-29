@@ -274,12 +274,12 @@ export default function CollectionEntryModal({
 
   const statusColor =
     status === 'reconciled'
-      ? 'bg-brand-600/20 text-brand-600 ring-brand-600/30'
+      ? 'bg-[#34D399]/15 text-[#34D399] ring-[#34D399]/35'
       : status === 'shortage'
-      ? 'bg-red-500/15 text-red-400 ring-red-500/30'
+      ? 'bg-[#F87171]/15 text-[#F87171] ring-[#F87171]/35'
       : status === 'excess'
-      ? 'bg-amber-500/15 text-amber-400 ring-amber-500/30'
-      : 'bg-[var(--card-bg)] text-neutral-500 ring-neutral-300';
+      ? 'bg-[#22D3EE]/15 text-[#22D3EE] ring-[#22D3EE]/35'
+      : 'bg-[#FBBF24]/15 text-[#FBBF24] ring-[#FBBF24]/35';
 
   return (
     <Modal
@@ -340,19 +340,19 @@ export default function CollectionEntryModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-neutral-700 mb-1.5">Online Collection</label>
+              <label className="block text-sm font-medium text-[#F5F3FF] mb-1.5">Online Collection</label>
               <div className="relative">
-                <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
+                <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#22D3EE]" />
                 <input
                   type="number"
                   name="online_amount"
                   value={form.online_amount}
                   onChange={(e) => setForm({ ...form, online_amount: e.target.value })}
                   placeholder="0"
-                  className="input-base pl-9"
+                  className="input-base pl-9 tabular-nums"
                 />
               </div>
-              {errors.online_amount && <p className="mt-1.5 text-xs text-red-400 font-medium">{errors.online_amount}</p>}
+              {errors.online_amount && <p className="mt-1.5 text-xs text-[#F87171] font-medium">{errors.online_amount}</p>}
             </div>
             <Select
               label="Online Payment Mode"
@@ -379,42 +379,42 @@ export default function CollectionEntryModal({
           />
 
           {/* Live calculation summary */}
-          <div className="rounded-xl bg-gradient-to-br from-neutral-50 to-neutral-100 border border-neutral-200 p-4 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-neutral-700">
-              <div className="rounded-lg bg-brand-600/20 p-1.5 text-brand-600">
+          <div className="rounded-2xl bg-white/[0.06] border border-white/[0.14] p-4 space-y-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#F5F3FF]">
+              <div className="rounded-lg bg-[#8B5CF6]/20 ring-1 ring-inset ring-[#8B5CF6]/40 p-1.5 text-[#C4B5FD]">
                 <Calculator className="h-4 w-4" />
               </div>
               Live Calculation
             </div>
             <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-neutral-500 flex items-center gap-1.5">
-                  <Banknote className="h-3.5 w-3.5 text-brand-600" /> Cash
+                <span className="text-[#C0B8E0] flex items-center gap-1.5">
+                  <Banknote className="h-3.5 w-3.5 text-[#34D399]" /> Cash
                 </span>
-                <span className="font-semibold tabular-nums text-neutral-700">{formatINR(cashTotal)}</span>
+                <span className="font-semibold tabular-nums text-[#F5F3FF]">{formatINR(cashTotal)}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-neutral-500 flex items-center gap-1.5">
-                  <Smartphone className="h-3.5 w-3.5 text-blue-500" /> Online
+                <span className="text-[#C0B8E0] flex items-center gap-1.5">
+                  <Smartphone className="h-3.5 w-3.5 text-[#22D3EE]" /> Online
                 </span>
-                <span className="font-semibold tabular-nums text-neutral-700">{formatINR(online)}</span>
+                <span className="font-semibold tabular-nums text-[#F5F3FF]">{formatINR(online)}</span>
               </div>
-              <div className="flex items-center justify-between border-t border-neutral-200 pt-2.5">
-                <span className="text-neutral-500 font-medium">Total Collection</span>
-                <span className="font-bold tabular-nums text-neutral-800">{formatINR(total)}</span>
+              <div className="flex items-center justify-between border-t border-white/[0.1] pt-2.5">
+                <span className="text-[#C0B8E0] font-medium">Total Collection</span>
+                <span className="font-bold tabular-nums text-[#F5F3FF]">{formatINR(total)}</span>
               </div>
-              <div className="flex items-center justify-between border-t border-neutral-200 pt-2.5">
-                <span className="text-neutral-500 font-medium">Expected COD</span>
-                <span className="font-bold tabular-nums text-neutral-800">{formatINR(expectedCod)}</span>
+              <div className="flex items-center justify-between border-t border-white/[0.1] pt-2.5">
+                <span className="text-[#C0B8E0] font-medium">Expected COD</span>
+                <span className="font-bold tabular-nums text-[#F5F3FF]">{formatINR(expectedCod)}</span>
               </div>
-              <div className="col-span-2 flex items-center justify-between border-t border-neutral-200 pt-2.5">
-                <span className="text-neutral-700 font-bold">Gap</span>
-                <span className={`font-bold tabular-nums ${gap < 0 ? 'text-red-400' : gap > 0 ? 'text-amber-400' : 'text-brand-600'}`}>
+              <div className="col-span-2 flex items-center justify-between border-t border-white/[0.1] pt-2.5">
+                <span className="text-[#F5F3FF] font-bold">Gap</span>
+                <span className={`font-bold tabular-nums ${gap < 0 ? 'text-[#F87171]' : gap > 0 ? 'text-[#22D3EE]' : 'text-[#34D399]'}`}>
                   {gap < 0 ? '-' : gap > 0 ? '+' : ''}{formatINR(Math.abs(gap))}
                 </span>
               </div>
               <div className="col-span-2 flex items-center justify-between">
-                <span className="text-neutral-700 font-bold">Status</span>
+                <span className="text-[#F5F3FF] font-bold">Status</span>
                 <span className={`rounded-lg px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${statusColor}`}>
                   {status.charAt(0).toUpperCase() + status.slice(1)}
                 </span>

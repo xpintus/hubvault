@@ -33,17 +33,17 @@ const icons = {
 };
 
 const styles = {
-  success: 'border-success-500/30 bg-[var(--card-bg)] text-neutral-800',
-  error: 'border-error-500/30 bg-[var(--card-bg)] text-neutral-800',
-  warning: 'border-warning-500/30 bg-[var(--card-bg)] text-neutral-800',
-  info: 'border-brand-500/30 bg-[var(--card-bg)] text-neutral-800',
+  success: 'border-[#34D399]/40 bg-[#1B123C]/90 text-[#F5F3FF]',
+  error: 'border-[#F87171]/40 bg-[#1B123C]/90 text-[#F5F3FF]',
+  warning: 'border-[#FBBF24]/40 bg-[#1B123C]/90 text-[#F5F3FF]',
+  info: 'border-[#22D3EE]/40 bg-[#1B123C]/90 text-[#F5F3FF]',
 };
 
 const iconColors = {
-  success: 'text-success-600 bg-success-500/15',
-  error: 'text-error-600 bg-error-500/15',
-  warning: 'text-warning-600 bg-warning-500/15',
-  info: 'text-brand-600 bg-brand-500/15',
+  success: 'text-[#34D399] bg-[#34D399]/15',
+  error: 'text-[#F87171] bg-[#F87171]/15',
+  warning: 'text-[#FBBF24] bg-[#FBBF24]/15',
+  info: 'text-[#22D3EE] bg-[#22D3EE]/15',
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -79,13 +79,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-dropdown backdrop-blur animate-slide-up ${styles[t.type]}`}
+              className={`pointer-events-auto flex items-start gap-3 rounded-2xl border px-4 py-3 shadow-dropdown backdrop-blur-xl animate-slide-up ${styles[t.type]}`}
             >
               <div className={`shrink-0 rounded-lg p-1 ${iconColors[t.type]}`}>
                 <Icon className="h-4 w-4" />
               </div>
-              <p className="text-sm font-medium flex-1 leading-snug pt-0.5">{t.message}</p>
-              <button onClick={() => remove(t.id)} className="shrink-0 text-neutral-400 hover:text-neutral-700 transition pt-0.5">
+              <p className="text-sm font-medium flex-1 leading-snug pt-0.5 text-[#F5F3FF]">{t.message}</p>
+              <button onClick={() => remove(t.id)} className="shrink-0 text-[#C0B8E0] hover:text-[#F5F3FF] transition pt-0.5">
                 <X className="h-4 w-4" />
               </button>
             </div>

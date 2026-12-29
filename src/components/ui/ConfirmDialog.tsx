@@ -32,11 +32,11 @@ export default function ConfirmDialog({
       size="sm"
       footer={
         <>
-          <button className="btn px-4 py-2 text-neutral-300 bg-neutral-800 hover:bg-neutral-700 active:scale-95" onClick={onClose} disabled={loading}>
+          <button className="btn px-4 py-2 text-[#F5F3FF] bg-white/[0.08] border border-white/15 hover:bg-white/[0.14] active:scale-[0.97]" onClick={onClose} disabled={loading}>
             {cancelLabel}
           </button>
           <button
-            className={`btn px-4 py-2 text-white active:scale-95 ${danger ? 'bg-red-600 hover:bg-red-700 focus:ring-red-500/30' : 'bg-gradient-to-r from-brand-600 to-brand-400 hover:from-brand-700 hover:to-accent-600 focus:ring-brand-500/30 shadow-glow hover:shadow-glow'}`}
+            className={`btn px-4 py-2 active:scale-[0.97] ${danger ? 'bg-[#F87171]/90 text-[#170F35] hover:bg-[#F87171] focus:ring-[#F87171]/40' : 'bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE] text-[#170F35] hover:brightness-110 focus:ring-[#22D3EE]/35 shadow-glow'}`}
             onClick={onConfirm}
             disabled={loading}
           >
@@ -46,10 +46,10 @@ export default function ConfirmDialog({
       }
     >
       <div className="flex gap-4">
-        <div className={`shrink-0 rounded-xl p-3 ${danger ? 'bg-red-500/15 text-red-500' : 'bg-amber-500/15 text-amber-500'}`}>
+        <div className={`shrink-0 rounded-xl p-3 ${danger ? 'bg-[#F87171]/15 text-[#F87171] ring-1 ring-inset ring-[#F87171]/30' : 'bg-[#FBBF24]/15 text-[#FBBF24] ring-1 ring-inset ring-[#FBBF24]/30'}`}>
           <AlertTriangle className="h-5 w-5" />
         </div>
-        <p className="text-sm text-neutral-400 leading-relaxed pt-1.5">{message}</p>
+        <p className="text-sm text-[#C0B8E0] leading-relaxed pt-1.5">{message}</p>
       </div>
     </Modal>
   );
