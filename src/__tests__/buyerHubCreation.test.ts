@@ -39,7 +39,7 @@ describe('registration restored with direct hub_admin access while trials stay r
     expect(auth).toContain("prof.role === 'trial_user' || prof.role === 'guest'");
     expect(auth).toContain("prof.license_status === 'expired'");
     expect(auth).toContain("prof.subscription_status === 'expired'");
-    expect(login).toContain('Create Account');
-    expect(login).toContain('handleSignUp');
+    expect(login).not.toContain('Create Account');
+    expect(login).toContain('handleSignIn');
   });
 });
