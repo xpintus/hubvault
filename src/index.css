@@ -730,6 +730,89 @@ input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: po
   transform: scaleY(1);
 }
 
+/* Login page centered glass animations & readable autofill */
+.login-bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0A0A0A;
+}
+
+.login-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  will-change: transform;
+}
+
+.login-blob-blue {
+  top: -15%;
+  left: -10%;
+  width: 46vw;
+  height: 46vw;
+  max-width: 620px;
+  max-height: 620px;
+  background: #2563EB;
+  opacity: 0.30;
+  animation: blob-drift-a 26s ease-in-out infinite alternate;
+}
+
+.login-blob-white {
+  bottom: -18%;
+  right: -8%;
+  width: 42vw;
+  height: 42vw;
+  max-width: 560px;
+  max-height: 560px;
+  background: #FFFFFF;
+  opacity: 0.14;
+  animation: blob-drift-b 32s ease-in-out infinite alternate;
+}
+
+.login-blob-blue-sm {
+  top: 48%;
+  right: 18%;
+  width: 28vw;
+  height: 28vw;
+  max-width: 380px;
+  max-height: 380px;
+  background: #2563EB;
+  opacity: 0.20;
+  animation: blob-drift-c 38s ease-in-out infinite alternate;
+}
+
+@keyframes login-card-in {
+  0% { opacity: 0; transform: scale(0.96) translate3d(0, 10px, 0); }
+  100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+
+.login-card-enter {
+  animation: login-card-in 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes login-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-8px, 0, 0); }
+  40% { transform: translate3d(8px, 0, 0); }
+  60% { transform: translate3d(-5px, 0, 0); }
+  80% { transform: translate3d(5px, 0, 0); }
+}
+
+.login-card-shake {
+  animation: login-shake 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.login-input:-webkit-autofill,
+.login-input:-webkit-autofill:hover,
+.login-input:-webkit-autofill:focus,
+.login-input:-webkit-autofill:active {
+  -webkit-text-fill-color: #0A0A0A !important;
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -739,13 +822,18 @@ input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: po
     scroll-behavior: auto !important;
   }
   .blue-blob,
-  .hv-hero-glow {
+  .hv-hero-glow,
+  .login-blob {
     animation: none !important;
   }
   .hv-seq,
-  .hv-reveal {
+  .hv-reveal,
+  .login-card-enter {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .login-card-shake {
+    animation: none !important;
   }
   .hv-draw-line-x,
   .hv-draw-line-y {

@@ -1,32 +1,20 @@
-import { Button, Input } from '@/components/ui/primitives';
 import { useToast } from '@/components/ui/Toast';
 import { useAuth } from '@/lib/auth';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
-  BarChart3,
-  Building2,
-  CheckCircle2,
   Eye,
   EyeOff,
+  Lock,
   LogIn,
-  RotateCcw,
-  Scale,
-  ShieldCheck,
+  Mail,
   User,
   UserPlus,
-  Users,
   Wallet,
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-
-const HIGHLIGHTS = [
-  { icon: Scale, label: 'Cash & Online Reconciliation', desc: 'Track COD, UPI, and bank transfers separately.' },
-  { icon: RotateCcw, label: 'Dues & Recovery Control', desc: 'Manage rider shortages and FIFO recoveries.' },
-  { icon: Building2, label: 'Multi-Hub Management', desc: 'Role-scoped views across all branches.' },
-  { icon: BarChart3, label: 'Closing Reports & Analytics', desc: 'One-click Excel and PDF exports.' },
-];
 
 type Mode = 'signin' | 'signup';
 
@@ -39,10 +27,14 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [shakeCount, setShakeCount] = useState(0);
 
   const [signInForm, setSignInForm] = useState({ email: '', password: '' });
   const [signUpForm, setSignUpForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [signUpErrors, setSignUpErrors] = useState<{ name?: string; email?: string; password?: string; confirmPassword?: string }>({});
+
+  const triggerShake = () => setShakeCount((c) => c + 1);
 
   const validateSignUp = (): boolean => {
     const e: typeof signUpErrors = {};
@@ -55,14 +47,21 @@ export default function Login() {
     if (!signUpForm.confirmPassword) e.confirmPassword = 'Please confirm your password';
     else if (signUpForm.confirmPassword !== signUpForm.password) e.confirmPassword = 'Passwords do not match';
     setSignUpErrors(e);
-    return Object.keys(e).length === 0;
+    if (Object.keys(e).length > 0) {
+      triggerShake();
+      return false;
+    }
+    return true;
   };
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
+    setAuthError(null);
     setLoading(true);
     const { error } = await signIn(signInForm.email.trim(), signInForm.password);
     if (error) {
+      setAuthError(error);
+      triggerShake();
       toast.error(error);
       setLoading(false);
     } else {
@@ -72,10 +71,13 @@ export default function Login() {
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
+    setAuthError(null);
     if (!validateSignUp()) return;
     setLoading(true);
     const { error } = await signUp(signUpForm.name.trim(), signUpForm.email.trim(), signUpForm.password);
     if (error) {
+      setAuthError(error);
+      triggerShake();
       toast.error(error);
       setLoading(false);
     } else {
@@ -89,154 +91,184 @@ export default function Login() {
     setShowPassword(false);
     setShowConfirmPassword(false);
     setSignUpErrors({});
+    setAuthError(null);
   };
 
+  const inputClass =
+    'login-input w-full h-12 min-h-[48px] rounded-xl border border-[#D4D4D8] bg-white pl-11 pr-4 text-[16px] text-[#0A0A0A] placeholder:text-[#52525B] outline-none transition-all duration-200 hover:border-[#A1A1AA] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25';
+
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-white">
-      {/* Left Navy Brand Panel */}
-      <div className="hidden lg:flex lg:w-[46%] flex-col justify-between bg-[#101D36] text-white p-12 border-r border-[#172B4D]">
-        <Link to="/" className="flex items-center gap-2.5 w-fit">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#315B9A] text-white">
-            <Wallet className="h-5 w-5" />
-          </div>
-          <div className="leading-tight">
-            <p className="text-base font-bold tracking-tight">HubVault</p>
-            <p className="text-[11px] text-white/60">Collection Reconciliation Suite</p>
-          </div>
-        </Link>
-
-        <div className="max-w-md space-y-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#A2B9DC] mb-2">100% Free Platform</p>
-            <h1 className="text-3xl font-bold tracking-tight leading-tight">
-              Complete collection reconciliation for logistics hubs.
-            </h1>
-            <p className="mt-3 text-sm text-white/70 leading-relaxed">
-              Manage daily cash handovers, online payments, COD reconciliation, deposits, and rider dues in one clean
-              workspace.
-            </p>
-          </div>
-
-          <div className="space-y-3 pt-2">
-            {HIGHLIGHTS.map(({ icon: Icon, label, desc }) => (
-              <div key={label} className="flex items-start gap-3 rounded-lg bg-[#172B4D] border border-white/10 p-3.5">
-                <Icon className="h-4 w-4 text-[#A2B9DC] shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm font-semibold text-white">{label}</p>
-                  <p className="text-xs text-white/65 mt-0.5">{desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-5 text-xs text-white/60">
-          <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-[#16A36A]" /> Secure Auth</span>
-          <span className="inline-flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-[#A2B9DC]" /> Role-Based Access</span>
-          <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A36A]" /> Free Forever</span>
-        </div>
+    <div className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center px-4 py-12 bg-[#0A0A0A]">
+      {/* Black background with slow-moving soft blue and white blurred blobs */}
+      <div className="login-bg-blobs" aria-hidden="true">
+        <div className="login-blob login-blob-blue" />
+        <div className="login-blob login-blob-white" />
+        <div className="login-blob login-blob-blue-sm" />
       </div>
 
-      {/* Right White Form Panel */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-10 bg-[#F5F7FA] relative">
-        <Link
-          to="/"
-          className="absolute top-5 right-5 inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF1] bg-white px-3 py-1.5 text-xs font-medium text-[#64748B] hover:text-[#101D36] hover:bg-[#F5F7FA]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Home
-        </Link>
+      {/* Back to Home link */}
+      <Link
+        to="/"
+        className="relative z-10 sm:fixed sm:top-5 sm:left-5 self-start mb-4 sm:mb-0 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/15 transition-colors duration-200 backdrop-blur-md"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+        Back to Home
+      </Link>
 
-        <div className="w-full max-w-md rounded-xl border border-[#E5EAF1] bg-white p-7 sm:p-8 shadow-card">
-          <Link to="/" className="flex items-center gap-2.5 mb-6 lg:hidden w-fit">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#101D36] text-white">
-              <Wallet className="h-4 w-4" />
+      {/* Centered White Glass Card */}
+      <div
+        key={shakeCount > 0 ? `shake-${shakeCount}` : 'initial'}
+        className={`relative z-10 w-full max-w-[420px] rounded-[20px] border border-white/80 p-9 shadow-2xl ${
+          shakeCount > 0 ? 'login-card-shake' : 'login-card-enter'
+        }`}
+        style={{
+          background: 'rgba(255, 255, 255, 0.88)',
+          backdropFilter: 'blur(24px)',
+          WebkitBackdropFilter: 'blur(24px)',
+        }}
+      >
+        {/* Centered Logo & Brand + Existing Heading */}
+        <div className="flex flex-col items-center text-center mb-6">
+          <Link to="/" className="flex flex-col items-center gap-2.5 group">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0A0A0A] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+              <Wallet className="h-6 w-6" strokeWidth={2.2} />
             </div>
-            <span className="text-base font-bold text-[#101D36]">HubVault</span>
+            <span className="text-xl font-bold tracking-tight text-[#0A0A0A]">HubVault</span>
           </Link>
 
-          <div className="flex gap-1 p-1 rounded-lg bg-[#F5F7FA] border border-[#E5EAF1] mb-6">
-            <button
-              type="button"
-              onClick={() => switchMode('signin')}
-              className={`flex-1 flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition-colors ${
-                mode === 'signin' ? 'bg-[#101D36] text-white' : 'text-[#64748B] hover:text-[#101D36]'
-              }`}
-            >
-              <LogIn className="h-3.5 w-3.5" />
-              Sign In
-            </button>
-            <button
-              type="button"
-              onClick={() => switchMode('signup')}
-              className={`flex-1 flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition-colors ${
-                mode === 'signup' ? 'bg-[#101D36] text-white' : 'text-[#64748B] hover:text-[#101D36]'
-              }`}
-            >
-              <UserPlus className="h-3.5 w-3.5" />
-              Create Account
-            </button>
-          </div>
+          <h2 className="mt-4 text-xl font-bold text-[#0A0A0A] tracking-tight">
+            {mode === 'signin' ? 'Sign in to HubVault' : 'Create your account'}
+          </h2>
+          <p className="text-sm text-[#3F3F46] mt-1">
+            {mode === 'signin'
+              ? 'Enter your credentials to access your hub workspace.'
+              : 'Start managing collections free — no credit card needed.'}
+          </p>
+        </div>
 
-          <div className="mb-6">
-            <h2 className="text-xl font-bold text-[#101D36] tracking-tight">
-              {mode === 'signin' ? 'Sign in to HubVault' : 'Create your account'}
-            </h2>
-            <p className="text-sm text-[#64748B] mt-1">
-              {mode === 'signin'
-                ? 'Enter your credentials to access your hub workspace.'
-                : 'Start managing collections free — no credit card needed.'}
-            </p>
-          </div>
+        {/* Mode Switcher */}
+        <div className="flex gap-1 p-1 rounded-xl bg-[#0A0A0A]/[0.06] border border-[#E4E4E7] mb-5">
+          <button
+            type="button"
+            onClick={() => switchMode('signin')}
+            className={`flex-1 flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-200 ${
+              mode === 'signin'
+                ? 'bg-[#0A0A0A] text-white shadow-sm'
+                : 'text-[#3F3F46] hover:text-[#0A0A0A]'
+            }`}
+          >
+            <LogIn className="h-4 w-4" />
+            Sign In
+          </button>
+          <button
+            type="button"
+            onClick={() => switchMode('signup')}
+            className={`flex-1 flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-200 ${
+              mode === 'signup'
+                ? 'bg-[#0A0A0A] text-white shadow-sm'
+                : 'text-[#3F3F46] hover:text-[#0A0A0A]'
+            }`}
+          >
+            <UserPlus className="h-4 w-4" />
+            Create Account
+          </button>
+        </div>
 
-          {mode === 'signin' ? (
-            <form onSubmit={handleSignIn} className="space-y-4">
-              <Input
-                label="Email"
-                type="email"
-                name="email"
-                value={signInForm.email}
-                onChange={(e) => setSignInForm({ ...signInForm, email: e.target.value })}
-                placeholder="you@company.com"
-                required
-                autoComplete="email"
-              />
+        {/* Clear inline error alert */}
+        {authError && (
+          <div
+            role="alert"
+            className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] px-3.5 py-2.5 text-sm text-[#DC2626] font-medium"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+            <span>{authError}</span>
+          </div>
+        )}
+
+        {mode === 'signin' ? (
+          <form onSubmit={handleSignIn} className="space-y-4">
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-[#3F3F46] mb-1.5">
+                Email
+              </label>
               <div className="relative">
-                <Input
-                  label="Password"
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-[#52525B]" />
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  value={signInForm.email}
+                  onChange={(e) => {
+                    setSignInForm({ ...signInForm, email: e.target.value });
+                    if (authError) setAuthError(null);
+                  }}
+                  placeholder="you@company.com"
+                  required
+                  autoComplete="email"
+                  className={inputClass}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="password" className="block text-sm font-medium text-[#3F3F46] mb-1.5">
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-[#52525B]" />
+                <input
+                  id="password"
                   type={showPassword ? 'text' : 'password'}
                   name="password"
                   value={signInForm.password}
-                  onChange={(e) => setSignInForm({ ...signInForm, password: e.target.value })}
+                  onChange={(e) => {
+                    setSignInForm({ ...signInForm, password: e.target.value });
+                    if (authError) setAuthError(null);
+                  }}
                   placeholder="••••••••"
                   required
                   autoComplete="current-password"
-                  className="pr-10"
+                  className={`${inputClass} pr-12`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-3 top-[34px] text-[#64748B] hover:text-[#101D36]"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg text-[#52525B] hover:text-[#0A0A0A] hover:bg-[#0A0A0A]/[0.06] transition-colors"
                   aria-label="Toggle password visibility"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
                 </button>
               </div>
-              <div className="flex justify-end">
-                <Link to="/forgot-password" className="text-xs font-medium text-[#315B9A] hover:underline">
-                  Forgot password?
-                </Link>
-              </div>
-              <Button type="submit" size="lg" className="w-full" loading={loading} disabled={loading}>
-                Sign In
-                {!loading && <ArrowRight className="h-4 w-4" />}
-              </Button>
-            </form>
-          ) : (
-            <form onSubmit={handleSignUp} className="space-y-4">
+            </div>
+
+            <div className="flex justify-end">
+              <Link to="/forgot-password" className="text-sm font-medium text-[#1D4ED8] hover:underline">
+                Forgot password?
+              </Link>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full h-12 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[16px] font-semibold transition-all duration-200 shadow-sm hover:shadow-glow active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:ring-offset-2"
+            >
+              {loading && (
+                <span className="h-5 w-5 rounded-full border-2 border-white border-t-transparent animate-spin" />
+              )}
+              <span>Sign In</span>
+              {!loading && <ArrowRight className="h-4 w-4" />}
+            </button>
+          </form>
+        ) : (
+          <form onSubmit={handleSignUp} className="space-y-4">
+            <div>
+              <label htmlFor="name" className="block text-sm font-medium text-[#3F3F46] mb-1.5">
+                Full Name
+              </label>
               <div className="relative">
-                <Input
-                  label="Full Name"
+                <User className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-[#52525B]" />
+                <input
+                  id="name"
                   type="text"
                   name="name"
                   value={signUpForm.name}
@@ -245,28 +277,50 @@ export default function Login() {
                     if (signUpErrors.name) setSignUpErrors({ ...signUpErrors, name: undefined });
                   }}
                   placeholder="Your full name"
-                  error={signUpErrors.name}
                   required
-                  className="pr-10"
+                  autoComplete="name"
+                  className={`${inputClass} ${signUpErrors.name ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20' : ''}`}
                 />
-                <User className="absolute right-3 top-[34px] h-4 w-4 text-[#94A3B8]" />
               </div>
-              <Input
-                label="Email"
-                type="email"
-                name="email"
-                value={signUpForm.email}
-                onChange={(e) => {
-                  setSignUpForm({ ...signUpForm, email: e.target.value });
-                  if (signUpErrors.email) setSignUpErrors({ ...signUpErrors, email: undefined });
-                }}
-                placeholder="you@company.com"
-                error={signUpErrors.email}
-                required
-              />
+              {signUpErrors.name && (
+                <p className="mt-1.5 text-xs font-medium text-[#DC2626]">{signUpErrors.name}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="signup-email" className="block text-sm font-medium text-[#3F3F46] mb-1.5">
+                Email
+              </label>
               <div className="relative">
-                <Input
-                  label="Password"
+                <Mail className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-[#52525B]" />
+                <input
+                  id="signup-email"
+                  type="email"
+                  name="email"
+                  value={signUpForm.email}
+                  onChange={(e) => {
+                    setSignUpForm({ ...signUpForm, email: e.target.value });
+                    if (signUpErrors.email) setSignUpErrors({ ...signUpErrors, email: undefined });
+                  }}
+                  placeholder="you@company.com"
+                  required
+                  autoComplete="email"
+                  className={`${inputClass} ${signUpErrors.email ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20' : ''}`}
+                />
+              </div>
+              {signUpErrors.email && (
+                <p className="mt-1.5 text-xs font-medium text-[#DC2626]">{signUpErrors.email}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="signup-password" className="block text-sm font-medium text-[#3F3F46] mb-1.5">
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-[#52525B]" />
+                <input
+                  id="signup-password"
                   type={showPassword ? 'text' : 'password'}
                   name="password"
                   value={signUpForm.password}
@@ -275,22 +329,32 @@ export default function Login() {
                     if (signUpErrors.password) setSignUpErrors({ ...signUpErrors, password: undefined });
                   }}
                   placeholder="At least 6 characters"
-                  error={signUpErrors.password}
                   required
-                  className="pr-10"
+                  autoComplete="new-password"
+                  className={`${inputClass} pr-12 ${signUpErrors.password ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20' : ''}`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-3 top-[34px] text-[#64748B] hover:text-[#101D36]"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg text-[#52525B] hover:text-[#0A0A0A] hover:bg-[#0A0A0A]/[0.06] transition-colors"
                   aria-label="Toggle password visibility"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
                 </button>
               </div>
+              {signUpErrors.password && (
+                <p className="mt-1.5 text-xs font-medium text-[#DC2626]">{signUpErrors.password}</p>
+              )}
+            </div>
+
+            <div>
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-[#3F3F46] mb-1.5">
+                Confirm Password
+              </label>
               <div className="relative">
-                <Input
-                  label="Confirm Password"
+                <Lock className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-[#52525B]" />
+                <input
+                  id="confirmPassword"
                   type={showConfirmPassword ? 'text' : 'password'}
                   name="confirmPassword"
                   value={signUpForm.confirmPassword}
@@ -299,32 +363,44 @@ export default function Login() {
                     if (signUpErrors.confirmPassword) setSignUpErrors({ ...signUpErrors, confirmPassword: undefined });
                   }}
                   placeholder="Re-enter password"
-                  error={signUpErrors.confirmPassword}
                   required
-                  className="pr-10"
+                  autoComplete="new-password"
+                  className={`${inputClass} pr-12 ${signUpErrors.confirmPassword ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20' : ''}`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword((s) => !s)}
-                  className="absolute right-3 top-[34px] text-[#64748B] hover:text-[#101D36]"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg text-[#52525B] hover:text-[#0A0A0A] hover:bg-[#0A0A0A]/[0.06] transition-colors"
                   aria-label="Toggle confirm password visibility"
                 >
-                  {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showConfirmPassword ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
                 </button>
               </div>
-              <Button type="submit" size="lg" className="w-full" loading={loading} disabled={loading}>
-                Create Free Account
-                {!loading && <ArrowRight className="h-4 w-4" />}
-              </Button>
-              <p className="text-center text-xs text-[#64748B]">
-                By continuing, you agree to our{' '}
-                <Link to="/terms" className="font-medium text-[#315B9A] hover:underline">Terms</Link>
-                {' '}and{' '}
-                <Link to="/privacy" className="font-medium text-[#315B9A] hover:underline">Privacy Policy</Link>.
-              </p>
-            </form>
-          )}
-        </div>
+              {signUpErrors.confirmPassword && (
+                <p className="mt-1.5 text-xs font-medium text-[#DC2626]">{signUpErrors.confirmPassword}</p>
+              )}
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full h-12 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[16px] font-semibold transition-all duration-200 shadow-sm hover:shadow-glow active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:ring-offset-2"
+            >
+              {loading && (
+                <span className="h-5 w-5 rounded-full border-2 border-white border-t-transparent animate-spin" />
+              )}
+              <span>Create Free Account</span>
+              {!loading && <ArrowRight className="h-4 w-4" />}
+            </button>
+
+            <p className="text-center text-xs text-[#3F3F46]">
+              By continuing, you agree to our{' '}
+              <Link to="/terms" className="font-medium text-[#1D4ED8] hover:underline">Terms</Link>
+              {' '}and{' '}
+              <Link to="/privacy" className="font-medium text-[#1D4ED8] hover:underline">Privacy Policy</Link>.
+            </p>
+          </form>
+        )}
       </div>
     </div>
   );
