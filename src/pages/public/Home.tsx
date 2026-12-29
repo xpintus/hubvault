@@ -6,7 +6,6 @@ import {
   CalendarCheck2,
   CheckCircle2,
   ChevronDown,
-  Clock,
   Database,
   FileSpreadsheet,
   Landmark,
@@ -32,8 +31,6 @@ const OPERATION_TYPES = [
   { icon: Building2, label: 'Multi-Branch Networks' },
   { icon: Users, label: 'Hub Managers & Cashiers' },
 ];
-
-const SAMPLE_STATUS_CYCLE: Array<'Matched' | 'Due'> = ['Matched', 'Matched', 'Due'];
 
 const HOW_IT_WORKS = [
   {
@@ -122,49 +119,22 @@ function useRevealOnce<T extends HTMLElement>(threshold = 0.16) {
   return { ref, visible };
 }
 
-function FlowConnector({ delayOffset = '0s' }: { delayOffset?: string }) {
-  return (
-    <>
-      {/* Desktop Horizontal Connector */}
-      <div className="hidden md:flex items-center relative w-24 lg:w-32 h-10 shrink-0" aria-hidden="true">
-        <div className="hv-flow-line-h h-[2px] w-full rounded-full" />
-        {/* Travelling ₹ note */}
-        <span
-          className="hv-travel-token-x inline-flex items-center justify-center rounded border border-white/30 bg-[#0A0A0A]/90 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-sm"
-          style={{ animationDelay: delayOffset }}
-        >
-          ₹
-        </span>
-        {/* Travelling payment dot */}
-        <span
-          className="hv-travel-token-x h-2.5 w-2.5 rounded-full bg-[#60A5FA] shadow-[0_0_10px_#2563EB]"
-          style={{ animationDelay: `calc(${delayOffset} + 1.4s)` }}
-        />
-      </div>
+type StoryPhase = 'depart' | 'dropoff' | 'payment' | 'return' | 'verify';
 
-      {/* Mobile Vertical Connector */}
-      <div className="flex md:hidden justify-center relative w-10 h-16 shrink-0" aria-hidden="true">
-        <div className="hv-flow-line-v w-[2px] h-full rounded-full" />
-        <span
-          className="hv-travel-token-y inline-flex items-center justify-center rounded border border-white/30 bg-[#0A0A0A]/90 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-sm"
-          style={{ animationDelay: delayOffset }}
-        >
-          ₹
-        </span>
-        <span
-          className="hv-travel-token-y h-2.5 w-2.5 rounded-full bg-[#60A5FA] shadow-[0_0_10px_#2563EB]"
-          style={{ animationDelay: `calc(${delayOffset} + 1.4s)` }}
-        />
-      </div>
-    </>
-  );
-}
+const STORY_PHASES: Array<{ key: StoryPhase; ms: number }> = [
+  { key: 'depart', ms: 2200 },   // 0.0–2.2s: Rider leaves hub with parcel
+  { key: 'dropoff', ms: 1300 },  // 2.2–3.5s: Parcel moves to customer
+  { key: 'payment', ms: 2200 },  // 3.5–5.7s: COD cash to rider OR Online straight to Hub
+  { key: 'return', ms: 2200 },   // 5.7–7.9s: Rider returns to hub (deposits cash if COD)
+  { key: 'verify', ms: 2100 },   // 7.9–10.0s: Dot Hub → HubVault, Matched / Due
+];
 
-function CollectionFlowVisual() {
+function DeliveryStoryVisual() {
   const reducedMotion = usePrefersReducedMotion();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [inView, setInView] = useState(true);
-  const [cycleIdx, setCycleIdx] = useState(0);
+  const [phaseIdx, setPhaseIdx] = useState(0);
+  const [loopCount, setLoopCount] = useState(0);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -181,108 +151,374 @@ function CollectionFlowVisual() {
 
   useEffect(() => {
     if (reducedMotion || !inView) return;
-    const id = window.setInterval(() => {
-      setCycleIdx((c) => (c + 1) % SAMPLE_STATUS_CYCLE.length);
-    }, 2800);
-    return () => window.clearInterval(id);
-  }, [reducedMotion, inView]);
+    const current = STORY_PHASES[phaseIdx];
+    const timer = window.setTimeout(() => {
+      if (phaseIdx === STORY_PHASES.length - 1) {
+        setPhaseIdx(0);
+        setLoopCount((c) => c + 1);
+      } else {
+        setPhaseIdx((i) => i + 1);
+      }
+    }, current.ms);
+    return () => window.clearTimeout(timer);
+  }, [phaseIdx, inView, reducedMotion]);
 
-  const status = reducedMotion ? 'Matched' : SAMPLE_STATUS_CYCLE[cycleIdx];
-  const isDue = status === 'Due';
+  const phase: StoryPhase = reducedMotion ? 'verify' : STORY_PHASES[phaseIdx].key;
+  const isOnlineLoop = !reducedMotion && loopCount % 2 === 1;
+  const isDueLoop = !reducedMotion && (loopCount + 1) % 3 === 0;
+
+  // Rider X position along the middle road (Customer left ~x=245, Hub right ~x=640)
+  const riderX =
+    reducedMotion ? 440 :
+    phase === 'depart' ? 255 :
+    phase === 'dropoff' ? 255 :
+    phase === 'payment' ? 255 :
+    phase === 'return' ? 635 :
+    635;
+
+  // Rider starts facing left (from hub toward customer), flips right when returning
+  const facingRight = phase === 'return' || phase === 'verify';
+  const riderMoving = !reducedMotion && (phase === 'depart' || phase === 'return');
+  const parcelWithRider = reducedMotion || phase === 'depart';
+  const parcelAtCustomer = !reducedMotion && (phase === 'dropoff' || phase === 'payment' || phase === 'return' || phase === 'verify');
+  const showCashToRider = !isOnlineLoop && (phase === 'payment' || phase === 'return');
+  const showOnlineArc = isOnlineLoop && phase === 'payment';
+  const showHubVaultDot = !reducedMotion && phase === 'verify';
+  const vaultResolved = reducedMotion || phase === 'verify';
+  const showMatched = vaultResolved && !isDueLoop;
+  const showDue = vaultResolved && isDueLoop;
+
+  const caption =
+    phase === 'depart' || phase === 'dropoff'
+      ? 'Out for delivery'
+      : phase === 'payment'
+        ? 'Payment collected'
+        : phase === 'return'
+          ? 'Deposited at hub'
+          : isDueLoop
+            ? 'Due'
+            : 'Matched';
 
   return (
     <div
       ref={containerRef}
-      className={`hv-seq mt-12 lg:mt-16 mx-auto max-w-4xl px-2 ${inView ? '' : 'hv-flow-paused'}`}
-      style={{ animationDelay: '340ms' }}
-      aria-label="Collection flow from COD cash and online payment through Hub to HubVault"
+      className={`hv-seq mt-12 lg:mt-14 mx-auto w-full max-w-[1100px] ${inView ? '' : 'hv-story-paused'}`}
+      style={{ animationDelay: '320ms' }}
+      aria-label="Delivery story animation showing rider, customer, payment, hub, and HubVault"
     >
-      <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2">
-        {/* Stage 1: Collection */}
-        <div className="flex flex-col items-center gap-2.5 shrink-0">
-          <div className="flex flex-row md:flex-col items-center gap-2.5">
-            <div className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs sm:text-sm font-medium text-white backdrop-blur-md">
-              <Banknote className="h-4 w-4 text-[#60A5FA] shrink-0" />
-              <span>COD cash</span>
-            </div>
-            <div className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs sm:text-sm font-medium text-white backdrop-blur-md">
-              <Smartphone className="h-4 w-4 text-[#60A5FA] shrink-0" />
-              <span>Online payment</span>
-            </div>
-          </div>
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#D4D4D8]">Collection</span>
-        </div>
+      {/* Open full-width flat SVG scene */}
+      <div className="w-full overflow-hidden">
+        <svg
+          viewBox="0 0 1000 250"
+          className="w-full h-auto block select-none"
+          role="img"
+          aria-label="Flat vector delivery reconciliation flow"
+        >
+          {/* Subtle online payment arc (Customer phone straight to Hub record, bypassing rider) */}
+          <path
+            id="online-arc-path"
+            d="M 162 128 C 280 24, 580 24, 705 112"
+            fill="none"
+            stroke={showOnlineArc ? 'rgba(37, 99, 235, 0.55)' : 'rgba(255, 255, 255, 0.08)'}
+            strokeWidth="2"
+            strokeDasharray="6 6"
+            style={{ transition: 'stroke 300ms ease' }}
+          />
 
-        <FlowConnector delayOffset="0s" />
+          {/* Road surface across the middle */}
+          <line x1="160" y1="202" x2="682" y2="202" stroke="rgba(255,255,255,0.28)" strokeWidth="2" strokeLinecap="round" />
+          <line x1="175" y1="210" x2="670" y2="210" stroke="rgba(255,255,255,0.14)" strokeWidth="2" strokeDasharray="12 10" />
 
-        {/* Stage 2: Hub */}
-        <div className="flex flex-col items-center gap-2.5 shrink-0">
-          <div className="flex h-16 w-16 sm:h-[72px] sm:w-[72px] items-center justify-center rounded-2xl border border-white/20 bg-white/[0.08] text-white backdrop-blur-md shadow-[0_0_24px_rgba(37,99,235,0.18)]">
-            <Building2 className="h-7 w-7 sm:h-8 sm:w-8 text-[#93C5FD]" strokeWidth={1.8} />
-          </div>
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#D4D4D8]">Hub</span>
-        </div>
+          {/* Thin glowing connector line: Hub -> HubVault */}
+          <line
+            x1="806"
+            y1="152"
+            x2="862"
+            y2="152"
+            stroke={showHubVaultDot ? '#2563EB' : 'rgba(37, 99, 235, 0.45)'}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            style={{ transition: 'stroke 250ms ease' }}
+          />
+          {showHubVaultDot && (
+            <g className="hv-hub-to-vault-dot">
+              <circle cx="806" cy="152" r="5" fill="#60A5FA" />
+            </g>
+          )}
 
-        <FlowConnector delayOffset="0.55s" />
+          {/* ================= CUSTOMER & HOUSE (LEFT) ================= */}
+          <g transform="translate(54, 76)">
+            {/* House roof */}
+            <path d="M0 44L48 6L96 44" fill="#18181B" stroke="rgba(255,255,255,0.65)" strokeWidth="2" strokeLinejoin="round" />
+            {/* House body */}
+            <rect x="10" y="44" width="76" height="82" rx="4" fill="#111114" stroke="rgba(255,255,255,0.55)" strokeWidth="2" />
+            {/* Door */}
+            <rect x="44" y="76" width="28" height="50" rx="3" fill="#1E293B" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
+            <circle cx="66" cy="103" r="2" fill="#93C5FD" />
+            {/* Window */}
+            <rect x="20" y="62" width="16" height="18" rx="2" fill="rgba(37,99,235,0.28)" stroke="rgba(147,197,253,0.65)" strokeWidth="1.5" />
+            {/* Customer standing at door */}
+            <g transform="translate(88, 56)">
+              <circle cx="14" cy="12" r="9" fill="#F5F3FF" />
+              <path d="M4 54V34C4 28.5 8.5 24 14 24C19.5 24 24 28.5 24 34V54" fill="#2563EB" />
+              <rect x="7" y="54" width="5" height="16" rx="2" fill="#D4D4D8" />
+              <rect x="16" y="54" width="5" height="16" rx="2" fill="#D4D4D8" />
+              {/* Phone held up during online payment loop */}
+              {showOnlineArc && (
+                <g transform="translate(22, 22)">
+                  <rect x="0" y="0" width="9" height="15" rx="2" fill="#0A0A0A" stroke="#60A5FA" strokeWidth="1.6" />
+                  <rect x="2" y="3" width="5" height="7" rx="0.8" fill="#2563EB" />
+                </g>
+              )}
+            </g>
+            {/* Delivered parcel beside customer */}
+            <g
+              style={{
+                opacity: parcelAtCustomer ? 1 : 0,
+                transform: parcelAtCustomer ? 'translate(116px, 102px)' : 'translate(168px, 84px)',
+                transition: 'transform 650ms cubic-bezier(0.22,1,0.36,1), opacity 350ms ease',
+              }}
+            >
+              <rect x="0" y="0" width="24" height="22" rx="3" fill="#B45309" stroke="#FDE68A" strokeWidth="1.5" />
+              <line x1="12" y1="0" x2="12" y2="22" stroke="#FDE68A" strokeWidth="1.5" />
+              <line x1="0" y1="10" x2="24" y2="10" stroke="rgba(255,255,255,0.4)" strokeWidth="1" />
+            </g>
+          </g>
+          <text x="108" y="232" textAnchor="middle" fill="#D4D4D8" fontSize="13" fontWeight="600" fontFamily="Inter, sans-serif">
+            Customer
+          </text>
 
-        {/* Stage 3: HubVault */}
-        <div className="flex flex-col items-center gap-2.5 shrink-0">
-          <div className="relative flex items-center justify-center">
-            <div
-              className={`hv-vault-ring absolute -inset-2.5 rounded-[22px] border border-[#2563EB]/60 ${
-                isDue ? 'hv-vault-ring-due' : 'hv-vault-ring-matched'
-              }`}
-              aria-hidden="true"
-            />
-            <div className="relative flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl border border-white/25 bg-white/[0.1] text-white backdrop-blur-md shadow-2xl">
-              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          {/* ================= ONLINE PAYMENT PACKET (DIRECT TO HUB) ================= */}
+          {showOnlineArc && (
+            <g
+              key={`online-${loopCount}`}
+              className="hv-online-packet"
+              style={{ offsetPath: "path('M 162 128 C 280 24, 580 24, 705 112')" }}
+            >
+              <circle cx="0" cy="0" r="8" fill="#2563EB" stroke="#FFFFFF" strokeWidth="2" />
+              <text x="0" y="3.5" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="700" fontFamily="Inter, sans-serif">
+                ₹
+              </text>
+            </g>
+          )}
+
+          {/* Payment Tag (above road/arc during payment phase) */}
+          {phase === 'payment' && (
+            <g className="hv-caption-enter">
+              <rect
+                x={isOnlineLoop ? 368 : 190}
+                y={isOnlineLoop ? 26 : 108}
+                width={isOnlineLoop ? 132 : 96}
+                height="28"
+                rx="14"
+                fill="#111114"
+                stroke={isOnlineLoop ? '#2563EB' : '#16A34A'}
+                strokeWidth="1.5"
+              />
+              <text
+                x={isOnlineLoop ? 434 : 238}
+                y={isOnlineLoop ? 44 : 126}
+                textAnchor="middle"
+                fill="#FFFFFF"
+                fontSize="12"
+                fontWeight="600"
+                fontFamily="Inter, sans-serif"
+              >
+                {isOnlineLoop ? 'Online payment' : 'COD cash'}
+              </text>
+            </g>
+          )}
+
+          {/* ================= RIDER ON BIKE (MIDDLE) ================= */}
+          <g
+            style={{
+              transform: `translate(${riderX}px, 146px)`,
+              transition: reducedMotion
+                ? 'none'
+                : phase === 'depart' || phase === 'return'
+                  ? 'transform 2100ms cubic-bezier(0.42, 0, 0.58, 1)'
+                  : 'transform 300ms ease',
+            }}
+          >
+            {/* Flip group horizontally to face travel direction */}
+            <g
+              style={{
+                transform: facingRight ? 'scaleX(-1)' : 'scaleX(1)',
+                transformOrigin: '0px 30px',
+                transition: 'transform 220ms ease',
+              }}
+            >
+              <g className={riderMoving ? 'hv-rider-bounce' : ''}>
+                {/* Back wheel */}
+                <g transform="translate(22, 46)">
+                  <g className={riderMoving ? 'hv-wheel-spin' : ''}>
+                    <circle cx="0" cy="0" r="12" fill="#0A0A0A" stroke="#FFFFFF" strokeWidth="2.5" />
+                    <line x1="-10" y1="0" x2="10" y2="0" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" />
+                    <line x1="0" y1="-10" x2="0" y2="10" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" />
+                  </g>
+                </g>
+                {/* Front wheel (rider faces left) */}
+                <g transform="translate(-26, 46)">
+                  <g className={riderMoving ? 'hv-wheel-spin' : ''}>
+                    <circle cx="0" cy="0" r="12" fill="#0A0A0A" stroke="#FFFFFF" strokeWidth="2.5" />
+                    <line x1="-10" y1="0" x2="10" y2="0" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" />
+                    <line x1="0" y1="-10" x2="0" y2="10" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" />
+                  </g>
+                </g>
+                {/* Bike frame */}
                 <path
-                  d="M22 4L7 10.5V21C7 30.2 13.4 38.4 22 40.5C30.6 38.4 37 30.2 37 21V10.5L22 4Z"
-                  fill="rgba(37,99,235,0.22)"
-                  stroke="#FFFFFF"
-                  strokeWidth="2"
+                  d="M-26 46L-16 24H12L22 46M-16 24L-22 14H-10"
+                  fill="none"
+                  stroke="#60A5FA"
+                  strokeWidth="3"
+                  strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                {isDue ? (
-                  <path
-                    d="M22 15V23M22 28.5V29"
-                    stroke="#F59E0B"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-                ) : (
-                  <path
-                    d="M15.5 22.5L20 27L29 17.5"
-                    stroke="#4ADE80"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+                <rect x="-8" y="21" width="22" height="5" rx="2" fill="#FFFFFF" />
+                {/* Rider body */}
+                <circle cx="-2" cy="0" r="7.5" fill="#F5F3FF" />
+                <path d="M-8 1H5L6 -5H-6Z" fill="#2563EB" />
+                <path d="M-7 10C-7 7 5 7 5 10L6 25H-10Z" fill="#2563EB" />
+                <path d="M-8 13L-18 16" stroke="#F5F3FF" strokeWidth="2.5" strokeLinecap="round" />
+
+                {/* Parcel box on rear rack (visible leaving hub) */}
+                {parcelWithRider && (
+                  <g transform="translate(8, 2)">
+                    <rect x="0" y="0" width="22" height="20" rx="3" fill="#B45309" stroke="#FDE68A" strokeWidth="1.5" />
+                    <line x1="11" y1="0" x2="11" y2="20" stroke="#FDE68A" strokeWidth="1.5" />
+                  </g>
                 )}
-              </svg>
-            </div>
-          </div>
 
-          <span className="text-xs font-semibold uppercase tracking-widest text-white">HubVault</span>
+                {/* COD ₹ note carried back to hub */}
+                {showCashToRider && (
+                  <g
+                    transform={phase === 'payment' ? 'translate(-44, 6)' : 'translate(10, 6)'}
+                    style={{ transition: 'transform 520ms cubic-bezier(0.22,1,0.36,1)' }}
+                  >
+                    <rect x="0" y="0" width="26" height="15" rx="3" fill="#16A34A" stroke="#DCFCE7" strokeWidth="1.2" />
+                    <text
+                      x="13"
+                      y="11"
+                      textAnchor="middle"
+                      fill="#FFFFFF"
+                      fontSize="10"
+                      fontWeight="700"
+                      fontFamily="Inter, sans-serif"
+                      transform={facingRight ? 'scale(-1,1) translate(-26,0)' : undefined}
+                    >
+                      ₹
+                    </text>
+                  </g>
+                )}
+              </g>
+            </g>
+          </g>
 
-          <div
-            key={status}
-            className={`hv-badge-pop inline-flex min-h-[28px] items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold text-white shadow-sm ${
-              isDue ? 'bg-[#B45309]' : 'bg-[#16A34A]'
-            }`}
-          >
-            {isDue ? (
-              <>
-                <Clock className="h-3.5 w-3.5" />
-                Due
-              </>
+          {/* ================= HUB BUILDING (RIGHT) ================= */}
+          <g transform="translate(684, 82)">
+            {/* Building base */}
+            <rect x="0" y="20" width="122" height="100" rx="6" fill="#111114" stroke="rgba(255,255,255,0.65)" strokeWidth="2" />
+            {/* Roof fascia */}
+            <rect x="-6" y="10" width="134" height="16" rx="4" fill="#2563EB" />
+            {/* Hub sign bar */}
+            <rect x="26" y="34" width="70" height="10" rx="3" fill="rgba(255,255,255,0.2)" />
+            {/* Shutter bay */}
+            <rect x="24" y="60" width="74" height="60" rx="3" fill="#18181B" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" />
+            <line x1="24" y1="74" x2="98" y2="74" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
+            <line x1="24" y1="88" x2="98" y2="88" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
+            <line x1="24" y1="102" x2="98" y2="102" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
+          </g>
+          <text x="745" y="232" textAnchor="middle" fill="#D4D4D8" fontSize="13" fontWeight="600" fontFamily="Inter, sans-serif">
+            Hub
+          </text>
+
+          {/* ================= HUBVAULT SHIELD (FAR RIGHT) ================= */}
+          <g transform="translate(906, 152)">
+            {/* Pulse ring */}
+            <circle
+              cx="0"
+              cy="0"
+              r="46"
+              fill="none"
+              stroke={showDue ? '#B45309' : showMatched ? '#16A34A' : '#2563EB'}
+              strokeWidth="2"
+              className={vaultResolved && !reducedMotion ? 'hv-shield-ring' : ''}
+              opacity={vaultResolved ? 0.85 : 0.3}
+            />
+            {/* Shield */}
+            <path
+              d="M0 -42L36 -27V0C36 22 20 39 0 45C-20 39 -36 22 -36 0V-27L0 -42Z"
+              fill="#111114"
+              stroke={showDue ? '#F59E0B' : showMatched ? '#4ADE80' : '#FFFFFF'}
+              strokeWidth="2.5"
+              strokeLinejoin="round"
+              style={{ transition: 'stroke 250ms ease' }}
+            />
+            <path
+              d="M0 -34L28 -22V0C28 17 15 31 0 36C-15 31 -28 17 -28 0V-22L0 -34Z"
+              fill={showDue ? 'rgba(180,83,9,0.25)' : showMatched ? 'rgba(22,163,74,0.25)' : 'rgba(37,99,235,0.25)'}
+              style={{ transition: 'fill 250ms ease' }}
+            />
+            {showDue ? (
+              <path d="M0 -14V4M0 13V14" stroke="#F59E0B" strokeWidth="4.5" strokeLinecap="round" />
             ) : (
-              <>
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                Matched
-              </>
+              <path
+                d="M-13 1L-4 10L15 -10"
+                fill="none"
+                stroke={showMatched ? '#4ADE80' : '#93C5FD'}
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             )}
-          </div>
+          </g>
+          <text x="906" y="232" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="600" fontFamily="Inter, sans-serif">
+            HubVault
+          </text>
+
+          {/* Status tag next to/above HubVault shield */}
+          {vaultResolved && (
+            <g className="hv-caption-enter">
+              <rect
+                x="864"
+                y="62"
+                width="84"
+                height="26"
+                rx="13"
+                fill={showDue ? '#B45309' : '#16A34A'}
+              />
+              <text
+                x="906"
+                y="79"
+                textAnchor="middle"
+                fill="#FFFFFF"
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="Inter, sans-serif"
+              >
+                {showDue ? 'Due' : 'Matched'}
+              </text>
+            </g>
+          )}
+        </svg>
+      </div>
+
+      {/* Single short step caption under the scene */}
+      <div className="mt-4 flex items-center justify-center">
+        <div
+          key={`${phase}-${isDueLoop}`}
+          className="hv-caption-enter inline-flex min-h-[34px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-sm font-semibold text-white"
+        >
+          <span
+            className={`h-2 w-2 rounded-full ${
+              phase === 'verify'
+                ? isDueLoop
+                  ? 'bg-[#B45309]'
+                  : 'bg-[#16A34A]'
+                : 'bg-[#2563EB]'
+            }`}
+          />
+          <span>{caption}</span>
         </div>
       </div>
     </div>
@@ -381,7 +617,7 @@ export default function Home() {
             </div>
           </div>
 
-          <CollectionFlowVisual />
+          <DeliveryStoryVisual />
         </div>
       </section>
 
