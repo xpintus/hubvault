@@ -20,11 +20,11 @@ export default function DenominationPanel({ value, onChange, compact = false }: 
   };
 
   return (
-    <div className={clsx('rounded-2xl border border-white/[0.12] bg-white/[0.04]', compact ? 'p-3' : 'p-4')}>
+    <div className={clsx('rounded-2xl border border-[#E4E4E7] bg-[#F5F7FB]', compact ? 'p-3' : 'p-4')}>
       {!compact && (
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold text-[#F5F3FF]">Note Denominations</h3>
-          <span className="text-xs text-[#C0B8E0]">Auto-calculates cash total</span>
+          <h3 className="text-sm font-semibold text-[var(--text-primary)]">Note Denominations</h3>
+          <span className="text-xs text-[var(--text-secondary)]">Auto-calculates cash total</span>
         </div>
       )}
       <div className="space-y-1.5">
@@ -35,17 +35,17 @@ export default function DenominationPanel({ value, onChange, compact = false }: 
           return (
             <div key={d.key} className={clsx(
               'flex items-center gap-3 rounded-xl px-2.5 py-1.5 transition-all duration-200',
-              active ? 'bg-white/[0.08] ring-1 ring-inset ring-[#8B5CF6]/40' : 'bg-transparent'
+              active ? 'bg-white shadow-sm ring-1 ring-inset ring-[#BFDBFE]' : 'bg-transparent'
             )}>
               <div className={clsx(
                 'w-12 shrink-0 text-sm font-bold text-center rounded-lg py-1 transition-colors tabular-nums',
-                active ? 'bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] text-[#F5F3FF] shadow-glow' : 'bg-white/[0.07] text-[#C0B8E0]'
+                active ? 'bg-[var(--primary)] text-white shadow-sm' : 'bg-[#E4E4E7] text-[var(--text-label)]'
               )}>{d.label}</div>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => setQty(d.key, qty - 1)}
-                  className="h-7 w-7 rounded-lg border border-white/[0.14] bg-white/[0.06] text-[#C0B8E0] flex items-center justify-center hover:bg-white/[0.12] hover:text-[#F5F3FF] active:scale-90 transition disabled:opacity-30 disabled:cursor-not-allowed"
+                  className="h-7 w-7 rounded-lg border border-[#D4D4D8] bg-white text-[var(--text-label)] flex items-center justify-center hover:bg-[#F5F7FB] hover:text-[var(--text-primary)] active:scale-90 transition disabled:text-[#A1A1AA] disabled:cursor-not-allowed"
                   disabled={qty <= 0}
                 >
                   <Minus className="h-3.5 w-3.5" />
@@ -56,22 +56,22 @@ export default function DenominationPanel({ value, onChange, compact = false }: 
                   value={qty || ''}
                   onChange={(e) => setQty(d.key, Number(e.target.value))}
                   placeholder="0"
-                  className="w-16 text-center rounded-lg border border-white/[0.14] bg-white/[0.06] px-1 py-1 text-sm text-[#F5F3FF] placeholder:text-[#988EC2] outline-none focus:border-[#22D3EE] focus:ring-2 focus:ring-[#22D3EE]/20 transition tabular-nums"
+                  className="w-16 text-center rounded-lg border border-[#D4D4D8] bg-white px-1 py-1 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] outline-none focus:border-[var(--primary)] focus:ring-2 focus:ring-[#2563EB]/20 transition tabular-nums"
                 />
                 <button
                   type="button"
                   onClick={() => setQty(d.key, qty + 1)}
-                  className="h-7 w-7 rounded-lg border border-white/[0.14] bg-white/[0.06] text-[#C0B8E0] flex items-center justify-center hover:bg-white/[0.12] hover:text-[#F5F3FF] active:scale-90 transition"
+                  className="h-7 w-7 rounded-lg border border-[#D4D4D8] bg-white text-[var(--text-label)] flex items-center justify-center hover:bg-[#F5F7FB] hover:text-[var(--text-primary)] active:scale-90 transition"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
               </div>
-              <div className="flex-1 text-right text-xs text-[#C0B8E0] tabular-nums">
+              <div className="flex-1 text-right text-xs text-[var(--text-secondary)] tabular-nums">
                 {active ? `${qty} × ${d.label}` : ''}
               </div>
               <div className={clsx(
                 'w-24 text-right text-sm font-semibold tabular-nums transition-colors',
-                active ? 'text-[#F5F3FF]' : 'text-[#C0B8E0]/60'
+                active ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'
               )}>
                 {formatINR(lineTotal)}
               </div>
@@ -79,9 +79,9 @@ export default function DenominationPanel({ value, onChange, compact = false }: 
           );
         })}
       </div>
-      <div className="mt-3 pt-3 border-t border-white/[0.12] flex items-center justify-between">
-        <span className="text-sm font-semibold text-[#F5F3FF]">Total Cash</span>
-        <span className="text-lg font-bold text-[#34D399] tabular-nums">{formatINR(total)}</span>
+      <div className="mt-3 pt-3 border-t border-[#E4E4E7] flex items-center justify-between">
+        <span className="text-sm font-semibold text-[var(--text-primary)]">Total Cash</span>
+        <span className="text-lg font-bold text-[var(--status-success-text)] tabular-nums">{formatINR(total)}</span>
       </div>
     </div>
   );

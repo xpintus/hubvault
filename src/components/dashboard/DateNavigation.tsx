@@ -30,22 +30,22 @@ export const DateNavigation: React.FC<DateNavigationProps> = ({
   totalEntriesCount,
 }) => {
   return (
-    <Card className="p-4 sm:p-5 lg:col-span-2 min-w-0 flex flex-col justify-between border border-neutral-200/80 rounded-2xl bg-white">
+    <Card className="p-4 sm:p-5 lg:col-span-2 min-w-0 flex flex-col justify-between">
       <div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-sm font-extrabold text-neutral-900">Date Navigation</h3>
-            <p className="text-xs font-medium text-neutral-500 mt-0.5">
+            <h3 className="text-sm font-bold text-[var(--text-primary)]">Date Navigation</h3>
+            <p className="text-xs font-medium text-[var(--text-secondary)] mt-0.5">
               Select date to inspect daily collection activity
             </p>
           </div>
-          
+
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center rounded-xl border border-neutral-200 bg-neutral-50 p-1 shadow-xs">
+            <div className="flex items-center rounded-xl border border-[#D4D4D8] bg-white p-1">
               <button
                 onClick={() => setDate(subDays(date, 1))}
                 aria-label="Previous day"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-200/70 transition active:scale-95 min-h-[44px] min-w-[44px]"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--text-label)] hover:bg-[#F5F7FB] transition active:scale-95 min-h-[44px] min-w-[44px]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -58,7 +58,7 @@ export const DateNavigation: React.FC<DateNavigationProps> = ({
                     const d = parseISO(e.target.value);
                     if (d && !isNaN(d.getTime())) setDate(d);
                   }}
-                  className="border-0 bg-transparent px-2 py-1 text-xs sm:text-sm font-bold text-neutral-800 outline-none focus:ring-0 [color-scheme:light] tabular-nums"
+                  className="border-0 bg-transparent px-2 py-1 text-xs sm:text-sm font-semibold text-[var(--text-primary)] outline-none focus:ring-0 [color-scheme:light] tabular-nums"
                 />
               </div>
               <button
@@ -66,10 +66,10 @@ export const DateNavigation: React.FC<DateNavigationProps> = ({
                 disabled={isNextDisabled}
                 aria-label="Next day"
                 className={clsx(
-                  'flex h-9 w-9 items-center justify-center rounded-lg text-neutral-600 transition active:scale-95 min-h-[44px] min-w-[44px]',
+                  'flex h-9 w-9 items-center justify-center rounded-lg text-[var(--text-label)] transition active:scale-95 min-h-[44px] min-w-[44px]',
                   isNextDisabled
-                    ? 'opacity-30 cursor-not-allowed'
-                    : 'hover:bg-neutral-200/70'
+                    ? 'text-[#A1A1AA] cursor-not-allowed'
+                    : 'hover:bg-[#F5F7FB]'
                 )}
               >
                 <ChevronRight className="h-4 w-4" />
@@ -79,7 +79,7 @@ export const DateNavigation: React.FC<DateNavigationProps> = ({
               variant={isDateToday(date) ? 'primary' : 'outline'}
               size="sm"
               onClick={() => setDate(new Date())}
-              className="shrink-0 min-h-[44px] px-3.5 font-bold text-xs sm:text-sm"
+              className="shrink-0 min-h-[44px] px-3.5 font-semibold text-xs sm:text-sm"
             >
               Today
             </Button>
@@ -87,7 +87,7 @@ export const DateNavigation: React.FC<DateNavigationProps> = ({
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-neutral-200/80 pt-4">
+      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E4E4E7] pt-4">
         <Button
           variant="outline"
           size="sm"
@@ -108,8 +108,8 @@ export const DateNavigation: React.FC<DateNavigationProps> = ({
             Import Excel
           </Button>
         )}
-        <div className="ml-auto flex items-center gap-1.5 text-xs font-medium text-neutral-500 bg-neutral-50 px-2.5 py-1 rounded-lg border border-neutral-200/60">
-          <Clock className="h-3.5 w-3.5 shrink-0 text-neutral-400" />
+        <div className="ml-auto flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] bg-white px-2.5 py-1.5 rounded-lg border border-[#E4E4E7] tabular-nums">
+          <Clock className="h-3.5 w-3.5 shrink-0 text-[var(--text-label)]" />
           <span>{filteredCount} of {totalEntriesCount} shown</span>
         </div>
       </div>

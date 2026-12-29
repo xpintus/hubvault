@@ -167,14 +167,14 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
             </div>
             <div className="min-w-0 leading-tight">
               <p className="truncate text-[20px] font-bold tracking-tight text-white">HubVault</p>
-              <p className="text-xs font-medium text-white/60 mt-0.5">Reconciliation Suite</p>
+              <p className="text-xs font-medium text-[var(--sidebar-muted)] mt-0.5">Reconciliation Suite</p>
             </div>
           </Link>
 
           <button
             onClick={onClose}
             aria-label="Close navigation"
-            className="lg:hidden flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white/75 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95"
+            className="lg:hidden flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-[var(--sidebar-muted)] hover:bg-white/10 hover:text-[var(--sidebar-text)] transition-colors duration-200 active:scale-95"
           >
             <X className="h-[22px] w-[22px]" />
           </button>
@@ -183,7 +183,7 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
             onClick={onToggleCollapse}
             aria-label="Collapse sidebar"
             className={clsx(
-              'hidden lg:flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white/65 hover:bg-white/10 hover:text-white transition-colors duration-200 active:scale-95',
+              'hidden lg:flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-[var(--sidebar-muted)] hover:bg-white/10 hover:text-[var(--sidebar-text)] transition-colors duration-200 active:scale-95',
               collapsed && 'lg:hidden'
             )}
           >
@@ -222,7 +222,7 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
               <div key={section} className="space-y-1.5">
                 <p
                   className={clsx(
-                    'px-3 pb-1 text-[11px] font-semibold uppercase tracking-widest text-white/45',
+                    'px-3 pb-1 text-[11px] font-semibold uppercase tracking-widest text-[var(--sidebar-muted)]',
                     collapsed && 'lg:hidden'
                   )}
                 >
@@ -242,8 +242,8 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
                           'relative flex min-h-[48px] h-12 items-center gap-3 rounded-xl px-3 text-[16px] font-medium transition-colors duration-200 active:scale-[0.98]',
                           collapsed && 'lg:justify-center lg:px-0',
                           isActive
-                            ? 'bg-[#2563EB] text-white shadow-sm'
-                            : 'text-white/80 hover:bg-white/10 hover:text-white'
+                            ? 'bg-[var(--primary)] text-[var(--sidebar-text)] shadow-sm'
+                            : 'text-[var(--sidebar-text)] hover:bg-white/10 hover:text-[var(--sidebar-text)]'
                         )
                       }
                     >
@@ -252,7 +252,7 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
                           <item.icon
                             className={clsx(
                               'h-[22px] w-[22px] shrink-0 transition-colors duration-200',
-                              isActive ? 'text-white' : 'text-white/75'
+                              isActive ? 'text-[var(--sidebar-text)]' : 'text-[var(--sidebar-muted)]'
                             )}
                             strokeWidth={1.9}
                           />
@@ -301,8 +301,8 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
                   'relative flex min-h-[48px] h-12 items-center gap-3 rounded-xl px-3 text-[16px] font-medium transition-colors duration-200 active:scale-[0.98]',
                   collapsed && 'lg:justify-center lg:px-0',
                   isActive
-                    ? 'bg-[#2563EB] text-white shadow-sm'
-                    : 'text-white/80 hover:bg-white/10 hover:text-white'
+                    ? 'bg-[var(--primary)] text-[var(--sidebar-text)] shadow-sm'
+                    : 'text-[var(--sidebar-text)] hover:bg-white/10 hover:text-[var(--sidebar-text)]'
                 )
               }
             >
@@ -311,7 +311,7 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
                   <SETTINGS_ITEM.icon
                     className={clsx(
                       'h-[22px] w-[22px] shrink-0 transition-colors duration-200',
-                      isActive ? 'text-white' : 'text-white/75'
+                      isActive ? 'text-[var(--sidebar-text)]' : 'text-[var(--sidebar-muted)]'
                     )}
                     strokeWidth={1.9}
                   />
@@ -327,19 +327,19 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
               collapsed && 'lg:justify-center lg:px-0'
             )}
           >
-            <div className="h-8 w-8 rounded-full bg-[#2563EB] text-white flex items-center justify-center font-semibold text-xs shrink-0">
+            <div className="h-8 w-8 rounded-full bg-[var(--primary)] text-[var(--sidebar-text)] flex items-center justify-center font-semibold text-xs shrink-0">
               {profile?.name?.charAt(0).toUpperCase() ?? 'U'}
             </div>
             <div className={clsx('min-w-0 flex-1 leading-tight', collapsed && 'lg:hidden')}>
-              <p className="text-sm font-medium text-white truncate">{profile?.name}</p>
-              <p className="text-[11px] text-white/60 truncate">{profile ? ROLE_LABELS[profile.role] : ''}</p>
+              <p className="text-sm font-medium text-[var(--sidebar-text)] truncate">{profile?.name}</p>
+              <p className="text-[11px] text-[var(--sidebar-muted)] truncate">{profile ? ROLE_LABELS[profile.role] : ''}</p>
             </div>
             <button
               onClick={handleSignOut}
               title="Sign out"
               aria-label="Sign out"
               className={clsx(
-                'flex h-12 w-12 -my-1 -mr-1.5 shrink-0 items-center justify-center rounded-xl text-white/75 hover:bg-white/15 hover:text-white transition-colors duration-200 active:scale-95',
+                'flex h-12 w-12 -my-1 -mr-1.5 shrink-0 items-center justify-center rounded-xl text-[var(--sidebar-muted)] hover:bg-white/15 hover:text-[var(--sidebar-text)] transition-colors duration-200 active:scale-95',
                 collapsed && 'lg:hidden'
               )}
             >

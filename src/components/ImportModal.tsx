@@ -121,7 +121,7 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
     >
       {!preview && (
         <div
-          className="border-2 border-dashed border-white/20 bg-white/[0.04] rounded-2xl p-10 text-center hover:border-[#8B5CF6]/65 hover:bg-[#8B5CF6]/[0.08] transition duration-200 cursor-pointer group"
+          className="border-2 border-dashed border-[#D4D4D8] bg-[#F5F7FB] rounded-2xl p-10 text-center hover:border-[var(--primary)] hover:bg-[#EFF6FF] transition duration-200 cursor-pointer group"
           onClick={() => fileRef.current?.click()}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
@@ -130,11 +130,11 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
             if (f) handleFile(f);
           }}
         >
-          <div className="mx-auto h-16 w-16 rounded-2xl bg-[#8B5CF6]/20 text-[#22D3EE] flex items-center justify-center mb-4 ring-1 ring-[#8B5CF6]/40 group-hover:scale-110 transition-transform duration-200">
+          <div className="mx-auto h-16 w-16 rounded-2xl bg-[#EFF6FF] text-[var(--link-color)] flex items-center justify-center mb-4 ring-1 ring-inset ring-[#BFDBFE] group-hover:scale-110 transition-transform duration-200">
             <Upload className="h-8 w-8" />
           </div>
-          <p className="text-sm font-semibold text-[#F5F3FF]">Click to upload or drag and drop</p>
-          <p className="text-xs text-[#C0B8E0] mt-1">Excel files only (.xlsx, .xls)</p>
+          <p className="text-sm font-semibold text-[var(--text-primary)]">Click to upload or drag and drop</p>
+          <p className="text-xs text-[var(--text-secondary)] mt-1">Excel files only (.xlsx, .xls)</p>
           <input
             ref={fileRef}
             type="file"
@@ -145,8 +145,8 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
               if (f) handleFile(f);
             }}
           />
-          <div className="mt-5 inline-flex items-center gap-1.5 text-xs text-[#C0B8E0] rounded-xl bg-white/[0.06] px-3 py-2 ring-1 ring-white/15">
-            <FileSpreadsheet className="h-4 w-4 text-[#22D3EE]" />
+          <div className="mt-5 inline-flex items-center gap-1.5 text-xs text-[var(--text-label)] rounded-xl bg-white px-3 py-2 ring-1 ring-inset ring-[#E4E4E7]">
+            <FileSpreadsheet className="h-4 w-4 text-[var(--link-color)]" />
             Need the right format?
             <button
               type="button"
@@ -154,7 +154,7 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
                 e.stopPropagation();
                 downloadImportTemplate();
               }}
-              className="text-[#22D3EE] hover:underline font-semibold"
+              className="text-[var(--link-color)] hover:underline font-semibold"
             >
               Download template
             </button>
@@ -165,26 +165,26 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
       {preview && !result && (
         <div className="space-y-4">
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-2xl bg-white/[0.06] border border-white/[0.12] p-3 text-center">
-              <p className="text-2xl font-bold text-[#F5F3FF] tabular-nums">{preview.totalRows}</p>
-              <p className="text-xs text-[#C0B8E0] mt-0.5">Total Rows</p>
+            <div className="rounded-2xl bg-[#F5F7FB] border border-[#E4E4E7] p-3 text-center">
+              <p className="text-2xl font-bold text-[var(--text-primary)] tabular-nums">{preview.totalRows}</p>
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">Total Rows</p>
             </div>
-            <div className="rounded-2xl bg-[#34D399]/12 border border-[#34D399]/35 p-3 text-center">
-              <p className="text-2xl font-bold text-[#34D399] tabular-nums">{preview.valid.length}</p>
-              <p className="text-xs text-[#34D399] mt-0.5">Valid</p>
+            <div className="rounded-2xl bg-[#F0FDF4] border border-[#BBF7D0] p-3 text-center">
+              <p className="text-2xl font-bold text-[var(--status-success-text)] tabular-nums">{preview.valid.length}</p>
+              <p className="text-xs text-[var(--status-success-text)] mt-0.5">Valid</p>
             </div>
-            <div className="rounded-2xl bg-[#F87171]/12 border border-[#F87171]/35 p-3 text-center">
-              <p className="text-2xl font-bold text-[#F87171] tabular-nums">{preview.failed.length}</p>
-              <p className="text-xs text-[#F87171] mt-0.5">With Errors</p>
+            <div className="rounded-2xl bg-[#FEF2F2] border border-[#FECACA] p-3 text-center">
+              <p className="text-2xl font-bold text-[var(--status-danger)] tabular-nums">{preview.failed.length}</p>
+              <p className="text-xs text-[var(--status-danger)] mt-0.5">With Errors</p>
             </div>
           </div>
 
           {preview.failed.length > 0 && (
-            <div className="rounded-2xl border border-[#F87171]/35 bg-[#F87171]/10 p-3 max-h-40 overflow-y-auto">
-              <p className="text-xs font-semibold text-[#F87171] mb-2 flex items-center gap-1.5">
+            <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-3 max-h-40 overflow-y-auto">
+              <p className="text-xs font-semibold text-[var(--status-danger)] mb-2 flex items-center gap-1.5">
                 <AlertTriangle className="h-4 w-4" /> Errors found ({preview.failed.length})
               </p>
-              <ul className="space-y-1 text-xs text-[#FCA5A5]">
+              <ul className="space-y-1 text-xs text-[var(--status-danger)]">
                 {preview.failed.map((r, i) => (
                   <li key={i}>
                     Row {r.rowIndex}: {r.errors.join(', ')}
@@ -196,10 +196,10 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
 
           {preview.valid.length > 0 && (
             <div>
-              <p className="text-sm font-semibold text-[#F5F3FF] mb-2">Preview of valid rows</p>
-              <div className="overflow-x-auto glass-table-wrap">
-                <table className="w-full text-xs">
-                  <thead className="text-[#C0B8E0]">
+              <p className="text-sm font-semibold text-[var(--text-primary)] mb-2">Preview of valid rows</p>
+              <div className="overflow-x-auto rounded-xl border border-[#E4E4E7] bg-white">
+                <table className="w-full text-xs bg-white">
+                  <thead className="bg-[#F8FAFC] text-[var(--text-label)] sticky top-0">
                     <tr>
                       <th className="text-left px-3 py-2 font-semibold">Date</th>
                       <th className="text-left px-3 py-2 font-semibold">Employee</th>
@@ -209,21 +209,21 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
                       <th className="text-right px-3 py-2 font-semibold">Online</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/[0.08]">
+                  <tbody className="divide-y divide-[#E4E4E7]">
                     {preview.valid.slice(0, 10).map((r, i) => (
-                      <tr key={i} className="hover:bg-[#8B5CF6]/10 transition">
-                        <td className="px-3 py-2 text-[#C0B8E0] tabular-nums">{r.collection_date}</td>
-                        <td className="px-3 py-2 text-[#F5F3FF] font-medium">{r.collectorName}</td>
-                        <td className="px-3 py-2 text-[#C0B8E0] font-mono">{r.employeeId}</td>
-                        <td className="px-3 py-2 text-right tabular-nums text-[#C0B8E0]">{r.expected_cod}</td>
-                        <td className="px-3 py-2 text-right tabular-nums text-[#34D399]">{r.cash_amount}</td>
-                        <td className="px-3 py-2 text-right tabular-nums text-[#22D3EE]">{r.online_amount}</td>
+                      <tr key={i} className="bg-white hover:bg-[#EFF6FF]/60 transition">
+                        <td className="px-3 py-2 text-[var(--text-label)] tabular-nums">{r.collection_date}</td>
+                        <td className="px-3 py-2 text-[var(--text-primary)] font-medium">{r.collectorName}</td>
+                        <td className="px-3 py-2 text-[var(--text-secondary)] font-mono">{r.employeeId}</td>
+                        <td className="px-3 py-2 text-right tabular-nums text-[var(--text-label)]">{r.expected_cod}</td>
+                        <td className="px-3 py-2 text-right tabular-nums text-[var(--status-success-text)]">{r.cash_amount}</td>
+                        <td className="px-3 py-2 text-right tabular-nums text-[var(--link-color)]">{r.online_amount}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
                 {preview.valid.length > 10 && (
-                  <p className="text-center text-xs text-[#C0B8E0] py-2 bg-white/[0.04]">
+                  <p className="text-center text-xs text-[var(--text-secondary)] py-2 bg-[#F8FAFC]">
                     + {preview.valid.length - 10} more valid rows
                   </p>
                 )}
@@ -236,25 +236,25 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
       {result && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-[#34D399]/35 bg-[#34D399]/10 p-5 text-center">
-              <div className="mx-auto h-12 w-12 rounded-xl bg-[#34D399]/20 text-[#34D399] flex items-center justify-center mb-3">
+            <div className="rounded-2xl border border-[#BBF7D0] bg-[#F0FDF4] p-5 text-center">
+              <div className="mx-auto h-12 w-12 rounded-xl bg-[#16A34A]/15 text-[var(--status-success-text)] flex items-center justify-center mb-3">
                 <CheckCircle2 className="h-7 w-7" />
               </div>
-              <p className="text-3xl font-bold text-[#34D399] tabular-nums">{result.success}</p>
-              <p className="text-sm text-[#34D399] mt-1">Imported successfully</p>
+              <p className="text-3xl font-bold text-[var(--status-success-text)] tabular-nums">{result.success}</p>
+              <p className="text-sm text-[var(--status-success-text)] mt-1">Imported successfully</p>
             </div>
-            <div className="rounded-2xl border border-[#F87171]/35 bg-[#F87171]/10 p-5 text-center">
-              <div className="mx-auto h-12 w-12 rounded-xl bg-[#F87171]/20 text-[#F87171] flex items-center justify-center mb-3">
+            <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-5 text-center">
+              <div className="mx-auto h-12 w-12 rounded-xl bg-[#DC2626]/15 text-[var(--status-danger)] flex items-center justify-center mb-3">
                 <XCircle className="h-7 w-7" />
               </div>
-              <p className="text-3xl font-bold text-[#F87171] tabular-nums">{result.failed}</p>
-              <p className="text-sm text-[#F87171] mt-1">Failed to import</p>
+              <p className="text-3xl font-bold text-[var(--status-danger)] tabular-nums">{result.failed}</p>
+              <p className="text-sm text-[var(--status-danger)] mt-1">Failed to import</p>
             </div>
           </div>
           {result.errors.length > 0 && (
-            <div className="rounded-2xl border border-[#FBBF24]/35 bg-[#FBBF24]/10 p-3 max-h-40 overflow-y-auto">
-              <p className="text-xs font-semibold text-[#FBBF24] mb-2">Import errors</p>
-              <ul className="space-y-1 text-xs text-[#FDE68A]">
+            <div className="rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] p-3 max-h-40 overflow-y-auto">
+              <p className="text-xs font-semibold text-[var(--status-warning)] mb-2">Import errors</p>
+              <ul className="space-y-1 text-xs text-[var(--text-primary)]">
                 {result.errors.map((e, i) => (
                   <li key={i}>{e}</li>
                 ))}

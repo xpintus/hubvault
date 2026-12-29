@@ -33,7 +33,7 @@ export const KPICard: React.FC<KPICardProps> = ({
   return (
     <Card
       hover
-      className="p-4 sm:p-5 group/kpi cursor-pointer w-full min-w-0 border border-[#E5EAF1] rounded-xl bg-white"
+      className="p-4 sm:p-5 group/kpi cursor-pointer w-full min-w-0"
       role="button"
       tabIndex={0}
       onClick={openModal}
@@ -45,8 +45,8 @@ export const KPICard: React.FC<KPICardProps> = ({
       }}
     >
       <div className="flex items-center justify-between gap-2">
-        <div className={clsx('flex h-9 w-9 items-center justify-center rounded-lg shrink-0', a.icon, a.ring)}>
-          <Icon className="h-4 w-4" />
+        <div className={clsx('flex h-10 w-10 items-center justify-center rounded-xl shrink-0', a.icon, a.ring)}>
+          <Icon className="h-5 w-5" />
         </div>
         {badge && (
           <span className={clsx('inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide', badgeClass)}>
@@ -55,13 +55,13 @@ export const KPICard: React.FC<KPICardProps> = ({
         )}
       </div>
       <div className="mt-3 min-w-0">
-        <p className="text-xs font-medium text-[#64748B] truncate">{title}</p>
-        <p className={clsx('mt-1 text-2xl font-bold tracking-tight tabular-nums truncate', stateClass || 'text-[#101D36]')}>
+        <p className="text-xs font-semibold text-[var(--text-label)] truncate">{title}</p>
+        <p className={clsx('mt-1 text-2xl font-bold tracking-tight tabular-nums truncate', stateClass || 'text-[var(--text-primary)]')}>
           {formatted}
         </p>
-        <p className="mt-1 text-xs text-[#64748B] truncate">{sub}</p>
-        <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-[#315B9A] opacity-0 transition-opacity duration-150 group-hover/kpi:opacity-100">
-          View details <ArrowRight className="h-3 w-3" />
+        <p className="mt-1 text-xs text-[var(--text-secondary)] truncate">{sub}</p>
+        <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[var(--link-color)]">
+          View details <ArrowRight className="h-3.5 w-3.5" />
         </span>
       </div>
     </Card>

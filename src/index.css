@@ -19,15 +19,18 @@
   /* Core Design Tokens */
   --bg-page: #F5F7FB;
   --text-primary: #0A0A0A;
+  --text-label: #3F3F46;
   --text-secondary: #52525B;
-  --text-muted: #71717A;
+  --text-muted: #52525B;
+  --link-color: #1D4ED8;
   --sidebar-bg: #0A0A0A;
   --sidebar-text: #FFFFFF;
-  --sidebar-muted: rgba(255, 255, 255, 0.65);
+  --sidebar-muted: #D4D4D8;
   --primary: #2563EB;
   --primary-hover: #1D4ED8;
   --primary-soft: rgba(37, 99, 235, 0.10);
   --status-success: #16A34A;
+  --status-success-text: #15803D;
   --status-warning: #B45309;
   --status-danger: #DC2626;
 
@@ -157,7 +160,7 @@
   --input-bg: #FFFFFF;
   --input-border: #D4D4D8;
   --input-text: #0A0A0A;
-  --input-placeholder: #71717A;
+  --input-placeholder: #52525B;
   --skeleton-base: #EEF2F7;
   --skeleton-hi: #E2E8F0;
   --glow-rgb: 37 99 235;

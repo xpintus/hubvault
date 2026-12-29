@@ -66,10 +66,10 @@ export function CopyDenominationButton({ entries }: { entries: CollectionEntry[]
     <button
       onClick={handleCopy}
       className={clsx(
-        'inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-all active:scale-95 shrink-0 min-h-[44px]',
+        'inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all active:scale-95 shrink-0 min-h-[44px]',
         copied
-          ? 'border-brand-600/30 bg-brand-50 text-brand-600'
-          : 'border-neutral-200 bg-[var(--card-bg)] text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700'
+          ? 'border-[#16A34A]/30 bg-[#16A34A]/10 text-[var(--status-success-text)]'
+          : 'border-[#D4D4D8] bg-white text-[var(--text-label)] hover:border-[var(--primary)] hover:bg-[#EFF6FF] hover:text-[var(--link-color)]'
       )}
     >
       {copied ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -93,11 +93,11 @@ export const DenominationSummary: React.FC<{ entries: CollectionEntry[]; formatt
   formattedDate,
 }) => {
   return (
-    <Card className="p-4 sm:p-5 border border-neutral-200/80 rounded-2xl bg-white shadow-xs">
+    <Card className="p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2 mb-1">
         <div>
-          <h3 className="font-extrabold text-neutral-900 text-sm sm:text-base">Denomination Summary</h3>
-          <p className="text-xs font-medium text-neutral-500 mt-0.5">Aggregated notes for {formattedDate}</p>
+          <h3 className="font-bold text-[var(--text-primary)] text-sm sm:text-base">Denomination Summary</h3>
+          <p className="text-xs font-medium text-[var(--text-secondary)] mt-0.5">Aggregated notes for {formattedDate}</p>
         </div>
         <CopyDenominationButton entries={entries} />
       </div>

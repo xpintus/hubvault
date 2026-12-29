@@ -50,12 +50,12 @@ export function Card({ className, children, hover = false, ...rest }: { classNam
 
 export function Badge({ children, color = 'slate', className }: { children: ReactNode; color?: string; className?: string }) {
   const colors: Record<string, string> = {
-    slate: 'bg-[#F1F5F9] text-[#52525B] ring-[#E4E4E7]',
-    green: 'bg-[#16A34A]/10 text-[#16A34A] ring-[#16A34A]/25',
-    red: 'bg-[#DC2626]/10 text-[#DC2626] ring-[#DC2626]/25',
-    amber: 'bg-[#B45309]/10 text-[#B45309] ring-[#B45309]/25',
-    blue: 'bg-[#2563EB]/10 text-[#2563EB] ring-[#2563EB]/25',
-    yellow: 'bg-[#B45309]/10 text-[#B45309] ring-[#B45309]/25',
+    slate: 'bg-[#F1F5F9] text-[var(--text-label)] ring-[#E4E4E7]',
+    green: 'bg-[#16A34A]/10 text-[var(--status-success-text)] ring-[#16A34A]/25',
+    red: 'bg-[#DC2626]/10 text-[var(--status-danger)] ring-[#DC2626]/25',
+    amber: 'bg-[#B45309]/10 text-[var(--status-warning)] ring-[#B45309]/25',
+    blue: 'bg-[#2563EB]/10 text-[var(--link-color)] ring-[#2563EB]/25',
+    yellow: 'bg-[#B45309]/10 text-[var(--status-warning)] ring-[#B45309]/25',
   };
   return (
     <span className={clsx('inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset whitespace-nowrap', colors[color] || colors.slate, className)}>
