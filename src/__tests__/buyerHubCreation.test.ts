@@ -26,7 +26,7 @@ describe('registration restored with direct hub_admin access while trials stay r
     expect(auth).not.toContain("role: 'guest'");
   });
 
-  it('blocks trial endpoints and legacy trial_user, guest, and expired logins', () => {
+  it('blocks trial endpoints and legacy trial_user/guest logins without blocking expired hub admins', () => {
     const fn = readFileSync(resolve('supabase/functions/manage-user/index.ts'), 'utf8');
     const auth = readFileSync(resolve('src/lib/auth.tsx'), 'utf8');
     const login = readFileSync(resolve('src/pages/Login.tsx'), 'utf8');
@@ -37,8 +37,8 @@ describe('registration restored with direct hub_admin access while trials stay r
     expect(fn).toContain('return jsonError(403, "Trial accounts have been removed.");');
 
     expect(auth).toContain("prof.role === 'trial_user' || prof.role === 'guest'");
-    expect(auth).toContain("prof.license_status === 'expired'");
-    expect(auth).toContain("prof.subscription_status === 'expired'");
+    expect(auth).not.toContain("prof.license_status === 'expired'");
+    expect(auth).not.toContain("prof.subscription_status === 'expired'");
     expect(login).not.toContain('Create Account');
     expect(login).toContain('LoginForm');
   });

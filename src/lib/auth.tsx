@@ -30,20 +30,6 @@ function getAccessBlockReason(prof: Profile): string | null {
   if (prof.role === 'trial_user' || prof.role === 'guest') {
     return 'Trial and guest access has been disabled. Please contact your administrator.';
   }
-  if (prof.role === 'super_admin') return null;
-
-  const now = Date.now();
-  const licenseExpMs = prof.license_expires_at ? Date.parse(prof.license_expires_at) : NaN;
-  const subExpMs = prof.subscription_expires_at ? Date.parse(prof.subscription_expires_at) : NaN;
-
-  if (
-    prof.license_status === 'expired' ||
-    prof.subscription_status === 'expired' ||
-    (Number.isFinite(licenseExpMs) && licenseExpMs < now) ||
-    (Number.isFinite(subExpMs) && subExpMs < now)
-  ) {
-    return 'Your account access has expired. Please contact your administrator to renew.';
-  }
   return null;
 }
 
