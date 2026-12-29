@@ -1,4 +1,4 @@
-import { createContext,ReactNode,useCallback,useContext,useEffect,useState } from 'react';
+import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from 'react';
 import { useAuth } from './auth';
 import { supabase } from './supabase';
 
@@ -26,24 +26,12 @@ export function useNotifications() {
 export function NotificationProvider({ children }: { children: ReactNode }) {
   const { profile } = useAuth();
   const isSuperAdmin = profile?.role === 'super_admin';
-  const [pendingPayments, setPendingPayments] = useState(0);
   const [unreadHubNotifications, setUnreadHubNotifications] = useState(0);
   const [unreadBuyerNotifications, setUnreadBuyerNotifications] = useState(0);
-  const [pendingPayouts, setPendingPayouts] = useState(0);
 
-  const refreshPayments = useCallback(async () => {
-    if (!isSuperAdmin) {
-      setPendingPayments(0);
-      return;
-    }
-    const { count, error } = await supabase
-      .from('license_payment_requests')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'pending');
-    if (!error && count !== null) {
-      setPendingPayments(count);
-    }
-  }, [isSuperAdmin]);
+  // Subscription payments and referral payouts are retired (HubVault is 100% free).
+  const refreshPayments = useCallback(async () => {}, []);
+  const refreshPayouts = useCallback(async () => {}, []);
 
   const refreshHubNotifications = useCallback(async () => {
     if (!isSuperAdmin) {
@@ -57,20 +45,6 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       .eq('type', 'hub_created');
     if (!error && count !== null) {
       setUnreadHubNotifications(count);
-    }
-  }, [isSuperAdmin]);
-
-  const refreshPayouts = useCallback(async () => {
-    if (!isSuperAdmin) {
-      setPendingPayouts(0);
-      return;
-    }
-    const { count, error } = await supabase
-      .from('withdrawal_requests')
-      .select('*', { count: 'exact', head: true })
-      .eq('status', 'pending');
-    if (!error && count !== null) {
-      setPendingPayouts(count);
     }
   }, [isSuperAdmin]);
 
@@ -106,65 +80,53 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       .eq('type', 'hub_created');
     if (!error) {
       setUnreadHubNotifications(0);
-      setUnreadBuyerNotifications(0);
     }
   }, [isSuperAdmin]);
 
   useEffect(() => {
     if (!isSuperAdmin) {
-      setPendingPayments(0);
       setUnreadHubNotifications(0);
+      setUnreadBuyerNotifications(0);
       return;
     }
 
-    refreshPayments();
     refreshHubNotifications();
-    refreshPayouts();
     refreshBuyerNotifications();
 
     const channel = supabase
-      .channel('payment-requests-notifications')
-      .on(
-        'postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'license_payment_requests' },
-        () => { refreshPayments(); }
-      )
-      .on(
-        'postgres_changes',
-        { event: 'UPDATE', schema: 'public', table: 'license_payment_requests' },
-        () => { refreshPayments(); }
-      )
+      .channel('workspace-notifications')
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'notifications' },
-        () => { refreshHubNotifications(); refreshBuyerNotifications(); refreshPayments(); }
+        () => { refreshHubNotifications(); refreshBuyerNotifications(); }
       )
       .on(
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'notifications' },
-        () => { refreshHubNotifications(); refreshBuyerNotifications(); refreshPayments(); }
-      )
-      .on(
-        'postgres_changes',
-        { event: 'INSERT', schema: 'public', table: 'withdrawal_requests' },
-        () => { refreshPayouts(); }
-      )
-      .on(
-        'postgres_changes',
-        { event: 'UPDATE', schema: 'public', table: 'withdrawal_requests' },
-        () => { refreshPayouts(); }
+        () => { refreshHubNotifications(); refreshBuyerNotifications(); }
       )
       .subscribe();
 
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [isSuperAdmin, refreshPayments, refreshHubNotifications, refreshPayouts, refreshBuyerNotifications]);
+  }, [isSuperAdmin, refreshHubNotifications, refreshBuyerNotifications]);
 
-  const totalUnread = pendingPayments + unreadHubNotifications + unreadBuyerNotifications + pendingPayouts;
+  const totalUnread = unreadHubNotifications + unreadBuyerNotifications;
 
   return (
-    <NotificationContext.Provider value={{ pendingPayments, unreadHubNotifications, unreadBuyerNotifications, pendingPayouts, totalUnread, refreshPayments, refreshHubNotifications, markHubNotificationsRead, markBuyerNotificationsRead, refreshPayouts }}>
+    <NotificationContext.Provider value={{
+      pendingPayments: 0,
+      unreadHubNotifications,
+      unreadBuyerNotifications,
+      pendingPayouts: 0,
+      totalUnread,
+      refreshPayments,
+      refreshHubNotifications,
+      markHubNotificationsRead,
+      markBuyerNotificationsRead,
+      refreshPayouts,
+    }}>
       {children}
     </NotificationContext.Provider>
   );

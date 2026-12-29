@@ -54,13 +54,10 @@ const SECTIONS = [
     ],
   },
   {
-    id: 'payment-and-subscription-information',
-    title: 'Payment and Subscription Information',
+    id: 'free-platform-access',
+    title: 'Free Platform Access',
     body: [
-      'If you subscribe to a paid plan, we may collect and process:',
-      'Subscription plan details — the plan you have selected and its billing cycle.',
-      'Billing information — name, email, and billing address associated with your subscription.',
-      'Payment-related information — processed through our payment provider. We do not store full credit card or payment card numbers on our servers.',
+      'HubVault is provided 100% free of charge. We do not charge subscription fees, license fees, or billing charges, and we do not collect subscription payment card details.',
     ],
   },
   {
@@ -72,8 +69,7 @@ const SECTIONS = [
       'Authenticate users and manage access based on assigned roles.',
       'Process and store your collection, reconciliation, dues, and recovery data.',
       'Generate reports and analytics based on your data.',
-      'Communicate with you about your account, subscriptions, and platform updates.',
-      'Process subscription payments and manage billing.',
+      'Communicate with you about your account and platform updates.',
       'Detect, prevent, and address technical issues, errors, or misuse of the platform.',
       'Comply with applicable legal obligations.',
     ],
@@ -96,11 +92,10 @@ const SECTIONS = [
     ],
   },
   {
-    id: 'payment-provider-data',
-    title: 'Payment Provider Data',
+    id: 'operational-payment-records',
+    title: 'Operational Payment Records',
     body: [
-      'Subscription payments are processed through a third-party payment provider. When you make a payment, the payment provider handles the transaction. We receive confirmation of the payment and subscription status, but we do not store your full card details or banking credentials.',
-      'The payment provider is responsible for the security of the payment information you submit to them, in accordance with their own privacy policy and security practices.',
+      'HubVault lets your business record cash and online collection entries (such as UPI, bank transfers, CMS deposits, and dues recoveries) strictly for reconciliation tracking. HubVault does not process or hold those funds.',
     ],
   },
   {
@@ -116,7 +111,7 @@ const SECTIONS = [
     title: 'Data Sharing',
     body: [
       'We do not sell your personal information or business data to third parties. We may share information in the following circumstances:',
-      'With service providers — such as Supabase (database and authentication) and our payment provider — who process data on our behalf to deliver the platform.',
+      'With service providers — such as Supabase (database and authentication) — who process data on our behalf to deliver the platform.',
       'As required by law — if we are legally compelled to disclose information by a court order, regulatory request, or similar legal process.',
       'In connection with a business transaction — if we are involved in a merger, acquisition, or sale of assets, information may be transferred as part of that transaction.',
     ],
@@ -125,7 +120,7 @@ const SECTIONS = [
     id: 'data-retention',
     title: 'Data Retention',
     body: [
-      'We retain your data for as long as your account is active. If you cancel your subscription, your data remains accessible until the end of your current billing period. After that, you may request a data export for 30 days. Following the 30-day grace period, your data is permanently deleted from our systems.',
+      'We retain your data for as long as your account is active. You may export your data at any time and request deletion of your account and data by contacting support.',
       'We may retain certain information beyond this period if required by law or for legitimate business purposes such as fraud prevention or audit compliance.',
     ],
   },

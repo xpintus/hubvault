@@ -2,14 +2,11 @@ import { useAuth } from '@/lib/auth';
 import { formatDateLong } from '@/lib/format';
 import { useHub } from '@/lib/hubContext';
 import { useNotifications } from '@/lib/notifications';
-import { useSettings } from '@/lib/settings';
-import { getSubscriptionDetails } from '@/lib/subscription';
 import { ROLE_LABELS } from '@/types';
 import { clsx } from 'clsx';
-import { AlertTriangle,Building2,Calendar,Check,ChevronDown,KeyRound,Layers,LogOut,Menu } from 'lucide-react';
-import { useCallback,useEffect,useRef,useState } from 'react';
-import { Link,Outlet,useLocation,useNavigate } from 'react-router-dom';
-import LicenseActivationModal from './LicenseActivationModal';
+import { Building2, Calendar, Check, ChevronDown, Layers, LogOut, Menu } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import ConflictResolver from './offline/ConflictResolver';
 import SyncIndicator from './offline/SyncIndicator';
 import Sidebar from './Sidebar';
@@ -19,6 +16,7 @@ import { useToast } from './ui/Toast';
 
 const TITLES: Record<string, string> = {
   '/dashboard': 'Dashboard',
+  '/dues-book': 'Dues Book',
   '/reports': 'Reports & Analytics',
   '/hubs': 'Hub Management',
   '/collectors': 'Employee Management',
@@ -27,85 +25,30 @@ const TITLES: Record<string, string> = {
   '/deposits': 'CMS Deposition',
   '/daily-closing': 'Daily Closing',
   '/users': 'User & Access Management',
+  '/trial-users': 'Signup Requests',
   '/messages': 'Messages',
-  '/purchases': 'Purchase Requests',
   '/audit-logs': 'Audit Logs',
-  '/licenses': 'License Management',
-  '/activation-status': 'License & Subscription',
   '/operations': 'Hub Operations',
+  '/khatabook': 'KhataBook',
   '/mail-campaigns': 'Mail Campaigns',
   '/blog-manager': 'Blog CMS',
+  '/settings': 'Settings',
 };
 
 export default function AppLayout() {
-  const { profile, loading, signOut, user, refreshProfile } = useAuth();
-  const { settings } = useSettings();
+  const { profile, loading, signOut, user } = useAuth();
   const hub = useHub();
-  const { pendingPayments, unreadBuyerNotifications } = useNotifications();
+  const { unreadBuyerNotifications } = useNotifications();
   const toast = useToast();
   const navigate = useNavigate();
-  const prevPendingRef = useRef<number | null>(null);
   const prevBuyerRef = useRef<number | null>(null);
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hubMenuOpen, setHubMenuOpen] = useState(false);
-  const [licenseModalOpen, setLicenseModalOpen] = useState(false);
-  const [licenseBannerDismissed, setLicenseBannerDismissed] = useState(false);
-  const [licenseCountdown, setLicenseCountdown] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const hubMenuRef = useRef<HTMLDivElement>(null);
-  const subDetails = getSubscriptionDetails(profile, settings.subscription_grace_days);
-
-  const isHubAdminPending = profile?.role === 'hub_admin' && profile?.license_status === 'pending';
-  const isHubAdminExpired = profile?.role === 'hub_admin' && profile?.license_status === 'expired';
-
-  const handleLicenseExpired = useCallback(async () => {
-    setLicenseModalOpen(false);
-    await refreshProfile();
-    await signOut();
-    navigate('/login', { replace: true });
-  }, [refreshProfile, signOut, navigate]);
-
-  // Only prompt near the end of the 30-day free-access period.
-  useEffect(() => {
-    const remaining = profile?.license_expires_at ? new Date(profile.license_expires_at).getTime() - Date.now() : Number.POSITIVE_INFINITY;
-    if (!loading && isHubAdminPending && !licenseBannerDismissed && remaining <= 3 * 24 * 60 * 60 * 1000) {
-      setLicenseModalOpen(true);
-    }
-  }, [loading, isHubAdminPending, licenseBannerDismissed, profile?.license_expires_at]);
-
-  // Live countdown + periodic expiry check for pending hub_admins
-  useEffect(() => {
-    if (!isHubAdminPending || !profile?.license_expires_at) return;
-
-    const checkExpiry = () => {
-      const diff = new Date(profile.license_expires_at!).getTime() - Date.now();
-      if (diff <= 0) {
-        setLicenseCountdown(null);
-        handleLicenseExpired();
-        return;
-      }
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const s = Math.floor((diff % (1000 * 60)) / 1000);
-      setLicenseCountdown(`${d}d ${h}h ${m}m ${s}s`);
-    };
-
-    checkExpiry();
-    const interval = setInterval(checkExpiry, 1000);
-    return () => clearInterval(interval);
-  }, [isHubAdminPending, profile?.license_expires_at, handleLicenseExpired]);
-
-  // Block expired hub_admins from the dashboard
-  useEffect(() => {
-    if (!loading && isHubAdminExpired) {
-      signOut();
-      navigate('/login', { replace: true });
-    }
-  }, [loading, isHubAdminExpired, signOut, navigate]);
 
   useEffect(() => {
     if (!loading && (!user || !profile)) {
@@ -114,15 +57,8 @@ export default function AppLayout() {
   }, [loading, user, profile, navigate]);
 
   useEffect(() => {
-    if (prevPendingRef.current !== null && pendingPayments > prevPendingRef.current) {
-      toast.info(`New UPI payment request received! ${pendingPayments - prevPendingRef.current} new request(s) pending verification.`);
-    }
-    prevPendingRef.current = pendingPayments;
-  }, [pendingPayments, toast]);
-
-  useEffect(() => {
     if (prevBuyerRef.current !== null && unreadBuyerNotifications > prevBuyerRef.current) {
-      toast.info('A new buyer registered from the Buy Now page.');
+      toast.info('A new hub workspace account was registered.');
     }
     prevBuyerRef.current = unreadBuyerNotifications;
   }, [unreadBuyerNotifications, toast]);
@@ -139,7 +75,10 @@ export default function AppLayout() {
   if (loading) return <FullPageSpinner message="Loading your workspace…" />;
   if (!profile) return <FullPageSpinner message="Preparing your workspace…" />;
 
-  const title = TITLES[location.pathname] ?? 'HubVault';
+  const title = TITLES[location.pathname]
+    ?? (location.pathname.startsWith('/operations') ? 'Hub Operations' : undefined)
+    ?? (location.pathname.startsWith('/khatabook') ? 'KhataBook' : undefined)
+    ?? 'HubVault';
 
   const handleSignOut = async () => {
     await signOut();
@@ -169,7 +108,7 @@ export default function AppLayout() {
             </div>
           </div>
 
-                <div className="flex items-center gap-2 lg:gap-3">
+          <div className="flex items-center gap-2 lg:gap-3">
             {/* Sync status indicator */}
             <div className="hidden sm:block"><SyncIndicator /></div>
             {/* Theme toggle */}
@@ -290,108 +229,10 @@ export default function AppLayout() {
         {/* Content */}
         <main className="app-content min-h-0 min-w-0 w-full max-w-full overflow-x-hidden overflow-y-auto p-3 sm:p-5 lg:p-7">
           <div className="mx-auto w-full min-w-0 max-w-[1500px]">
-            {/* Subscription Warning / Expired Banner for monthly users */}
-            {profile?.role !== 'super_admin' && subDetails.isNearExpiry && (
-              <div className="mb-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 flex items-center gap-3 flex-wrap">
-                <div className="flex items-center gap-2 flex-1 min-w-0">
-                  <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-amber-700 dark:text-amber-400">
-                      ⚠️ Your subscription expires in {subDetails.daysRemaining} day{subDetails.daysRemaining === 1 ? '' : 's'}.
-                    </p>
-                    <p className="text-xs text-amber-600/80 dark:text-amber-400/70">
-                      Renew your monthly plan to keep uninterrupted access to HubVault.
-                    </p>
-                  </div>
-                </div>
-                <Link
-                  to="/payment"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 text-sm font-semibold transition active:scale-95 shrink-0"
-                >
-                  Renew Now
-                </Link>
-              </div>
-            )}
-
-            {profile?.role !== 'super_admin' && subDetails.status === 'expired' && (
-              <div className="mb-4 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 flex items-center gap-3 flex-wrap">
-                <div className="flex items-center gap-2 flex-1 min-w-0">
-                  <AlertTriangle className="h-5 w-5 text-red-500 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold text-red-700 dark:text-red-400">
-                      🔴 Subscription Expired
-                    </p>
-                    <p className="text-xs text-red-600/80 dark:text-red-400/70">
-                      Your monthly subscription has ended. Renew your plan to unlock your workspace.
-                    </p>
-                  </div>
-                </div>
-                <Link
-                  to="/payment"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-sm font-semibold transition active:scale-95 shrink-0"
-                >
-                  Renew Now
-                </Link>
-              </div>
-            )}
-
-            {/* License activation banner for pending hub_admins */}
-            {isHubAdminPending && (
-              <div className="mb-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 flex items-center gap-3 flex-wrap">
-                <div className="flex items-center gap-2 flex-1 min-w-0">
-                  <AlertTriangle className="h-5 w-5 text-amber-500 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-amber-700 dark:text-amber-400">
-                      30-day free access active
-                    </p>
-                    <p className="text-xs text-amber-600/80 dark:text-amber-400/70">
-                      {licenseCountdown ? (
-                        <>Free time remaining: <strong className="font-mono">{licenseCountdown}</strong> — choose a plan before it ends.</>
-                      ) : (
-                        'Your free-access period is ending soon.'
-                      )}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setLicenseModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 text-sm font-semibold transition active:scale-95 shrink-0"
-                >
-                  <KeyRound className="h-4 w-4" />
-                  Activate Now
-                </button>
-                {licenseBannerDismissed ? (
-                  <button
-                    onClick={() => setLicenseBannerDismissed(false)}
-                    className="text-xs text-amber-600 dark:text-amber-400 hover:underline shrink-0"
-                  >
-                    Show banner
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => setLicenseBannerDismissed(true)}
-                    className="text-xs text-amber-600/70 dark:text-amber-400/70 hover:underline shrink-0"
-                  >
-                    Dismiss
-                  </button>
-                )}
-              </div>
-            )}
             <Outlet />
           </div>
         </main>
       </div>
-
-      {/* License Activation Modal */}
-      {isHubAdminPending && (
-        <LicenseActivationModal
-          open={licenseModalOpen}
-          onClose={() => { setLicenseModalOpen(false); setLicenseBannerDismissed(true); }}
-          profile={profile}
-          onActivated={() => { setLicenseModalOpen(false); refreshProfile(); }}
-          onExpired={handleLicenseExpired}
-        />
-      )}
 
       {/* Sync Conflict Resolver Modal */}
       <ConflictResolver />

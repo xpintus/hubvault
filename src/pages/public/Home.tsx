@@ -32,18 +32,15 @@ import {
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-const LIFETIME_PRICE = 999;
-const MONTHLY_PRICE = 99;
-
-const BUY_FEATURES = [
-  'Lifetime access — pay once, use forever',
+const FREE_FEATURES = [
+  '100% free forever — no subscription, no credit card',
   'Unlimited hubs, delivery riders & daily DRS runs',
   'Daily collection reconciliation (Cash & Online/UPI)',
   'Employee dues ledger & recovery tracking',
   'One-click Day Closing reports & Excel exports',
   'Offline-resilient local sync & cloud backup',
   'Full multi-hub role hierarchy (Admin, Hub Admin, Supervisor)',
-  'Free updates, priority support & festive feature drops',
+  'All future updates & operational modules included free',
 ];
 
 // Interactive Showcase Tabs
@@ -205,15 +202,15 @@ export default function Home() {
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 hover:border-amber-300 text-amber-200 hover:text-white px-6 py-3.5 text-sm sm:text-base font-bold shadow-md transition-all active:scale-95"
                   >
                     <Sparkles className="h-4 w-4 text-amber-300" />
-                    Start Free Trial
+                    Get Started Free
                   </Link>
 
                   <Link
-                    to="/buy-hubvault"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/30 text-amber-300 px-5 py-3.5 text-sm font-semibold transition-all"
+                    to="/login"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 px-5 py-3.5 text-sm font-semibold transition-all"
                   >
-                    <Tag className="h-4 w-4 text-amber-400" />
-                    Lifetime Deal · ₹{LIFETIME_PRICE}
+                    <Tag className="h-4 w-4 text-emerald-400" />
+                    100% Free Forever
                   </Link>
                 </div>
               </div>
@@ -239,9 +236,9 @@ export default function Home() {
               <div className="text-2xl sm:text-3xl font-black text-amber-300">0%</div>
               <div className="text-xs text-slate-400 font-medium mt-1">Discrepancy Tolerance</div>
             </div>
-            <div className="rounded-2xl border border-amber-400/20 bg-slate-900/60 p-4 text-center backdrop-blur-md">
-              <div className="text-2xl sm:text-3xl font-black text-amber-300">₹999</div>
-              <div className="text-xs text-slate-400 font-medium mt-1">Festive Lifetime Access</div>
+            <div className="rounded-2xl border border-emerald-400/25 bg-slate-900/60 p-4 text-center backdrop-blur-md">
+              <div className="text-2xl sm:text-3xl font-black text-emerald-300">₹0</div>
+              <div className="text-xs text-slate-400 font-medium mt-1">100% Free Forever</div>
             </div>
           </div>
         </div>
@@ -788,61 +785,51 @@ export default function Home() {
       </section>
 
       {/* ============================================================
-          SECTION D: TRANSPARENT FESTIVE PRICING
-          Diwali Special Offer — Flat ₹999 Lifetime License
+          SECTION D: 100% FREE FOREVER
           ============================================================ */}
       <section
-        id="pricing"
+        id="free"
         className="relative py-20 lg:py-28 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-[#05091a] dark:via-slate-950 dark:to-[#05091a] border-t border-slate-200 dark:border-amber-500/20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500/20 to-yellow-500/20 border border-amber-400/40 px-4 py-1 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-300 mb-3 shadow-sm">
-              <Sparkles className="h-4 w-4 text-amber-400" />
-              <span>Diwali Special Offer · Flat ₹999</span>
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/40 px-4 py-1 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-300 mb-3 shadow-sm">
+              <Sparkles className="h-4 w-4 text-emerald-400" />
+              <span>100% Free Platform</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-              Invest Once in Operational Peace of Mind
+              Every Feature Included — Completely Free
             </h2>
             <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-              No hidden fees, no per-rider charges, no surprise price escalations. Simple, honest pricing built for
-              growing logistics businesses.
+              No subscriptions, no trial expiry, no per-rider charges, and no hidden fees. HubVault is completely free for logistics hubs and delivery teams.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
-            {/* Plan 1: Lifetime License (Featured Festive Deal) */}
-            <div className="relative rounded-3xl border-2 border-amber-400 bg-white dark:bg-slate-900 p-8 sm:p-10 shadow-[0_0_40px_rgba(245,158,11,0.22)] flex flex-col justify-between">
-              {/* Top Banner Tag */}
-              <div className="absolute -top-4 right-8 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-400 text-slate-950 px-4 py-1 text-xs font-black uppercase tracking-wider shadow-md">
+          <div className="max-w-2xl mx-auto">
+            <div className="relative rounded-3xl border-2 border-emerald-400/60 bg-white dark:bg-slate-900 p-8 sm:p-10 shadow-xl flex flex-col justify-between">
+              <div className="absolute -top-4 right-8 inline-flex items-center gap-1.5 rounded-full bg-emerald-500 text-white px-4 py-1 text-xs font-black uppercase tracking-wider shadow-md">
                 <Sparkles className="h-3.5 w-3.5" />
-                Diwali Special Deal
+                Free Forever
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-2xl font-black text-slate-900 dark:text-white">Lifetime License</h3>
-                    <p className="text-xs text-amber-600 dark:text-amber-400 font-semibold mt-0.5">
-                      Pay once · Use forever across all hubs
+                    <h3 className="text-2xl font-black text-slate-900 dark:text-white">Full Platform Access</h3>
+                    <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
+                      Zero payment · Zero expiry · Unlimited hubs
                     </p>
                   </div>
                   <div className="text-right">
-                    <div className="flex items-baseline justify-end gap-1">
-                      <span className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white">
-                        ₹{LIFETIME_PRICE}
-                      </span>
-                    </div>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium line-through">
-                      Regular ₹4,999
-                    </span>
+                    <span className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white">₹0</span>
+                    <span className="block text-xs text-slate-500 dark:text-slate-400 font-medium">Always Free</span>
                   </div>
                 </div>
 
-                <div className="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-3.5">
-                  {BUY_FEATURES.map((feature, i) => (
-                    <div key={i} className="flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
-                      <Check className="h-4 w-4 text-amber-500 shrink-0 mt-0.5 font-bold" />
+                <div className="pt-6 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3.5">
+                  {FREE_FEATURES.map((feature, i) => (
+                    <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                      <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 font-bold" />
                       <span>{feature}</span>
                     </div>
                   ))}
@@ -851,71 +838,14 @@ export default function Home() {
 
               <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
                 <Link
-                  to="/buy-hubvault"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 px-6 py-4 text-base font-extrabold shadow-[0_4px_20px_rgba(245,158,11,0.4)] transition-all transform hover:scale-[1.02] active:scale-95"
-                >
-                  Buy Lifetime License for ₹{LIFETIME_PRICE}
-                  <ArrowRight className="h-5 w-5 text-slate-950" />
-                </Link>
-                <div className="text-center text-[11px] text-slate-500 dark:text-slate-400 mt-2.5">
-                  Instant activation via UPI QR · No subscription recurring charges
-                </div>
-              </div>
-            </div>
-
-            {/* Plan 2: Monthly Subscription */}
-            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 sm:p-10 shadow-sm flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Monthly Plan</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
-                      Flexible month-to-month subscription
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <div className="flex items-baseline justify-end gap-1">
-                      <span className="text-4xl font-black text-slate-900 dark:text-white">₹{MONTHLY_PRICE}</span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">/mo</span>
-                    </div>
-                    <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Cancel anytime</span>
-                  </div>
-                </div>
-
-                <div className="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-3.5">
-                  <div className="flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                    <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 font-bold" />
-                    <span>Unlimited daily collection register &amp; DRS tracking</span>
-                  </div>
-                  <div className="flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                    <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 font-bold" />
-                    <span>Multi-hub role management &amp; supervisor permissions</span>
-                  </div>
-                  <div className="flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                    <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 font-bold" />
-                    <span>Employee dues ledger &amp; recovery history</span>
-                  </div>
-                  <div className="flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                    <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 font-bold" />
-                    <span>Excel closing reports &amp; snapshot generator</span>
-                  </div>
-                  <div className="flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                    <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 font-bold" />
-                    <span>Standard email support &amp; documentation</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
-                <Link
                   to="/trial-signup"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 text-white px-6 py-4 text-base font-bold shadow-sm transition-all active:scale-95"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white px-6 py-4 text-base font-extrabold shadow-lg transition-all transform hover:scale-[1.02] active:scale-95"
                 >
-                  Start 14-Day Free Trial
-                  <ArrowRight className="h-4 w-4" />
+                  Create Your Free Account
+                  <ArrowRight className="h-5 w-5" />
                 </Link>
                 <div className="text-center text-[11px] text-slate-500 dark:text-slate-400 mt-2.5">
-                  No credit card required · Full feature access during trial
+                  No credit card required · Instant full access
                 </div>
               </div>
             </div>
@@ -960,7 +890,7 @@ export default function Home() {
               to="/trial-signup"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 px-8 py-4 text-base font-extrabold shadow-[0_0_30px_rgba(245,158,11,0.55)] transition-all transform hover:scale-105 active:scale-95"
             >
-              Start Free Trial Now
+              Start Free Now
               <ArrowRight className="h-5 w-5 text-slate-950" />
             </Link>
 

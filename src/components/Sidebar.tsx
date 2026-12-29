@@ -9,15 +9,12 @@ import { ROLE_LABELS, UserRole } from '@/types';
 import { clsx } from 'clsx';
 import {
   AlertCircle,
-  Banknote,
-  BookOpenText,
   BookOpen,
+  BookOpenText,
   Building2,
   CalendarCheck2,
   ChevronLeft,
   FileBarChart,
-  Gift,
-  KeyRound,
   Landmark,
   LayoutDashboard,
   LogOut,
@@ -26,7 +23,6 @@ import {
   Send,
   Settings as SettingsIcon,
   ShieldAlert,
-  ShoppingBag,
   Truck,
   UserCog,
   UserPlus,
@@ -58,16 +54,11 @@ const NAV: NavItem[] = [
   { to: '/daily-closing', label: 'Daily Closing', icon: CalendarCheck2, roles: ['super_admin', 'hub_admin', 'supervisor', 'collector'] },
   { to: '/recovery', label: 'Recovery', icon: RotateCcw, roles: ['super_admin', 'hub_admin', 'supervisor', 'collector'] },
   { to: '/users', label: 'Users & Access', icon: UserCog, roles: ['super_admin', 'hub_admin'] },
-  { to: '/activation-status', label: 'License & Plan', icon: KeyRound, roles: ['hub_admin'] },
   { to: '/trial-users', label: 'Trial Users', icon: UserPlus, roles: ['super_admin'] },
   { to: '/messages', label: 'Messages', icon: Mail, roles: ['super_admin'] },
   { to: '/mail-campaigns', label: 'Mail Campaigns', icon: Send, roles: ['super_admin'] },
   { to: '/blog-manager', label: 'Blog CMS', icon: BookOpenText, roles: ['super_admin'] },
-  { to: '/purchases', label: 'Purchase Requests', icon: ShoppingBag, roles: ['super_admin'] },
   { to: '/audit-logs', label: 'Audit Logs', icon: ShieldAlert, roles: ['super_admin'] },
-  { to: '/licenses', label: 'Licenses', icon: KeyRound, roles: ['super_admin'] },
-  { to: '/refer-earn', label: 'Refer & Earn', icon: Gift, roles: ['super_admin', 'hub_admin', 'supervisor', 'collector'] },
-  { to: '/payouts', label: 'Payouts', icon: Banknote, roles: ['super_admin'] },
   { to: '/settings', label: 'Settings', icon: SettingsIcon, roles: ['super_admin'] },
 ];
 
@@ -81,7 +72,7 @@ interface SidebarProps {
 export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: SidebarProps) {
   const { profile, signOut } = useAuth();
   const { selectedHub } = useHub();
-  const { pendingPayments, unreadHubNotifications, unreadBuyerNotifications, pendingPayouts } = useNotifications();
+  const { unreadHubNotifications } = useNotifications();
   const navigate = useNavigate();
   const [dailyClosingPending, setDailyClosingPending] = useState(false);
 
@@ -210,24 +201,9 @@ export default function Sidebar({ open, onClose, collapsed, onToggleCollapse }: 
                       Attention
                     </span>
                   )}
-                  {item.to === '/licenses' && pendingPayments > 0 && (
-                    <span className={clsx('inline-flex items-center justify-center h-5 min-w-5 px-1.5 rounded-full bg-amber-500 text-white text-[10px] font-bold animate-pulse', collapsed && 'lg:absolute lg:top-1 lg:right-1')}>
-                      {pendingPayments}
-                    </span>
-                  )}
-                  {item.to === '/purchases' && unreadBuyerNotifications > 0 && (
-                    <span className={clsx('inline-flex items-center justify-center h-5 min-w-5 px-1.5 rounded-full bg-violet-500 text-white text-[10px] font-bold animate-pulse', collapsed && 'lg:absolute lg:top-1 lg:right-1')}>
-                      {unreadBuyerNotifications}
-                    </span>
-                  )}
                   {item.to === '/hubs' && unreadHubNotifications > 0 && (
                     <span className={clsx('inline-flex items-center justify-center h-5 min-w-5 px-1.5 rounded-full bg-blue-500 text-white text-[10px] font-bold', collapsed && 'lg:absolute lg:top-1 lg:right-1')}>
                       {unreadHubNotifications}
-                    </span>
-                  )}
-                  {item.to === '/payouts' && pendingPayouts > 0 && (
-                    <span className={clsx('inline-flex items-center justify-center h-5 min-w-5 px-1.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold animate-pulse', collapsed && 'lg:absolute lg:top-1 lg:right-1')}>
-                      {pendingPayouts}
                     </span>
                   )}
                 </>

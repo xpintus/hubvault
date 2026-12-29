@@ -16,12 +16,9 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { HelmetProvider } from 'react-helmet-async';
 import { BrowserRouter, HashRouter, Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 
-import PaymentPage from '@/pages/PaymentPage';
 import About from '@/pages/public/About';
-import BuyHubVault from '@/pages/public/BuyHubVault';
 import BlogList from '@/pages/public/BlogList';
 import BlogPost from '@/pages/public/BlogPost';
-import BuyNow from '@/pages/public/BuyNow';
 import CashCalculator from '@/pages/public/CashCalculator';
 import CollectionReconciliationSoftware from '@/pages/public/CollectionReconciliationSoftware';
 import CodReconciliationSoftware from '@/pages/public/CodReconciliationSoftware';
@@ -37,7 +34,6 @@ import Terms from '@/pages/public/Terms';
 import TrialSignup from '@/pages/public/TrialSignup';
 
 const Dashboard = lazy(() => import('@/pages/Dashboard'));
-const ActivateLicense = lazy(() => import('@/pages/ActivateLicense'));
 const Reports = lazy(() => import('@/pages/Reports'));
 const Hubs = lazy(() => import('@/pages/Hubs'));
 const Collectors = lazy(() => import('@/pages/Collectors'));
@@ -47,13 +43,9 @@ const DuesBook = lazy(() => import('@/pages/DuesBook'));
 const Dues = lazy(() => import('@/pages/Dues'));
 const Recovery = lazy(() => import('@/pages/Recovery'));
 const Messages = lazy(() => import('@/pages/Messages'));
-const Purchases = lazy(() => import('@/pages/Purchases'));
 const AuditLogs = lazy(() => import('@/pages/AuditLogs'));
 const Deposits = lazy(() => import('@/pages/Deposits'));
 const DailyClosing = lazy(() => import('@/pages/DailyClosing'));
-const Licenses = lazy(() => import('@/pages/Licenses'));
-const ReferEarn = lazy(() => import('@/pages/ReferEarn'));
-const Payouts = lazy(() => import('@/pages/Payouts'));
 const SettingsPage = lazy(() => import('@/pages/Settings'));
 const MailCampaigns = lazy(() => import('@/pages/MailCampaigns'));
 const BlogManager = lazy(() => import('@/pages/BlogManager'));
@@ -111,9 +103,6 @@ function ProtectedRoutes() {
   if (loading) return <FullPageSpinner message="Loading…" />;
   if (!user) return <Navigate to="/login" replace />;
   if (!profile) return <FullPageSpinner message="Loading…" />;
-  if (profile.role === 'hub_admin' && profile.license_status === 'expired') {
-    return <Navigate to="/activate-license" replace />;
-  }
   if (profile.role === 'guest' || profile.role === 'trial_user') {
     return (
       <HubProvider>
@@ -158,7 +147,7 @@ export default function App() {
                     <BrowserRouter>
                       <Routes>
                         <Route element={<PublicLayout />}>
-                          <Route path="/buy-hubvault" element={<BuyHubVault />} />
+                          <Route path="/buy-hubvault" element={<Navigate to="/trial-signup" replace />} />
                           <Route path="/about" element={<OrganizationPage />} />
                           <Route path="/tools/cash-calculator" element={<CashCalculator />} />
                           <Route path="/tools/cod-reconciliation-calculator" element={<CodReconciliationCalculator />} />
@@ -181,8 +170,9 @@ export default function App() {
                           <Route path="/about" element={<About />} />
                           <Route path="/contact" element={<Contact />} />
                           <Route path="/trial-signup" element={<TrialSignup />} />
-                          <Route path="/buy-now" element={<BuyNow />} />
-                          <Route path="/payment" element={<PaymentPage />} />
+                          <Route path="/buy-now" element={<Navigate to="/trial-signup" replace />} />
+                          <Route path="/buy-hubvault" element={<Navigate to="/trial-signup" replace />} />
+                          <Route path="/payment" element={<Navigate to="/dashboard" replace />} />
                           <Route path="/faq" element={<FAQ />} />
                           <Route path="/privacy" element={<Privacy />} />
                           <Route path="/terms" element={<Terms />} />
@@ -201,7 +191,7 @@ export default function App() {
                           }
                         />
                         <Route path="/forgot-password" element={<ForgotPassword />} />
-                        <Route path="/activate-license" element={<ActivateLicense />} />
+                        <Route path="/activate-license" element={<Navigate to="/dashboard" replace />} />
 
                         {/* Protected app routes */}
                         <Route element={<ProtectedRoutes />}>
@@ -213,7 +203,7 @@ export default function App() {
                               </Suspense>
                             }
                           />
-                          <Route path="/activation-status" element={<ActivateLicense />} />
+                          <Route path="/activation-status" element={<Navigate to="/dashboard" replace />} />
                           <Route
                             path="/khatabook"
                             element={
@@ -370,14 +360,7 @@ export default function App() {
                               </Suspense>
                             }
                           />
-                          <Route
-                            path="/purchases"
-                            element={
-                              <Suspense fallback={<FullPageSpinner message="Loading purchases…" />}>
-                                <Purchases />
-                              </Suspense>
-                            }
-                          />
+                          <Route path="/purchases" element={<Navigate to="/dashboard" replace />} />
                           <Route
                             path="/audit-logs"
                             element={
@@ -386,14 +369,7 @@ export default function App() {
                               </Suspense>
                             }
                           />
-                          <Route
-                            path="/licenses"
-                            element={
-                              <Suspense fallback={<FullPageSpinner message="Loading licenses…" />}>
-                                <Licenses />
-                              </Suspense>
-                            }
-                          />
+                          <Route path="/licenses" element={<Navigate to="/dashboard" replace />} />
                           <Route
                             path="/mail-campaigns"
                             element={
@@ -410,22 +386,8 @@ export default function App() {
                               </Suspense>
                             }
                           />
-                          <Route
-                            path="/refer-earn"
-                            element={
-                              <Suspense fallback={<FullPageSpinner message="Loading referrals…" />}>
-                                <ReferEarn />
-                              </Suspense>
-                            }
-                          />
-                          <Route
-                            path="/payouts"
-                            element={
-                              <Suspense fallback={<FullPageSpinner message="Loading payouts…" />}>
-                                <Payouts />
-                              </Suspense>
-                            }
-                          />
+                          <Route path="/refer-earn" element={<Navigate to="/dashboard" replace />} />
+                          <Route path="/payouts" element={<Navigate to="/dashboard" replace />} />
                           <Route
                             path="/settings"
                             element={

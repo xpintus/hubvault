@@ -32,7 +32,7 @@ const SECTIONS = [
     id: 'organization-and-hub-management',
     title: 'Organization and Hub Management',
     body: [
-      'As a Customer, you can set up your organization on the platform and create hubs or branches as needed within the limits of your subscription plan.',
+      'As a Customer, you can set up your organization on the platform and create hubs or branches as needed at no cost.',
       'You are responsible for the accurate setup of your organization structure, including hub names, codes, and user assignments. Incorrect setup may affect the accuracy of your reports and reconciliation data.',
     ],
   },
@@ -45,27 +45,10 @@ const SECTIONS = [
     ],
   },
   {
-    id: 'subscription-plans',
-    title: 'Subscription Plans',
+    id: 'free-access',
+    title: 'Free Platform Access',
     body: [
-      'We offer licensing plans with different features, limits, and pricing. The details of each plan — including the number of hubs, users, and features included — will be shared with you before you make a purchase.',
-      'Plan features and limits may be updated from time to time. Any changes to your plan will be communicated to you in advance.',
-    ],
-  },
-  {
-    id: 'payments-and-billing',
-    title: 'Payments and Billing',
-    body: [
-      'We offer one-time fee licensing as well as custom plans. Payments are processed through a secure third-party payment provider.',
-      'You agree to provide accurate and complete billing information and to authorize us to charge your selected payment method for the applicable fees.',
-      'Pricing, included features, and payment terms are clearly communicated to you before you make a payment.',
-    ],
-  },
-  {
-    id: 'refund-policy',
-    title: 'Refund Policy',
-    body: [
-      'Fees are non-refundable except where required by applicable law. If you believe you have been charged in error, please contact us within 30 days of the charge. We will review your request and, if warranted, issue a refund or credit.',
+      'HubVault is provided 100% free of charge. There are no monthly subscriptions, yearly plans, license fees, or hidden charges required to use HubVault.',
     ],
   },
   {
@@ -118,7 +101,7 @@ const SECTIONS = [
     id: 'third-party-services',
     title: 'Third-Party Services',
     body: [
-      'The Service integrates with and relies on third-party providers, including Supabase (database and authentication) and our payment provider. We are not responsible for the availability, security, or performance of these third-party services.',
+      'The Service integrates with and relies on third-party providers, including Supabase (database and authentication). We are not responsible for the availability, security, or performance of these third-party services.',
       'Your use of third-party services may be subject to their own terms and privacy policies. We encourage you to review those terms.',
     ],
   },
@@ -150,7 +133,7 @@ const SECTIONS = [
     id: 'account-suspension-and-termination',
     title: 'Account Suspension and Termination',
     body: [
-      'We may suspend or terminate your account if you violate these Terms, use the Service in an unlawful manner, or fail to pay subscription fees when due.',
+      'We may suspend or terminate your account if you violate these Terms or use the Service in an unlawful manner.',
       'You may terminate your account at any time by contacting us. Upon termination, your data will be handled in accordance with our Privacy Policy and data retention practices.',
     ],
   },

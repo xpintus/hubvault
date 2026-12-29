@@ -1,7 +1,5 @@
 import DiwaliCelebration from '@/components/dashboard/DiwaliCelebration';
-import PurchaseFormModal from '@/components/PurchaseFormModal';
 import { Card } from '@/components/ui/primitives';
-import { useAuth } from '@/lib/auth';
 import { formatDateLong,formatINR } from '@/lib/format';
 import { clsx } from 'clsx';
 import {
@@ -10,19 +8,17 @@ ArrowRight,
 BadgeCheck,
 Banknote,
 Building2,Calendar,CheckCircle2,Clock,
-Lock,Phone,
+Phone,
 Receipt,
 RotateCcw,
 Scale,
-ShoppingBag,
 Smartphone,
 Sparkles,
 Target,
 TrendingDown,TrendingUp,
 Wallet,
-X,
 } from 'lucide-react';
-import { useCallback,useEffect,useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const DUMMY_KPIS = [
   { label: 'Total Expected COD', value: 485200, icon: Target, accent: 'slate', sub: '12 entries' },
@@ -153,44 +149,6 @@ function DummyRowHoverPopup({ entry }: { entry: typeof DUMMY_ENTRIES[0] }) {
 }
 
 export default function GuestDashboard() {
-  const { profile } = useAuth();
-  const [showBuyBanner, setShowBuyBanner] = useState(false);
-  const [_bannerDismissed, setBannerDismissed] = useState(false);
-  const [purchaseOpen, setPurchaseOpen] = useState(false);
-  const [secondsLeft, setSecondsLeft] = useState(3);
-
-  const showBanner = useCallback(() => {
-    setShowBuyBanner(true);
-    setBannerDismissed(false);
-    setSecondsLeft(3);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (!purchaseOpen) {
-        showBanner();
-      }
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [showBanner, purchaseOpen]);
-
-  useEffect(() => {
-    if (!showBuyBanner || purchaseOpen) return;
-    if (secondsLeft <= 0) return;
-    const timer = setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [showBuyBanner, secondsLeft, purchaseOpen]);
-
-  const dismissBanner = () => {
-    setShowBuyBanner(false);
-    setBannerDismissed(true);
-  };
-
-  const openPurchase = () => {
-    setPurchaseOpen(true);
-    setShowBuyBanner(false);
-  };
-
   return (
     <div className="space-y-5">
       <DiwaliCelebration />
@@ -207,9 +165,9 @@ export default function GuestDashboard() {
             <span className="font-medium text-neutral-400">Mumbai Central Hub</span>
           </div>
         </div>
-        <div className="flex items-center gap-2 rounded-xl bg-amber-500/10 px-3 py-2 ring-1 ring-inset ring-amber-500/30">
-          <Lock className="h-4 w-4 text-amber-600" />
-          <span className="text-xs font-semibold text-amber-600">Trial Preview</span>
+        <div className="flex items-center gap-2 rounded-xl bg-emerald-500/10 px-3 py-2 ring-1 ring-inset ring-emerald-500/30">
+          <Sparkles className="h-4 w-4 text-emerald-600" />
+          <span className="text-xs font-semibold text-emerald-600">Demo Preview · 100% Free</span>
         </div>
       </div>
 
@@ -326,71 +284,26 @@ export default function GuestDashboard() {
         </div>
       </Card>
 
-      {/* Lock overlay hint */}
+      {/* Free workspace CTA */}
       <Card className="p-8 text-center">
         <div className="mx-auto max-w-md">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600/15 text-brand-600 ring-1 ring-brand-600/20">
-            <Lock className="h-7 w-7" />
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-600 ring-1 ring-emerald-500/20">
+            <Sparkles className="h-7 w-7" />
           </div>
-          <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">You're viewing a demo preview</h3>
+          <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">You're viewing a sample dashboard</h3>
           <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
-            This is a sample of what HubVault looks like for a Hub Admin. Purchase a lifetime license
-            to unlock full access — manage real collections, employees, dues, and reports.
+            HubVault is completely free — no subscription or payment required. You already have access to
+            KhataBook and Cash Calculator, or you can ask your administrator to assign you to a hub.
           </p>
-          <button
-            onClick={openPurchase}
+          <Link
+            to="/khatabook"
             className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-400 px-6 py-3 text-sm font-bold text-white shadow-glow hover:shadow-glow transition-all active:scale-95"
           >
-            <ShoppingBag className="h-4 w-4" />
-            Buy Now — ₹999 Lifetime
+            Open KhataBook (Free)
             <ArrowRight className="h-4 w-4" />
-          </button>
+          </Link>
         </div>
       </Card>
-
-      {/* Floating Buy Now banner — appears every 10 seconds */}
-      {showBuyBanner && !purchaseOpen && (
-        <div className="fixed bottom-6 right-6 z-40 max-w-sm animate-slide-up">
-          <div className="relative rounded-2xl bg-gradient-to-br from-brand-600 to-brand-400 p-5 shadow-glow text-white overflow-hidden">
-            <div className="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/10 blur-2xl" />
-            <button
-              onClick={dismissBanner}
-              className="absolute top-3 right-3 rounded-lg p-1 text-white/70 hover:text-white hover:bg-white/10 transition"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <div className="relative">
-              <div className="flex items-center gap-2 mb-2">
-                <Sparkles className="h-4 w-4" />
-                <span className="text-xs font-bold uppercase tracking-wider">Limited Time Offer</span>
-              </div>
-              <h3 className="text-lg font-bold leading-tight">Unlock HubVault for just ₹999</h3>
-              <p className="mt-1.5 text-sm text-white/80 leading-relaxed">
-                Lifetime license. All features. No subscriptions.
-              </p>
-              <div className="mt-2 flex items-center gap-2 text-xs text-white/70">
-                <Clock className="h-3.5 w-3.5" />
-                <span>Offer refreshes in {secondsLeft}s</span>
-              </div>
-              <button
-                onClick={openPurchase}
-                className="mt-4 w-full flex items-center justify-center gap-2 rounded-xl bg-white text-brand-600 px-4 py-2.5 text-sm font-bold hover:bg-white/90 transition active:scale-95"
-              >
-                <ShoppingBag className="h-4 w-4" />
-                Buy Now
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <PurchaseFormModal
-        open={purchaseOpen}
-        onClose={() => setPurchaseOpen(false)}
-        prefillName={profile?.name}
-        prefillEmail={profile?.email}
-      />
     </div>
   );
 }

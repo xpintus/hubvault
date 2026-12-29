@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: 'Solutions', path: '/#solutions' },
   { label: 'How It Works', path: '/#how-it-works' },
   { label: 'Showcase', path: '/#showcase' },
-  { label: 'Pricing', path: '/#pricing' },
+  { label: '100% Free', path: '/#free' },
   { label: 'About', path: '/about' },
 ];
 
@@ -22,8 +22,8 @@ const FOOTER_LINKS = {
     { label: 'Logistics Cash Management', path: '/logistics-cash-collection-software' },
     { label: 'Features Overview', path: '/#features' },
     { label: 'Dashboard Showcase', path: '/#showcase' },
-    { label: 'Pricing & Plans', path: '/#pricing' },
-    { label: 'Buy Lifetime License', path: '/buy-hubvault' },
+    { label: '100% Free Forever', path: '/#free' },
+    { label: 'Create Free Account', path: '/trial-signup' },
   ],
   'Free Tools': [
     { label: 'Cash Denomination Calculator', path: '/tools/cash-calculator' },
@@ -48,7 +48,6 @@ const FOOTER_LINKS = {
 };
 
 const CLEAN_PUBLIC_LINKS = new Set([
-  '/buy-hubvault',
   '/about',
   '/blog',
   '/faq',
@@ -122,8 +121,8 @@ export default function PublicLayout() {
             </span>
           </div>
           <div className="flex items-center gap-4 text-[11px] text-amber-200/80">
-            <Link to="/buy-hubvault" className="text-amber-300 hover:text-white font-semibold transition-colors flex items-center gap-1">
-              Festive Deal: ₹999 Lifetime License &rarr;
+            <Link to="/trial-signup" className="text-emerald-300 hover:text-white font-semibold transition-colors flex items-center gap-1">
+              100% Free Forever — Create Account &rarr;
             </Link>
             <span className="text-slate-600">|</span>
             <a href="mailto:hello@hubvault.in" className="hover:text-white transition-colors">

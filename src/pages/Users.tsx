@@ -1,5 +1,5 @@
 import Modal from '@/components/ui/Modal';
-import { Badge,Button,Card,EmptyState,Input,Select,Skeleton,Spinner } from '@/components/ui/primitives';
+import { Badge,Button,Card,EmptyState,Input,Select,Skeleton } from '@/components/ui/primitives';
 import { useToast } from '@/components/ui/Toast';
 import { useAuth } from '@/lib/auth';
 import { confirm } from '@/lib/confirm';
@@ -8,16 +8,10 @@ import { supabase,SUPABASE_URL } from '@/lib/supabase';
 import { Hub,Profile,ROLE_LABELS,UserRole } from '@/types';
 import { clsx } from 'clsx';
 import {
-AlertTriangle,
 Building2,Check,
-CheckCircle2,
-Clock,
-Copy,
-KeyRound,
 Lock,
 Pencil,
 Plus,
-RefreshCw,
 Search,
 ShieldCheck,
 Trash2,
@@ -63,10 +57,6 @@ export default function Users() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [resetUser, setResetUser] = useState<Profile | null>(null);
   const [resetPassword, setResetPassword] = useState('');
-  const [licenseModalUser, setLicenseModalUser] = useState<Profile | null>(null);
-  const [licenseCode, setLicenseCode] = useState<string | null>(null);
-  const [licenseLoading, setLicenseLoading] = useState(false);
-  const [licenseSaving, setLicenseSaving] = useState(false);
 
   const isSuperAdmin = currentUser?.role === 'super_admin';
   const isHubAdmin = currentUser?.role === 'hub_admin';
@@ -80,7 +70,7 @@ export default function Users() {
 
       const { data: u, error } = await supabase
         .from('profiles')
-        .select('id, name, email, role, hub_id, can_create_hub, phone, company, created_at, is_approved, license_status, hub: hubs!profiles_hub_id_fkey(*)')
+        .select('id, name, email, role, hub_id, can_create_hub, phone, company, created_at, is_approved, hub: hubs!profiles_hub_id_fkey(*)')
         .order('created_at', { ascending: false });
       if (error) throw error;
       const formatted = (u ?? []).map((row: any) => ({
@@ -195,7 +185,7 @@ export default function Users() {
         });
         toast.success('User updated');
       } else {
-        const result = await callEdgeFunction('create', {
+        await callEdgeFunction('create', {
           email: form.email.trim(),
           password: form.password,
           name: form.name.trim(),
@@ -204,13 +194,7 @@ export default function Users() {
           can_create_hub: form.role === 'hub_admin' ? form.can_create_hub : false,
           hub_ids: form.role === 'super_admin' ? [] : selectedHubIds,
         });
-        if (result.license_code) {
-          setLicenseModalUser({ ...form, id: result.user_id, created_at: new Date().toISOString() } as unknown as Profile);
-          setLicenseCode(result.license_code);
-          toast.success(`User created! License code: ${result.license_code}`);
-        } else {
-          toast.success('User created');
-        }
+        toast.success('User created');
       }
       setModalOpen(false);
       load();
@@ -259,48 +243,6 @@ export default function Users() {
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Failed to reset password');
     }
-  };
-
-  const openLicenseModal = async (u: Profile) => {
-    setLicenseModalUser(u);
-    setLicenseCode(null);
-    setLicenseLoading(true);
-    try {
-      const { data, error } = await supabase
-        .from('license_keys')
-        .select('*')
-        .eq('user_id', u.id)
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      if (error) throw error;
-      if (data) setLicenseCode(data.license_code);
-    } catch {
-      setLicenseCode(null);
-    } finally {
-      setLicenseLoading(false);
-    }
-  };
-
-  const handleRegenerateLicense = async () => {
-    if (!licenseModalUser) return;
-    setLicenseSaving(true);
-    try {
-      const action = licenseCode ? 'regenerate-license' : 'generate-license';
-      const data = await callEdgeFunction(action, { user_id: licenseModalUser.id });
-      setLicenseCode(data.license_code);
-      toast.success(licenseCode ? 'New license code generated' : 'License code generated');
-      load();
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Failed to generate license');
-    } finally {
-      setLicenseSaving(false);
-    }
-  };
-
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    toast.success('License code copied to clipboard');
   };
 
   if (!canManageUsers) {
@@ -357,7 +299,6 @@ export default function Users() {
                   <th className="text-left px-5 py-3 font-semibold">User</th>
                   <th className="text-left px-4 py-3 font-semibold hidden sm:table-cell">Role</th>
                   <th className="text-left px-4 py-3 font-semibold hidden md:table-cell">Assigned Hubs</th>
-                  <th className="text-left px-4 py-3 font-semibold hidden lg:table-cell">License</th>
                   <th className="text-left px-4 py-3 font-semibold hidden lg:table-cell">Created</th>
                   <th className="text-right px-5 py-3 font-semibold">Actions</th>
                 </tr>
@@ -410,43 +351,11 @@ export default function Users() {
                           {allHubs.length > 3 && <span className="text-xs text-neutral-400">+{allHubs.length - 3}</span>}
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 hidden lg:table-cell">
-                        {u.role === 'hub_admin' ? (
-                          <button
-                            onClick={() => isSuperAdmin && openLicenseModal(u)}
-                            className={isSuperAdmin ? 'cursor-pointer' : 'cursor-default'}
-                            title={isSuperAdmin ? 'View license details' : ''}
-                          >
-                            {u.license_status === 'activated' ? (
-                              <span className="inline-flex items-center gap-1 rounded-md bg-green-500/10 text-green-600 dark:text-green-400 px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-green-500/30">
-                                <CheckCircle2 className="h-3 w-3" /> Activated
-                              </span>
-                            ) : u.license_status === 'expired' ? (
-                              <span className="inline-flex items-center gap-1 rounded-md bg-red-500/10 text-red-500 dark:text-red-400 px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-red-500/30">
-                                <AlertTriangle className="h-3 w-3" /> Expired
-                              </span>
-                            ) : u.license_status === 'pending' ? (
-                              <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2 py-0.5 text-xs font-medium ring-1 ring-inset ring-amber-500/30">
-                                <Clock className="h-3 w-3" /> Pending
-                              </span>
-                            ) : (
-                              <span className="text-xs text-neutral-400">—</span>
-                            )}
-                          </button>
-                        ) : (
-                          <span className="text-xs text-neutral-400">—</span>
-                        )}
-                      </td>
                       <td className="px-4 py-3.5 text-neutral-500 text-xs hidden lg:table-cell">{formatDate(u.created_at)}</td>
                       <td className="px-5 py-3.5">
                         <div className="flex items-center justify-end gap-0.5 opacity-60 group-hover:opacity-100 transition-opacity">
                           {canEditThis && (
                             <>
-                              {u.role === 'hub_admin' && isSuperAdmin && (
-                                <button onClick={() => openLicenseModal(u)} title="License" className="p-1.5 rounded-lg text-neutral-400 hover:text-amber-500 hover:bg-amber-500/10 transition active:scale-90">
-                                  <KeyRound className="h-4 w-4" />
-                                </button>
-                              )}
                               <button onClick={() => setResetUser(u)} title="Reset Password" className="p-1.5 rounded-lg text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition active:scale-90">
                                 <Lock className="h-4 w-4" />
                               </button>
@@ -575,73 +484,6 @@ export default function Users() {
           placeholder="Min 6 characters"
           autoFocus
         />
-      </Modal>
-
-      {/* License Modal */}
-      <Modal
-        open={!!licenseModalUser}
-        onClose={() => setLicenseModalUser(null)}
-        title="License Details"
-        subtitle={licenseModalUser ? `${licenseModalUser.name} (${licenseModalUser.email})` : ''}
-        size="md"
-        footer={<>
-          <Button variant="outline" onClick={() => setLicenseModalUser(null)}>Close</Button>
-          {isSuperAdmin && (
-            <Button onClick={handleRegenerateLicense} loading={licenseSaving} icon={<RefreshCw className="h-4 w-4" />}>
-              Regenerate Code
-            </Button>
-          )}
-        </>}
-      >
-        {licenseLoading ? (
-          <div className="flex justify-center py-8"><Spinner /></div>
-        ) : licenseCode ? (
-          <div className="space-y-4">
-            <div className="rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4">
-              <p className="text-xs text-neutral-500 mb-2 font-medium">License Code</p>
-              <div className="flex items-center gap-2">
-                <code className="flex-1 text-lg font-mono font-bold tracking-wider text-brand-600 dark:text-brand-400">
-                  {licenseCode}
-                </code>
-                <button onClick={() => copyToClipboard(licenseCode)} className="p-2 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-800 transition" title="Copy">
-                  <Copy className="h-4 w-4 text-neutral-500" />
-                </button>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-3">
-                <p className="text-xs text-neutral-500">Status</p>
-                <p className="text-sm font-bold text-neutral-900 dark:text-neutral-100 capitalize">
-                  {licenseModalUser?.license_status ?? 'pending'}
-                </p>
-              </div>
-              <div className="rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-3">
-                <p className="text-xs text-neutral-500">Activated</p>
-                <p className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
-                  {licenseModalUser?.license_activated_at ? formatDate(licenseModalUser.license_activated_at) : 'Not yet'}
-                </p>
-              </div>
-            </div>
-            {licenseModalUser?.license_status !== 'activated' && (
-              <div className="flex items-start gap-2 rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3">
-                <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                <p className="text-xs text-amber-600 dark:text-amber-400">
-                  Share this code with the Hub Admin. Their account includes 30 days of free access; after that they must activate a paid plan to continue.
-                </p>
-              </div>
-            )}
-          </div>
-        ) : (
-          <div className="text-center py-8">
-            <KeyRound className="h-10 w-10 text-neutral-300 mx-auto mb-3" />
-            <p className="text-sm text-neutral-500 mb-4">No license code found for this user.</p>
-            {isSuperAdmin && (
-              <Button onClick={handleRegenerateLicense} loading={licenseSaving} icon={<RefreshCw className="h-4 w-4" />}>
-                Generate License Code
-              </Button>
-            )}
-          </div>
-        )}
       </Modal>
     </div>
   );

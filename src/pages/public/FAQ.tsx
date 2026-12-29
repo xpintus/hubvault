@@ -60,23 +60,23 @@ const FAQ_DATA: FAQCategory[] = [
     ],
   },
   {
-    category: 'Pricing & Plans',
+    category: 'Pricing & Access',
     items: [
       {
         question: 'How much does the platform cost?',
-        answer: 'Pricing depends on the number of hubs, users, and features you need. We offer one-time fee licensing as well as custom plans for growing businesses and large logistics networks. Contact our sales team for a quote tailored to your requirements.',
+        answer: 'HubVault is 100% free forever. There are no monthly subscriptions, yearly plans, license fees, or hidden charges.',
       },
       {
         question: 'How many hubs can I manage?',
-        answer: 'The platform supports unlimited hubs. You can set up as many hubs as your business needs and manage them all from a single dashboard. Contact us to discuss the right plan for your scale.',
+        answer: 'The platform supports unlimited hubs at no cost. You can set up as many hubs as your business needs and manage them all from a single dashboard.',
       },
       {
         question: 'How many users can I add?',
-        answer: 'Each user can be assigned a role — Super Admin, Hub Admin, or Hub Supervisor — with appropriate access levels. The number of users depends on your selected plan. Contact us for details on user limits.',
+        answer: 'Each user can be assigned a role — Super Admin, Hub Admin, Hub Supervisor, or Employee — with appropriate hub-level access permissions, with no paid user limits.',
       },
       {
-        question: 'Can I upgrade or change my plan later?',
-        answer: 'Yes. You can upgrade or change your plan at any time as your business grows. Contact our team and we will help you transition smoothly without any data loss.',
+        question: 'Do I ever need to upgrade to a paid plan?',
+        answer: 'No. Every feature available in HubVault is included for free with no trial expiration or paywalls.',
       },
     ],
   },
@@ -96,8 +96,8 @@ const FAQ_DATA: FAQCategory[] = [
         answer: 'Yes. Each hub can have its own set of users with their own access. A Hub Admin or Supervisor assigned to one hub cannot access data from another hub. Super Admins can access all hubs. This ensures data isolation between your locations.',
       },
       {
-        question: 'What happens to my data if I cancel?',
-        answer: 'If you cancel your subscription, your data remains accessible until the end of your current billing period. After that, you can request a data export for 30 days. Following the 30-day grace period, your data is permanently deleted from our systems. We recommend exporting your data before cancellation.',
+        question: 'What happens to my data if I stop using HubVault?',
+        answer: 'HubVault has no subscription to cancel. You can export your operational data to Excel at any time, and your account remains accessible without expiration. If you want your data removed, contact support.',
       },
     ],
   },

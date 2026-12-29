@@ -206,10 +206,10 @@ export default function About() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
-              to="/#pricing"
+              to="/#free"
               className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-400 px-6 py-3.5 text-sm font-bold text-white shadow-glow hover:shadow-glow transition-all active:scale-95"
             >
-              Buy Now
+              Get Started Free
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link

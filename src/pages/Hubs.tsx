@@ -1,4 +1,3 @@
-import RequestLicenseModal from '@/components/RequestLicenseModal';
 import Modal from '@/components/ui/Modal';
 import { Badge,Button,Card,EmptyState,Input,Select,Skeleton } from '@/components/ui/primitives';
 import { useToast } from '@/components/ui/Toast';
@@ -11,7 +10,7 @@ import { LOGISTICS_COMPANIES } from '@/lib/logisticsCompany';
 import { useNotifications } from '@/lib/notifications';
 import { supabase,SUPABASE_URL } from '@/lib/supabase';
 import { Hub,HubStatus,Profile } from '@/types';
-import { Building2,CreditCard,MapPin,Pencil,Plus,Search,Shield,Trash2,Truck,User } from 'lucide-react';
+import { Building2,MapPin,Pencil,Plus,Search,Shield,Trash2,Truck,User } from 'lucide-react';
 import { useCallback,useEffect,useMemo,useState } from 'react';
 
 export default function Hubs() {
@@ -34,9 +33,6 @@ export default function Hubs() {
 
   const isSuperAdmin = profile?.role === 'super_admin';
   const canCreateHub = isSuperAdmin || (profile?.role === 'hub_admin' && profile?.can_create_hub);
-  const hubAddCredits = profile?.hub_add_credits ?? 0;
-  const [hubAddModalOpen, setHubAddModalOpen] = useState(false);
-  const [openFormAfterCredit, setOpenFormAfterCredit] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -117,21 +113,7 @@ export default function Hubs() {
     setModalOpen(true);
   };
 
-  const openAdd = async () => {
-    if (!isSuperAdmin && profile?.role === 'hub_admin') {
-      const { data: freshProf } = await supabase
-        .from('profiles')
-        .select('hub_add_credits')
-        .eq('id', profile.id)
-        .maybeSingle();
-      const latestCredits = freshProf?.hub_add_credits ?? 0;
-      const assignedHubCount = hubCtx.accessibleHubs.length;
-      if (assignedHubCount > 0 && latestCredits <= 0) {
-        setOpenFormAfterCredit(true);
-        setHubAddModalOpen(true);
-        return;
-      }
-    }
+  const openAdd = () => {
     openAddForm();
   };
 
@@ -205,7 +187,6 @@ export default function Hubs() {
         toast.success('Hub updated');
       } else {
         if (!isSuperAdmin && profile?.role === 'hub_admin') {
-          // Use edge function for hub admin — enforces credit check
           await callEdgeFunction('create-hub', {
             name: form.name.trim(),
             code: form.code.trim().toUpperCase(),
@@ -231,13 +212,7 @@ export default function Hubs() {
       load();
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Failed to save hub';
-      if (msg.includes('hub-add license') || msg.includes('hub credit')) {
-        setModalOpen(false);
-        setOpenFormAfterCredit(true);
-        setHubAddModalOpen(true);
-      } else {
-        toast.error(msg);
-      }
+      toast.error(msg);
     } finally {
       setSaving(false);
     }
@@ -288,12 +263,6 @@ export default function Hubs() {
           <p className="mt-1 text-sm text-neutral-500">Manage logistics hubs and branches across your network.</p>
           <p className="mt-2 text-sm text-neutral-500 font-medium">{visibleHubs.length} hub{visibleHubs.length !== 1 ? 's' : ''} {isSuperAdmin ? 'total' : 'accessible'}</p>
         </div>
-        {canCreateHub && !isSuperAdmin && profile?.role === 'hub_admin' && hubAddCredits > 0 && (
-          <div className="flex items-center gap-2 text-sm">
-            <CreditCard className="h-4 w-4 text-brand-600" />
-            <span className="text-neutral-500">Hub credits: <strong className="text-brand-600">{hubAddCredits}</strong></span>
-          </div>
-        )}
         {canCreateHub && (
           <Button icon={<Plus className="h-4 w-4" />} onClick={openAdd} className="shadow-glow">Add Hub</Button>
         )}
@@ -412,25 +381,6 @@ export default function Hubs() {
           </Select>
         </div>
       </Modal>
-
-      <RequestLicenseModal
-        open={hubAddModalOpen}
-        onClose={() => { setHubAddModalOpen(false); setOpenFormAfterCredit(false); }}
-        profile={profile!}
-        mode="hub_add"
-        onHubCreditGranted={() => {
-          setHubAddModalOpen(false);
-          refreshProfile();
-          load();
-          if (openFormAfterCredit) {
-            setOpenFormAfterCredit(false);
-            openAddForm();
-          } else {
-            toast.success('Hub credit added! You can now create a new hub.');
-          }
-        }}
-        onLicenseObtained={() => {}}
-      />
     </div>
   );
 }
