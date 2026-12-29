@@ -1,7 +1,9 @@
+import { usePublicLoginPanel } from '@/components/PublicLayout';
 import SEO from '@/components/SEO';
 import {
   ArrowRight,
   Banknote,
+  BarChart3,
   Building2,
   CalendarCheck2,
   CheckCircle2,
@@ -525,7 +527,29 @@ function DeliveryStoryVisual() {
   );
 }
 
+const QUICK_ACCESS_CARDS = [
+  {
+    title: 'Collections',
+    desc: 'Record daily COD cash, online payments, and denominations.',
+    path: '/dashboard',
+    icon: Banknote,
+  },
+  {
+    title: 'Pending dues',
+    desc: 'Review rider shortages, balances, and recovery history.',
+    path: '/dues',
+    icon: RotateCcw,
+  },
+  {
+    title: 'Hub reports',
+    desc: 'Filter closing summaries and export Excel or PDF reports.',
+    path: '/reports',
+    icon: BarChart3,
+  },
+];
+
 export default function Home() {
+  const { isLoggedIn, openLoginPanel } = usePublicLoginPanel();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const opsReveal = useRevealOnce<HTMLElement>(0.15);
   const featuresReveal = useRevealOnce<HTMLElement>(0.12);
@@ -600,13 +624,24 @@ export default function Home() {
               className="hv-seq mt-8 flex flex-col sm:flex-row items-center justify-center gap-3"
               style={{ animationDelay: '270ms' }}
             >
-              <Link
-                to="/trial-signup"
-                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold transition-all duration-200 shadow-glow active:scale-[0.98]"
-              >
-                Get Started Free
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              {isLoggedIn ? (
+                <Link
+                  to="/dashboard"
+                  className="hv-cta-glow w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold shadow-glow"
+                >
+                  Open dashboard
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openLoginPanel('/dashboard')}
+                  className="hv-cta-glow w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold shadow-glow"
+                >
+                  Login to dashboard
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => scrollToSection('platform-overview')}
@@ -618,6 +653,52 @@ export default function Home() {
           </div>
 
           <DeliveryStoryVisual />
+        </div>
+      </section>
+
+      {/* QUICK ACCESS SHORTCUT CARDS */}
+      <section className="py-10 sm:py-12 border-b border-[#E4E4E7]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            {QUICK_ACCESS_CARDS.map(({ title, desc, path, icon: Icon }) =>
+              isLoggedIn ? (
+                <Link
+                  key={path}
+                  to={path}
+                  className="glass-card group flex items-start gap-4 p-5 sm:p-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover hover:border-[#BFDBFE] active:scale-[0.99]"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[var(--link-color)] transition-colors duration-200 group-hover:bg-[#2563EB] group-hover:text-white">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="text-base font-bold text-[var(--text-primary)]">{title}</h2>
+                      <ArrowRight className="h-4 w-4 text-[var(--link-color)] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </div>
+                    <p className="mt-1 text-sm text-[var(--text-secondary)] leading-relaxed">{desc}</p>
+                  </div>
+                </Link>
+              ) : (
+                <button
+                  key={path}
+                  type="button"
+                  onClick={() => openLoginPanel(path)}
+                  className="glass-card group flex w-full items-start gap-4 p-5 sm:p-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover hover:border-[#BFDBFE] active:scale-[0.99]"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[var(--link-color)] transition-colors duration-200 group-hover:bg-[#2563EB] group-hover:text-white">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="text-base font-bold text-[var(--text-primary)]">{title}</h2>
+                      <ArrowRight className="h-4 w-4 text-[var(--link-color)] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </div>
+                    <p className="mt-1 text-sm text-[var(--text-secondary)] leading-relaxed">{desc}</p>
+                  </div>
+                </button>
+              )
+            )}
+          </div>
         </div>
       </section>
 
@@ -887,13 +968,24 @@ export default function Home() {
                 Create your free HubVault account and manage collections, closing, deposits, and dues from one platform.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link
-                  to="/trial-signup"
-                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold transition-all duration-200 shadow-glow active:scale-[0.98]"
-                >
-                  Get Started Free
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                {isLoggedIn ? (
+                  <Link
+                    to="/dashboard"
+                    className="hv-cta-glow w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold shadow-glow"
+                  >
+                    Open dashboard
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openLoginPanel('/dashboard')}
+                    className="hv-cta-glow w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold shadow-glow"
+                  >
+                    Login to dashboard
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
                 <Link
                   to="/contact"
                   className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 text-white px-7 py-3 text-sm font-semibold transition-all duration-200 active:scale-[0.98]"

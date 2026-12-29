@@ -1,15 +1,5 @@
-import { useToast } from '@/components/ui/Toast';
-import { useAuth } from '@/lib/auth';
-import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowRight,
-  Eye,
-  EyeOff,
-  Lock,
-  Mail,
-  Wallet,
-} from 'lucide-react';
+import LoginForm from '@/components/LoginForm';
+import { ArrowLeft, Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -128,36 +118,10 @@ function SampleEntrySlip({
 }
 
 export default function Login() {
-  const { signIn } = useAuth();
-  const toast = useToast();
   const navigate = useNavigate();
-
-  const [showPassword, setShowPassword] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
   const [shakeCount, setShakeCount] = useState(0);
 
-  const [signInForm, setSignInForm] = useState({ email: '', password: '' });
-
   const triggerShake = () => setShakeCount((c) => c + 1);
-
-  const handleSignIn = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAuthError(null);
-    setLoading(true);
-    const { error } = await signIn(signInForm.email.trim(), signInForm.password);
-    if (error) {
-      setAuthError(error);
-      triggerShake();
-      toast.error(error);
-      setLoading(false);
-    } else {
-      navigate('/dashboard');
-    }
-  };
-
-  const inputClass =
-    'login-input w-full h-12 min-h-[48px] rounded-xl border border-[#D4D4D8] bg-white pl-11 pr-4 text-[16px] text-[#0A0A0A] placeholder:text-[#52525B] outline-none transition-all duration-200 hover:border-[#A1A1AA] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25';
 
   return (
     <div className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center px-4 py-12 bg-[#0A0A0A]">
@@ -242,91 +206,11 @@ export default function Login() {
             </p>
           </div>
 
-          {/* Clear inline error alert (slides in) */}
-          {authError && (
-            <div
-              role="alert"
-              className="login-error-slide mb-4 flex items-start gap-2.5 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] px-3.5 py-2.5 text-sm text-[#DC2626] font-medium"
-            >
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-              <span>{authError}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleSignIn} className="space-y-4">
-            <div className="login-field login-stagger" style={{ animationDelay: '240ms' }}>
-              <label htmlFor="email" className="login-field-label block text-sm font-medium text-[#3F3F46] mb-1.5 transition-colors duration-200">
-                Email
-              </label>
-              <div className="relative">
-                <Mail className="login-field-icon pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-[#52525B] transition-colors duration-200" />
-                <input
-                  id="email"
-                  type="email"
-                  name="email"
-                  value={signInForm.email}
-                  onChange={(e) => {
-                    setSignInForm({ ...signInForm, email: e.target.value });
-                    if (authError) setAuthError(null);
-                  }}
-                  placeholder="you@company.com"
-                  required
-                  autoComplete="email"
-                  className={inputClass}
-                />
-              </div>
-            </div>
-
-            <div className="login-field login-stagger" style={{ animationDelay: '320ms' }}>
-              <label htmlFor="password" className="login-field-label block text-sm font-medium text-[#3F3F46] mb-1.5 transition-colors duration-200">
-                Password
-              </label>
-              <div className="relative">
-                <Lock className="login-field-icon pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-[#52525B] transition-colors duration-200" />
-                <input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  name="password"
-                  value={signInForm.password}
-                  onChange={(e) => {
-                    setSignInForm({ ...signInForm, password: e.target.value });
-                    if (authError) setAuthError(null);
-                  }}
-                  placeholder="••••••••"
-                  required
-                  autoComplete="current-password"
-                  className={`${inputClass} pr-12`}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-lg text-[#52525B] hover:text-[#0A0A0A] hover:bg-[#0A0A0A]/[0.06] transition-colors"
-                  aria-label="Toggle password visibility"
-                >
-                  {showPassword ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
-                </button>
-              </div>
-            </div>
-
-            <div className="login-stagger flex justify-end" style={{ animationDelay: '400ms' }}>
-              <Link to="/forgot-password" className="text-sm font-medium text-[#1D4ED8] hover:underline">
-                Forgot password?
-              </Link>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              style={{ animationDelay: '480ms' }}
-              className="login-stagger login-btn-shine w-full h-12 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[16px] font-semibold transition-all duration-200 shadow-sm hover:shadow-glow active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:ring-offset-2"
-            >
-              {loading && (
-                <span className="h-5 w-5 rounded-full border-2 border-white border-t-transparent animate-spin" />
-              )}
-              <span>Sign In</span>
-              {!loading && <ArrowRight className="h-4 w-4" />}
-            </button>
-          </form>
+          <LoginForm
+            stagger
+            onSuccess={() => navigate('/dashboard')}
+            onError={triggerShake}
+          />
         </div>
       </div>
     </div>

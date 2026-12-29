@@ -1,8 +1,24 @@
+import LoginDrawer, { getSafeInternalRedirect } from '@/components/LoginDrawer';
 import { SITE_NAME } from '@/components/SEO';
+import { useAuth } from '@/lib/auth';
 import { clsx } from 'clsx';
 import { ArrowRight, ChevronRight, Mail, Menu, ShieldCheck, Wallet, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
+
+interface PublicLoginPanelContextValue {
+  isLoggedIn: boolean;
+  openLoginPanel: (redirectTo?: string) => void;
+}
+
+const PublicLoginPanelContext = createContext<PublicLoginPanelContextValue>({
+  isLoggedIn: false,
+  openLoginPanel: () => {},
+});
+
+export function usePublicLoginPanel() {
+  return useContext(PublicLoginPanelContext);
+}
 
 const NAV_LINKS = [
   { label: 'Product', path: '/#platform-overview' },
@@ -66,10 +82,22 @@ function handleNavClick(e: React.MouseEvent, path: string) {
 }
 
 export default function PublicLayout() {
+  const { user, profile } = useAuth();
   const location = useLocation();
+  const isHome = location.pathname === '/';
   const isMobileToolMode = location.pathname === '/tools/cash-calculator';
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerRedirect, setDrawerRedirect] = useState('/dashboard');
+
+  const isLoggedIn = Boolean(user && profile);
+
+  const openLoginPanel = useCallback((redirectTo?: string) => {
+    setMobileOpen(false);
+    setDrawerRedirect(getSafeInternalRedirect(redirectTo));
+    setDrawerOpen(true);
+  }, []);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -95,6 +123,7 @@ export default function PublicLayout() {
   }, [location.pathname, location.hash]);
 
   return (
+    <PublicLoginPanelContext.Provider value={{ isLoggedIn, openLoginPanel }}>
     <div className="min-h-screen flex flex-col bg-[#F5F7FB] text-[#0A0A0A] relative overflow-x-clip">
       <div className="bg-blue-blobs" aria-hidden="true">
         <div className="blue-blob blue-blob-1" />
@@ -166,19 +195,24 @@ export default function PublicLayout() {
 
             {/* Desktop Actions */}
             <div className="hidden lg:flex items-center gap-3">
-              <Link
-                to="/login"
-                className="rounded-xl px-3.5 py-2 text-sm font-semibold text-[#0A0A0A] hover:bg-white/80 transition-colors duration-200"
-              >
-                Login
-              </Link>
-              <Link
-                to="/trial-signup"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2.5 text-sm font-semibold transition-all duration-200 shadow-sm active:scale-[0.98]"
-              >
-                Get Started
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              {isLoggedIn ? (
+                <Link
+                  to="/dashboard"
+                  className="hv-cta-glow inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2 text-sm font-semibold shadow-sm"
+                >
+                  Open dashboard
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openLoginPanel('/dashboard')}
+                  className="hv-cta-glow inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2 text-sm font-semibold shadow-sm"
+                >
+                  Login to dashboard
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              )}
             </div>
 
             {/* Mobile Toggle */}
@@ -222,21 +256,25 @@ export default function PublicLayout() {
                 )
               )}
               <div className="pt-3 mt-2 border-t border-[#E4E4E7] flex flex-col gap-2">
-                <Link
-                  to="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-4 py-2.5 min-h-[44px] flex items-center justify-center text-sm font-semibold text-[#0A0A0A] border border-[#D4D4D8] hover:bg-[#F5F7FB]"
-                >
-                  Login
-                </Link>
-                <Link
-                  to="/trial-signup"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2.5 text-sm font-semibold"
-                >
-                  Get Started
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                {isLoggedIn ? (
+                  <Link
+                    to="/dashboard"
+                    onClick={() => setMobileOpen(false)}
+                    className="hv-cta-glow flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2.5 text-sm font-semibold"
+                  >
+                    Open dashboard
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openLoginPanel('/dashboard')}
+                    className="hv-cta-glow flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2.5 text-sm font-semibold"
+                  >
+                    Login to dashboard
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
               </div>
             </nav>
           </div>
@@ -244,7 +282,7 @@ export default function PublicLayout() {
       </header>
 
       {/* Main */}
-      <main className="flex-1 relative z-10">
+      <main className={clsx('flex-1 relative z-10', isHome && 'pb-24 md:pb-0')}>
         <Outlet />
       </main>
 
@@ -326,6 +364,40 @@ export default function PublicLayout() {
           </div>
         </div>
       </footer>
+      {/* Mobile sticky bottom login CTA on Home (does not cover content) */}
+      {isHome && !mobileOpen && !drawerOpen && (
+        <div
+          className="fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-white/80 px-4 pt-3 shadow-[0_-8px_28px_rgba(10,10,10,0.08)]"
+          style={{
+            background: 'rgba(255, 255, 255, 0.90)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))',
+          }}
+        >
+          {isLoggedIn ? (
+            <Link
+              to="/dashboard"
+              className="hv-cta-glow flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-sm"
+            >
+              Open dashboard
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => openLoginPanel('/dashboard')}
+              className="hv-cta-glow flex w-full min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-sm"
+            >
+              Login to dashboard
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+      )}
+
+      <LoginDrawer open={drawerOpen} redirectTo={drawerRedirect} onClose={() => setDrawerOpen(false)} />
     </div>
+    </PublicLoginPanelContext.Provider>
   );
 }
