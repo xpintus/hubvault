@@ -204,14 +204,22 @@ export default function PublicLayout() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => openLoginPanel('/dashboard')}
-                  className="hv-cta-glow inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2 text-sm font-semibold shadow-sm"
-                >
-                  Login to dashboard
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+                <>
+                  <Link
+                    to="/signup"
+                    className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-[#D4D4D8] bg-white/80 hover:bg-white hover:border-[#2563EB] text-[#0A0A0A] hover:text-[#1D4ED8] px-4 py-2 text-sm font-semibold transition-all duration-200 active:scale-[0.98]"
+                  >
+                    Create account
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => openLoginPanel('/dashboard')}
+                    className="hv-cta-glow inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2 text-sm font-semibold shadow-sm"
+                  >
+                    Login to dashboard
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </>
               )}
             </div>
 
@@ -266,14 +274,23 @@ export default function PublicLayout() {
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => openLoginPanel('/dashboard')}
-                    className="hv-cta-glow flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2.5 text-sm font-semibold"
-                  >
-                    Login to dashboard
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => openLoginPanel('/dashboard')}
+                      className="hv-cta-glow flex min-h-[48px] items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-4 py-2.5 text-sm font-semibold"
+                    >
+                      Login to dashboard
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <Link
+                      to="/signup"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex min-h-[48px] items-center justify-center rounded-xl border border-[#D4D4D8] bg-white hover:bg-[#F5F7FB] hover:border-[#2563EB] text-[#0A0A0A] hover:text-[#1D4ED8] px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98]"
+                    >
+                      Create account
+                    </Link>
+                  </>
                 )}
               </div>
             </nav>

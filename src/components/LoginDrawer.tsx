@@ -180,13 +180,16 @@ export default function LoginDrawer({ open, redirectTo, onClose }: LoginDrawerPr
             >
               Open full login page
             </Link>
-            <Link
-              to="/trial-signup"
-              onClick={onClose}
-              className="font-medium text-[#1D4ED8] hover:underline"
-            >
-              Create account
-            </Link>
+            <span>
+              New here?{' '}
+              <Link
+                to="/signup"
+                onClick={onClose}
+                className="font-medium text-[#1D4ED8] hover:underline"
+              >
+                Create account
+              </Link>
+            </span>
           </div>
         </div>
       </div>

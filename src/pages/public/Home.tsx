@@ -576,11 +576,6 @@ export default function Home() {
     },
   ];
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <>
       <SEO
@@ -633,22 +628,23 @@ export default function Home() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => openLoginPanel('/dashboard')}
-                  className="hv-cta-glow w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold shadow-glow"
-                >
-                  Login to dashboard
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => openLoginPanel('/dashboard')}
+                    className="hv-cta-glow w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold shadow-glow"
+                  >
+                    Login to dashboard
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <Link
+                    to="/signup"
+                    className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 hover:border-white/40 text-white px-7 py-3 text-sm font-semibold transition-all duration-200 active:scale-[0.98]"
+                  >
+                    Create account
+                  </Link>
+                </>
               )}
-              <button
-                type="button"
-                onClick={() => scrollToSection('platform-overview')}
-                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 text-white px-7 py-3 text-sm font-semibold transition-all duration-200 active:scale-[0.98]"
-              >
-                Explore Platform
-              </button>
             </div>
           </div>
 
@@ -977,21 +973,23 @@ export default function Home() {
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => openLoginPanel('/dashboard')}
-                    className="hv-cta-glow w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold shadow-glow"
-                  >
-                    Login to dashboard
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => openLoginPanel('/dashboard')}
+                      className="hv-cta-glow w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold shadow-glow"
+                    >
+                      Login to dashboard
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <Link
+                      to="/signup"
+                      className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 hover:border-white/40 text-white px-7 py-3 text-sm font-semibold transition-all duration-200 active:scale-[0.98]"
+                    >
+                      Create account
+                    </Link>
+                  </>
                 )}
-                <Link
-                  to="/contact"
-                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/15 text-white px-7 py-3 text-sm font-semibold transition-all duration-200 active:scale-[0.98]"
-                >
-                  Contact Team
-                </Link>
               </div>
             </div>
           </div>
