@@ -24,7 +24,6 @@ const TITLES: Record<string, string> = {
   '/deposits': 'CMS Deposition',
   '/daily-closing': 'Daily Closing',
   '/users': 'User & Access Management',
-  '/trial-users': 'Trial Users',
   '/messages': 'Messages',
   '/audit-logs': 'Audit Logs',
   '/operations': 'Hub Operations',

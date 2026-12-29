@@ -12,7 +12,6 @@ interface AuthContextValue {
   profile: Profile | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null; needsLicense?: boolean }>;
-  signUp: (name: string, email: string, password: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
   checkLicenseExpired: () => Promise<boolean>;
@@ -26,6 +25,27 @@ export function useAuth() {
   return ctx;
 }
 
+function getAccessBlockReason(prof: Profile): string | null {
+  if (prof.role === 'trial_user' || prof.role === 'guest') {
+    return 'Trial and guest access has been disabled. Please contact your administrator.';
+  }
+  if (prof.role === 'super_admin') return null;
+
+  const now = Date.now();
+  const licenseExpMs = prof.license_expires_at ? Date.parse(prof.license_expires_at) : NaN;
+  const subExpMs = prof.subscription_expires_at ? Date.parse(prof.subscription_expires_at) : NaN;
+
+  if (
+    prof.license_status === 'expired' ||
+    prof.subscription_status === 'expired' ||
+    (Number.isFinite(licenseExpMs) && licenseExpMs < now) ||
+    (Number.isFinite(subExpMs) && subExpMs < now)
+  ) {
+    return 'Your account access has expired. Please contact your administrator to renew.';
+  }
+  return null;
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -35,7 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const fetchProfile = useCallback(async (uid: string): Promise<{ profile: Profile | null; error: any }> => {
     const { data, error } = await supabase
       .from('profiles')
-      .select('id, name, email, role, hub_id, can_create_hub, phone, company, location, created_at, is_approved, hub: hubs!profiles_hub_id_fkey(*)')
+      .select('id, name, email, role, hub_id, can_create_hub, phone, company, location, created_at, is_approved, license_status, license_expires_at, subscription_status, subscription_expires_at, plan_type, hub: hubs!profiles_hub_id_fkey(*)')
       .eq('id', uid)
       .maybeSingle();
     if (error) {
@@ -51,12 +71,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let mounted = true;
 
-    supabase.auth.getSession().then(({ data }) => {
+    supabase.auth.getSession().then(async ({ data }) => {
       if (!mounted) return;
       setSession(data.session);
       setActiveUserId(data.session?.user?.id ?? null);
       if (data.session?.user) {
-        fetchProfile(data.session.user.id).finally(() => mounted && setLoading(false));
+        const { profile: fetched, error: fetchErr } = await fetchProfile(data.session.user.id);
+        if (!mounted) return;
+        if (!fetchErr && fetched && getAccessBlockReason(fetched)) {
+          await supabase.auth.signOut();
+          setActiveUserId(null);
+          setSession(null);
+          profileUserIdRef.current = null;
+          setProfile(null);
+        }
+        setLoading(false);
       } else {
         setLoading(false);
       }
@@ -71,10 +100,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setProfile(null);
         setLoading(false);
       } else if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
-        // Supabase commonly emits these events when a background tab becomes
-        // active again. For the same user the new session token is enough;
-        // replacing the profile object makes page data effects run again and
-        // looks like a full refresh to the user.
         const isUserChange = profileUserIdRef.current !== newSession.user.id;
         if (!isUserChange) return;
 
@@ -82,10 +107,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         (async () => {
           const { profile: fetched, error: fetchErr } = await fetchProfile(newSession.user.id);
           if (mounted && isUserChange) setLoading(false);
-          // A temporary network error must not turn a valid background token
-          // refresh into a logout. Only a successful "no profile" lookup means
-          // that the account was actually removed.
-          if (!fetchErr && !fetched) {
+          if (!fetchErr && (!fetched || getAccessBlockReason(fetched))) {
             await supabase.auth.signOut();
             setActiveUserId(null);
             setSession(null);
@@ -128,35 +150,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setProfile(null);
         return { error: 'Your account has been removed. Please contact your administrator.' };
       }
-      if (fetched.role === 'trial_user' && fetched.is_approved === false) {
+      const blockReason = getAccessBlockReason(fetched);
+      if (blockReason) {
         await supabase.auth.signOut();
         setActiveUserId(null);
         setSession(null);
+        profileUserIdRef.current = null;
         setProfile(null);
-        return { error: 'Your account is pending admin approval. Please contact the administrator.' };
+        return { error: blockReason };
       }
-      // HubVault is 100% free — no subscription or trial expiry blocks.
     }
-    return { error: null };
-  }, [fetchProfile]);
-
-  const signUp = useCallback(async (name: string, email: string, password: string) => {
-    setLoading(true);
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: { data: { name, role: 'guest' } },
-    });
-    if (error) {
-      setLoading(false);
-      return { error: error.message };
-    }
-    if (data.session) {
-      setSession(data.session);
-      setActiveUserId(data.session.user.id);
-      await fetchProfile(data.session.user.id);
-    }
-    setLoading(false);
     return { error: null };
   }, [fetchProfile]);
 
@@ -185,11 +188,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [session, fetchProfile]);
 
   const checkLicenseExpired = useCallback(async (): Promise<boolean> => {
-    return false;
-  }, []);
+    if (!profile) return false;
+    return getAccessBlockReason(profile) !== null;
+  }, [profile]);
 
   return (
-    <AuthContext.Provider value={{ session, user: session?.user ?? null, profile, loading, signIn, signUp, signOut, refreshProfile, checkLicenseExpired }}>
+    <AuthContext.Provider value={{ session, user: session?.user ?? null, profile, loading, signIn, signOut, refreshProfile, checkLicenseExpired }}>
       {children}
     </AuthContext.Provider>
   );

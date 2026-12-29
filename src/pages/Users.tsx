@@ -33,8 +33,8 @@ const ROLE_DESCRIPTIONS: Record<UserRole, string> = {
   hub_admin: 'Manages assigned hub(s) — can access multiple hubs',
   supervisor: 'Manages a single assigned hub only',
   collector: 'Field collector — limited access',
-  guest: 'Guest — limited demo access',
-  trial_user: 'Trial user — temporary access',
+  guest: 'Disabled — legacy guest account',
+  trial_user: 'Disabled — legacy trial account',
 };
 
 const FUNCTION_URL = `${SUPABASE_URL}/functions/v1/manage-user`;

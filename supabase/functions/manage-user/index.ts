@@ -16,30 +16,6 @@ interface CreateUserBody {
   hub_ids?: string[];
 }
 
-interface CreateTrialUserBody {
-  email: string;
-  password: string;
-  name: string;
-  phone: string;
-  company: string;
-  hub_code: string;
-  location?: string;
-}
-
-interface CreateBuyerBody {
-  name: string;
-  email: string;
-  password: string;
-  phone: string;
-  company?: string;
-  hub_name?: string;
-  hub_code?: string;
-  hub_location?: string;
-  logistics_company?: string;
-  referral_code?: string;
-  plan_type?: "lifetime" | "monthly";
-}
-
 interface ResetPasswordBody {
   user_id: string;
   new_password: string;
@@ -72,260 +48,16 @@ Deno.serve(async (req: Request) => {
   const url = new URL(req.url);
   const action = url.searchParams.get("action") || "create";
 
-  // Public action: create trial user without authentication
-  if (action === "create-trial-public") {
-    if (req.method !== "POST") return jsonError(405, "Method not allowed");
-
-    const adminClient = createClient(supabaseUrl, serviceRoleKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-
-    try {
-      const body = await req.json() as CreateTrialUserBody;
-
-      if (!body.name || !body.email || !body.password || !body.phone || !body.company || !body.hub_code || !body.location) {
-        return jsonError(400, "All fields are required");
-      }
-      if (!body.location.trim()) {
-        return jsonError(400, "Location is required");
-      }
-      if (body.name.trim().length < 2) {
-        return jsonError(400, "Name must be at least 2 characters");
-      }
-      if (!/^\d{10}$/.test(body.phone.trim())) {
-        return jsonError(400, "Phone number must be exactly 10 digits");
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) {
-        return jsonError(400, "Invalid email address");
-      }
-      if (body.password.length < 6) {
-        return jsonError(400, "Password must be at least 6 characters");
-      }
-      const validCompanies = ["Valmo", "Amazon", "Flipkart", "Shadowfax", "Delhivery"];
-      if (!validCompanies.includes(body.company)) {
-        return jsonError(400, "Invalid company selected");
-      }
-
-      // Check if email already exists
-      const { data: existing } = await adminClient
-        .from("profiles")
-        .select("id")
-        .eq("email", body.email.trim())
-        .maybeSingle();
-      if (existing) {
-        return jsonError(409, "An account with this email already exists");
-      }
-
-      const { data: newUser, error: createErr } = await adminClient.auth.admin.createUser({
-        email: body.email.trim(),
-        password: body.password,
-        email_confirm: true,
-        user_metadata: {
-          name: body.name.trim(),
-          role: "trial_user",
-          company: body.company,
-          hub_code: body.hub_code.trim(),
-          phone: body.phone.trim(),
-          location: body.location.trim(),
-        },
-      });
-
-      if (createErr || !newUser.user) {
-        return jsonError(400, createErr?.message || "Failed to create trial user");
-      }
-
-      const newUserId = newUser.user.id;
-
-      await adminClient.from("profiles").upsert({
-        id: newUserId,
-        name: body.name.trim(),
-        email: body.email.trim(),
-        role: "trial_user",
-        hub_id: null,
-        can_create_hub: false,
-        phone: body.phone.trim(),
-        company: body.company,
-        hub_code: body.hub_code.trim(),
-        location: body.location.trim(),
-        is_approved: false,
-      }, { onConflict: "id" });
-
-      await adminClient.from("audit_logs").insert({
-        action: "user_created",
-        performed_by: null,
-        target_user_id: newUserId,
-        details: `Public trial signup: ${body.name} (${body.company}, hub: ${body.hub_code}, loc: ${body.location.trim()})`,
-      });
-
-      return jsonResponse(200, { user_id: newUserId, message: "Trial user created" });
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Unknown error";
-      return jsonError(500, msg);
-    }
-  }
-
-  // Public action: create buyer (hub_admin) without authentication
-  if (action === "create-buyer") {
-    if (req.method !== "POST") return jsonError(405, "Method not allowed");
-
-    const adminClient = createClient(supabaseUrl, serviceRoleKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-
-    try {
-      const body = await req.json() as CreateBuyerBody;
-
-      if (!body.name || !body.email || !body.password || !body.phone || !body.hub_name || !body.hub_code) {
-        return jsonError(400, "Name, email, password, phone, hub name, and hub code are required");
-      }
-      // Backward compatibility for an older cached signup form. New forms always
-      // send logistics_company; older clients remain able to create an account
-      // but do not receive Valmo-only Hub Operations access by default.
-      const logisticsCompany = body.logistics_company?.trim() || body.company?.trim() || "Other";
-      if (body.name.trim().length < 2) {
-        return jsonError(400, "Name must be at least 2 characters");
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) {
-        return jsonError(400, "Invalid email address");
-      }
-      if (body.password.length < 6) {
-        return jsonError(400, "Password must be at least 6 characters");
-      }
-      if (!/^[+]?[\d\s()-]{7,15}$/.test(body.phone.trim())) {
-        return jsonError(400, "Please enter a valid phone number");
-      }
-
-      const requestedHubCode = body.hub_code.trim().toUpperCase();
-      if (!/^[A-Z0-9-]{3,16}$/.test(requestedHubCode)) {
-        return jsonError(400, "Hub code must contain 3–16 letters, numbers, or hyphens");
-      }
-
-      // Check if email already exists
-      const { data: existing } = await adminClient
-        .from("profiles")
-        .select("id")
-        .eq("email", body.email.trim())
-        .maybeSingle();
-      if (existing) {
-        return jsonError(409, "An account with this email already exists");
-      }
-
-      const { data: existingHub } = await adminClient
-        .from("hubs")
-        .select("id")
-        .eq("code", requestedHubCode)
-        .maybeSingle();
-      if (existingHub) {
-        return jsonError(409, "This hub code is already in use. Please choose another code");
-      }
-
-      const { data: newUser, error: createErr } = await adminClient.auth.admin.createUser({
-        email: body.email.trim(),
-        password: body.password,
-        email_confirm: true,
-        user_metadata: {
-          name: body.name.trim(),
-          role: "hub_admin",
-          can_create_hub: true,
-        },
-      });
-
-      if (createErr || !newUser.user) {
-        return jsonError(400, createErr?.message || "Failed to create account");
-      }
-
-      const newUserId = newUser.user.id;
-
-      await adminClient.from("profiles").upsert({
-        id: newUserId,
-        name: body.name.trim(),
-        email: body.email.trim(),
-        role: "hub_admin",
-        hub_id: null,
-        can_create_hub: true,
-        phone: body.phone.trim(),
-        company: body.company?.trim() || null,
-        is_approved: true,
-      }, { onConflict: "id" });
-
-      await adminClient.from("audit_logs").insert({
-        action: "buyer_account_created",
-        performed_by: null,
-        target_user_id: newUserId,
-        details: `Free workspace signup: ${body.name} (${body.email.trim()})${body.company ? ` — ${body.company.trim()}` : ""}`,
-      });
-
-      // Mark the purchase request as completed if one exists
-      await adminClient.from("purchase_requests")
-        .update({ status: "completed", is_read: true })
-        .eq("email", body.email.trim());
-
-      // Create the buyer's first hub and auto-assign them
-      const hubName = body.hub_name.trim();
-      const hubCode = requestedHubCode;
-      const hubLocation = body.hub_location?.trim() || null;
-
-      const { data: newHub, error: hubErr } = await adminClient.from("hubs").insert({
-        name: hubName,
-        code: hubCode,
-        location: hubLocation,
-        logistics_company: logisticsCompany,
-        status: "active",
-        created_by: newUserId,
-      }).select().single();
-
-      if (hubErr || !newHub) {
-        await adminClient.auth.admin.deleteUser(newUserId);
-        const duplicateCode = hubErr?.code === "23505";
-        return jsonError(duplicateCode ? 409 : 500, duplicateCode ? "This hub code is already in use. Please choose another code" : `Account was not created because the hub could not be created: ${hubErr?.message || "Unknown hub error"}`);
-      }
-      const hubId = newHub.id;
-
-      const { error: accessErr } = await adminClient.from("user_hub_access").upsert({
-        user_id: newUserId,
-        hub_id: hubId,
-      }, { onConflict: "user_id,hub_id" });
-      const { error: profileHubErr } = await adminClient.from("profiles").update({ hub_id: hubId }).eq("id", newUserId);
-      if (accessErr || profileHubErr) {
-        await adminClient.from("hubs").delete().eq("id", hubId);
-        await adminClient.auth.admin.deleteUser(newUserId);
-        return jsonError(500, `Account was not created because hub assignment failed: ${accessErr?.message || profileHubErr?.message}`);
-      }
-
-      await adminClient.from("audit_logs").insert({
-        action: "hub_created",
-        performed_by: null,
-        target_user_id: newUserId,
-        target_hub_id: hubId,
-        details: `Auto-created hub "${hubName}" (${hubCode}) for buyer ${body.name}`,
-      });
-
-      // Notify every super admin about the newly registered workspace owner.
-      await adminClient.from("notifications").insert({
-        user_id: null,
-        type: "buyer_registered",
-        title: "New Hub Workspace Registered",
-        message: `${body.name.trim()} created a free HubVault workspace with hub ${hubName} (${hubCode}).`,
-        link: "/hubs",
-        is_read: false,
-        metadata: { user_id: newUserId, hub_id: hubId, email: body.email.trim() },
-      });
-
-      // HubVault is 100% free — grant immediate access with no license key or expiry.
-      await adminClient.from("profiles").update({
-        license_status: "activated",
-        license_activated_at: new Date().toISOString(),
-        license_expires_at: null,
-        plan_type: "lifetime",
-        subscription_status: "active",
-        subscription_expires_at: null,
-      }).eq("id", newUserId);
-
-      return jsonResponse(200, { user_id: newUserId, hub_id: hubId, message: "Free Hub Admin account created" });
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Unknown error";
-      return jsonError(500, msg);
-    }
+  // Public signup & trial endpoints are permanently disabled.
+  if (
+    action === "create-trial-public" ||
+    action === "create-buyer" ||
+    action === "create-trial" ||
+    action === "approve-trial" ||
+    action === "signup" ||
+    action === "register"
+  ) {
+    return jsonError(403, "Public signup and trial accounts are disabled. Please contact your administrator.");
   }
 
   const authHeader = req.headers.get("Authorization");
@@ -440,6 +172,7 @@ Deno.serve(async (req: Request) => {
             role: body.role,
             hub_id: primaryHubId ?? "",
             can_create_hub: body.role === "hub_admin" ? !!body.can_create_hub : false,
+            created_by_admin: true,
           },
         });
 
@@ -481,75 +214,9 @@ Deno.serve(async (req: Request) => {
         return jsonResponse(200, { user_id: newUserId, message: "User created" });
       }
 
-      case "create-trial": {
-        if (req.method !== "POST") return jsonError(405, "Method not allowed");
-        if (!isSuperAdmin) {
-          return jsonError(403, "Only Super Admins can create trial users");
-        }
-        const body = await req.json() as CreateTrialUserBody;
-
-        if (!body.name || !body.email || !body.password || !body.phone || !body.company || !body.hub_code) {
-          return jsonError(400, "All fields are required");
-        }
-        if (!/^\d{10}$/.test(body.phone.trim())) {
-          return jsonError(400, "Phone number must be exactly 10 digits");
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) {
-          return jsonError(400, "Invalid email address");
-        }
-        if (body.password.length < 6) {
-          return jsonError(400, "Password must be at least 6 characters");
-        }
-        const validCompanies = ["Valmo", "Amazon", "Flipkart", "Shadowfax", "Delhivery"];
-        if (!validCompanies.includes(body.company)) {
-          return jsonError(400, "Invalid company selected");
-        }
-        if (!body.location || !body.location.trim()) {
-          return jsonError(400, "Location is required");
-        }
-
-        const { data: newUser, error: createErr } = await adminClient.auth.admin.createUser({
-          email: body.email.trim(),
-          password: body.password,
-          email_confirm: true,
-          user_metadata: {
-            name: body.name.trim(),
-            role: "trial_user",
-            company: body.company,
-            hub_code: body.hub_code.trim(),
-            phone: body.phone.trim(),
-            location: body.location.trim(),
-          },
-        });
-
-        if (createErr || !newUser.user) {
-          return jsonError(400, createErr?.message || "Failed to create trial user");
-        }
-
-        const newUserId = newUser.user.id;
-
-        await adminClient.from("profiles").upsert({
-          id: newUserId,
-          name: body.name.trim(),
-          email: body.email.trim(),
-          role: "trial_user",
-          hub_id: null,
-          can_create_hub: false,
-          phone: body.phone.trim(),
-          company: body.company,
-          hub_code: body.hub_code.trim(),
-          location: body.location.trim(),
-          is_approved: false,
-        }, { onConflict: "id" });
-
-        await adminClient.from("audit_logs").insert({
-          action: "user_created",
-          performed_by: callerUser.user.id,
-          target_user_id: newUserId,
-          details: `Created trial user ${body.name} (${body.company}, hub: ${body.hub_code}, loc: ${body.location.trim()})`,
-        });
-
-        return jsonResponse(200, { user_id: newUserId, message: "Trial user created" });
+      case "create-trial":
+      case "approve-trial": {
+        return jsonError(403, "Trial accounts have been removed.");
       }
 
       case "update": {
@@ -739,48 +406,17 @@ Deno.serve(async (req: Request) => {
         return jsonResponse(200, { message: "User deleted" });
       }
 
-      case "approve-trial": {
-        if (req.method !== "POST") return jsonError(405, "Method not allowed");
-        if (!isSuperAdmin) {
-          return jsonError(403, "Only Super Admins can approve trial users");
-        }
-        const body = await req.json() as { user_id: string; approved: boolean };
-        if (!body.user_id) return jsonError(400, "user_id is required");
-
-        const { data: target } = await userClient
-          .from("profiles")
-          .select("role, name")
-          .eq("id", body.user_id)
-          .maybeSingle();
-
-        if (!target) return jsonError(404, "User not found");
-        if (target.role !== "trial_user") return jsonError(400, "Only trial users can be approved/rejected");
-
-        const { error: updErr } = await adminClient.from("profiles")
-          .update({ is_approved: body.approved }).eq("id", body.user_id);
-        if (updErr) return jsonError(500, "Failed to update approval status");
-
-        await adminClient.from("audit_logs").insert({
-          action: "permissions_changed",
-          performed_by: callerUser.user.id,
-          target_user_id: body.user_id,
-          details: `${body.approved ? "Approved" : "Revoked"} trial access for ${target.name}`,
-        });
-
-        return jsonResponse(200, { message: body.approved ? "Trial user approved" : "Trial access revoked" });
-      }
-
       case "check-license": {
-        // HubVault is 100% free — always report active access with no expiry.
-        return jsonResponse(200, {
-          role: callerRole,
-          plan_type: "lifetime",
-          license_status: "activated",
-          subscription_status: "active",
-          subscription_expires_at: null,
-          license_expires_at: null,
-          license_activated_at: null,
-        });
+        const { data: prof } = await userClient
+          .from("profiles")
+          .select("role, plan_type, license_status, subscription_status, subscription_expires_at, license_expires_at, license_activated_at")
+          .eq("id", callerUser.user.id)
+          .maybeSingle();
+        if (!prof) return jsonError(404, "Profile not found");
+        if (prof.role === "trial_user" || prof.role === "guest") {
+          return jsonError(403, "Trial and guest access has been disabled.");
+        }
+        return jsonResponse(200, prof);
       }
 
       case "create-hub": {

@@ -2,7 +2,7 @@ import SEO from '@/components/SEO';
 import { ArrowRight, Building2, CheckCircle2, ClipboardCheck, Eye, Landmark, Mail, ShieldCheck, Target, UsersRound, WalletCards } from 'lucide-react';
 
 const URL='https://www.hubvault.in/about';
-const START_FREE_URL='/#/trial-signup';
+const START_FREE_URL='/#/login';
 const CONTACT_URL='/#/contact';
 const DESCRIPTION='Learn about HubVault, a logistics collection reconciliation platform for COD cash, online payments, CMS deposits, daily closing, employee dues and recovery.';
 const STRUCTURED_DATA=[

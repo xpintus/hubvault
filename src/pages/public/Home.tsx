@@ -601,7 +601,7 @@ export default function Home() {
               style={{ animationDelay: '270ms' }}
             >
               <Link
-                to="/trial-signup"
+                to="/login"
                 className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold transition-all duration-200 shadow-glow active:scale-[0.98]"
               >
                 Get Started Free
@@ -888,7 +888,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <Link
-                  to="/trial-signup"
+                  to="/login"
                   className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-7 py-3 text-sm font-semibold transition-all duration-200 shadow-glow active:scale-[0.98]"
                 >
                   Get Started Free

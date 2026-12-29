@@ -76,7 +76,7 @@ const FAQ_DATA: FAQCategory[] = [
       },
       {
         question: 'Do I ever need to upgrade to a paid plan?',
-        answer: 'No. Every feature available in HubVault is included for free with no trial expiration or paywalls.',
+        answer: 'No. Trial accounts have been removed. Access is provisioned by your HubVault administrator.',
       },
     ],
   },

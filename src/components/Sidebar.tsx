@@ -26,7 +26,6 @@ import {
   ShieldAlert,
   Truck,
   UserCog,
-  UserPlus,
   Users,
   Wallet,
   X,
@@ -64,7 +63,6 @@ const NAV: NavItem[] = [
   { to: '/users', label: 'Users & Access', icon: UserCog, roles: ['super_admin', 'hub_admin'], section: 'Reports & Management' },
 
   // Admin
-  { to: '/trial-users', label: 'Trial Users', icon: UserPlus, roles: ['super_admin'], section: 'Admin' },
   { to: '/messages', label: 'Messages', icon: Mail, roles: ['super_admin'], section: 'Admin' },
   { to: '/mail-campaigns', label: 'Mail Campaigns', icon: Send, roles: ['super_admin'], section: 'Admin' },
   { to: '/blog-manager', label: 'Blog CMS', icon: FileText, roles: ['super_admin'], section: 'Admin' },
