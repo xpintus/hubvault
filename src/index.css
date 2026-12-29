@@ -730,7 +730,7 @@ input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: po
   transform: scaleY(1);
 }
 
-/* Login page centered glass animations & readable autofill */
+/* Login page daily cash collection ledger background (CSS + SVG, transform/opacity only) */
 .login-bg-blobs {
   position: fixed;
   inset: 0;
@@ -740,67 +740,96 @@ input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: po
   background: #0A0A0A;
 }
 
-.login-grid-layer {
+.login-ledger-grid {
   position: absolute;
-  inset: -48px;
+  inset: -64px;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, transparent 72%);
-  animation: login-grid-drift 18s linear infinite;
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+  background-size: 100% 36px, 120px 100%;
+  opacity: 0.7;
+  animation: login-ledger-scroll 22s linear infinite;
   will-change: transform;
 }
 
-@keyframes login-grid-drift {
+@keyframes login-ledger-scroll {
   0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(48px, 48px, 0); }
+  100% { transform: translate3d(0, -36px, 0); }
 }
 
-.login-blob {
+/* Faint floating outline cash notes & receipt slips */
+.login-float-item {
   position: absolute;
-  border-radius: 9999px;
-  filter: blur(105px);
+  bottom: -120px;
   pointer-events: none;
-  will-change: transform;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: login-note-float;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
 
-.login-blob-blue {
-  top: -15%;
-  left: -10%;
-  width: 46vw;
-  height: 46vw;
-  max-width: 620px;
-  max-height: 620px;
-  background: #2563EB;
-  opacity: 0.34;
-  animation: blob-drift-a 14s ease-in-out infinite alternate;
+@keyframes login-note-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--rot-start, -6deg));
+  }
+  12% {
+    opacity: var(--note-opacity, 0.14);
+  }
+  85% {
+    opacity: var(--note-opacity, 0.14);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 18px), -122vh, 0) rotate(var(--rot-end, 8deg));
+  }
 }
 
-.login-blob-white {
-  bottom: -18%;
-  right: -8%;
-  width: 42vw;
-  height: 42vw;
-  max-width: 560px;
-  max-height: 560px;
-  background: #FFFFFF;
-  opacity: 0.16;
-  animation: blob-drift-b 16s ease-in-out infinite alternate;
+/* Small glass side entry slips with typing-line reveal & green matched tick */
+.login-entry-slip {
+  pointer-events: none;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0.58;
+  will-change: transform, opacity;
+  animation: login-slip-bob 11s ease-in-out infinite alternate;
 }
 
-.login-blob-blue-sm {
-  top: 46%;
-  right: 16%;
-  width: 28vw;
-  height: 28vw;
-  max-width: 380px;
-  max-height: 380px;
-  background: #2563EB;
-  opacity: 0.24;
-  animation: blob-drift-c 18s ease-in-out infinite alternate;
+@keyframes login-slip-bob {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -10px, 0); }
+}
+
+.login-slip-line {
+  opacity: 0;
+  transform-origin: left center;
+  transform: translate3d(-6px, 0, 0);
+  animation: login-slip-type 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes login-slip-type {
+  0%, 6% { opacity: 0; transform: translate3d(-6px, 0, 0); }
+  14%, 82% { opacity: 1; transform: translate3d(0, 0, 0); }
+  92%, 100% { opacity: 0; transform: translate3d(0, -3px, 0); }
+}
+
+.login-slip-tick {
+  opacity: 0;
+  transform: scale(0.8);
+  animation: login-slip-check 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes login-slip-check {
+  0%, 54% { opacity: 0; transform: scale(0.8); }
+  62%, 82% { opacity: 1; transform: scale(1); }
+  92%, 100% { opacity: 0; transform: scale(0.85); }
 }
 
 @keyframes login-card-in {
@@ -913,11 +942,7 @@ input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: po
 }
 
 @media (max-width: 639px) {
-  .login-blob {
-    filter: blur(72px);
-  }
-  .login-blob-blue-sm,
-  .login-grid-layer {
+  .login-float-desktop-only {
     display: none;
   }
   .login-card-shell::before {
@@ -944,10 +969,23 @@ input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.6; cursor: po
   }
   .blue-blob,
   .hv-hero-glow,
-  .login-blob,
-  .login-grid-layer,
+  .login-ledger-grid,
+  .login-float-item,
+  .login-entry-slip,
+  .login-slip-line,
+  .login-slip-tick,
   .login-card-shell::before {
     animation: none !important;
+  }
+  .login-float-item {
+    opacity: 0.10;
+    bottom: auto;
+    top: 24%;
+  }
+  .login-slip-line,
+  .login-slip-tick {
+    opacity: 1 !important;
+    transform: none !important;
   }
   .hv-seq,
   .hv-reveal,
