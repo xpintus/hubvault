@@ -17,11 +17,11 @@ export function AWBCopyButton({ awb }: { awb: string }) {
 
   return (
     <span className="inline-flex max-w-full items-center gap-1.5">
-      <span className="truncate font-mono font-bold text-neutral-900 dark:text-neutral-100">{awb}</span>
+      <span className="truncate font-mono font-bold text-neutral-900">{awb}</span>
       <button
         type="button"
         onClick={handleCopy}
-        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-neutral-400 transition hover:bg-neutral-100 hover:text-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/40 dark:hover:bg-neutral-800"
+        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-neutral-400 transition hover:bg-neutral-100 hover:text-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
         title={copied ? 'AWB copied' : 'Copy AWB'}
         aria-label={copied ? `AWB ${awb} copied` : `Copy AWB ${awb}`}
       >

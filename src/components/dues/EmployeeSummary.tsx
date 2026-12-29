@@ -37,7 +37,7 @@ export const EmployeeSummary: React.FC<EmployeeSummaryProps> = ({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
           Employee-Level Outstanding Dues Summary ({summaryRows.length})
         </h2>
       </div>
@@ -47,7 +47,7 @@ export const EmployeeSummary: React.FC<EmployeeSummaryProps> = ({
           <Card
             key={emp.collectorId}
             hover
-            className="p-4 sm:p-5 flex flex-col justify-between border border-neutral-200/80 dark:border-neutral-800/80 rounded-2xl bg-white dark:bg-neutral-900/90 shadow-xs"
+            className="p-4 sm:p-5 flex flex-col justify-between border border-neutral-200/80 rounded-2xl bg-white shadow-xs"
           >
             <div>
               <div className="flex items-start justify-between gap-2">
@@ -56,7 +56,7 @@ export const EmployeeSummary: React.FC<EmployeeSummaryProps> = ({
                     {emp.collectorName.charAt(0).toUpperCase()}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-extrabold text-neutral-900 dark:text-neutral-100 truncate text-sm sm:text-base">
+                    <h3 className="font-extrabold text-neutral-900 truncate text-sm sm:text-base">
                       {emp.collectorName}
                     </h3>
                     <p className="text-xs text-neutral-500 font-mono truncate">{emp.employeeId}</p>
@@ -73,9 +73,9 @@ export const EmployeeSummary: React.FC<EmployeeSummaryProps> = ({
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
-                <div className="rounded-xl bg-neutral-50 dark:bg-neutral-950 p-2.5 border border-neutral-200/60 dark:border-neutral-800/60">
+                <div className="rounded-xl bg-neutral-50 p-2.5 border border-neutral-200/60">
                   <p className="text-[10px] font-medium text-neutral-500 uppercase">Original Dues</p>
-                  <p className="text-sm font-bold text-neutral-800 dark:text-neutral-200 tabular-nums">{formatINR(emp.totalOriginalDue)}</p>
+                  <p className="text-sm font-bold text-neutral-800 tabular-nums">{formatINR(emp.totalOriginalDue)}</p>
                 </div>
                 <div className="rounded-xl bg-emerald-500/5 p-2.5 border border-emerald-500/20">
                   <p className="text-[10px] font-medium text-emerald-600 uppercase">Recovered</p>
@@ -95,11 +95,11 @@ export const EmployeeSummary: React.FC<EmployeeSummaryProps> = ({
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-neutral-200/80 dark:border-neutral-800/80 flex items-center justify-between gap-2">
+            <div className="mt-4 pt-3 border-t border-neutral-200/80 flex items-center justify-between gap-2">
               {emp.collector && (
                 <button
                   onClick={() => onOpenLedger(emp.collector!)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline min-h-[36px]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:underline min-h-[36px]"
                 >
                   <BookOpen className="h-3.5 w-3.5" /> View Ledger
                 </button>

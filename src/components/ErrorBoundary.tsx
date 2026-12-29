@@ -57,10 +57,10 @@ export class ErrorBoundary extends Component<Props, State> {
               <AlertCircle className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+              <h3 className="text-lg font-bold text-neutral-900">
                 {this.props.fallbackTitle || 'Something went wrong'}
               </h3>
-              <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="mt-1 text-xs text-neutral-500">
                 {staleChunk
                   ? 'A newer HubVault version is available. Reload to update this page.'
                   : this.state.error?.message || 'An unexpected runtime error occurred.'}

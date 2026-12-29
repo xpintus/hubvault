@@ -1,56 +1,32 @@
-import { Button,Input } from '@/components/ui/primitives';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { Button, Input } from '@/components/ui/primitives';
 import { useToast } from '@/components/ui/Toast';
 import { useAuth } from '@/lib/auth';
 import {
-ArrowLeft,
-ArrowRight,
-Banknote,
-BarChart3,
-Building2,
-Coins,
-Eye,EyeOff,
-FileText,
-LogIn,
-Mail,
-RotateCcw,
-Scale,
-ShieldAlert,
-ShieldCheck,
-Smartphone,
-Sparkles,
-User,
-UserPlus,
-Users,
-Wallet,
+  ArrowLeft,
+  ArrowRight,
+  BarChart3,
+  Building2,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  LogIn,
+  RotateCcw,
+  Scale,
+  ShieldCheck,
+  User,
+  UserPlus,
+  Users,
+  Wallet,
 } from 'lucide-react';
 import { useState } from 'react';
-import { Link,useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
-const SERVICES = [
-  { icon: BarChart3, label: 'Real-Time Dashboards', desc: 'Live collection trends' },
-  { icon: Banknote, label: 'Denomination Tracking', desc: 'Note-by-note cash counting' },
-  { icon: Smartphone, label: 'Online Payment Tracking', desc: 'UPI, bank transfers & digital' },
-  { icon: Scale, label: 'Automated Gap Detection', desc: 'Shortages & excesses flagged' },
-  { icon: RotateCcw, label: 'Dues & Recovery', desc: 'Track pending employee dues' },
-  { icon: Building2, label: 'Multi-Hub Management', desc: 'Consolidated cross-hub view' },
-  { icon: Users, label: 'Role-Based Access', desc: 'Admin, supervisor & collector' },
-  { icon: FileText, label: 'Automated Reports', desc: 'One-click Excel exports' },
-  { icon: Mail, label: 'Message Center', desc: 'Customer enquiries inbox' },
-  { icon: ShieldAlert, label: 'Audit Logs', desc: 'Full action history & trail' },
+const HIGHLIGHTS = [
+  { icon: Scale, label: 'Cash & Online Reconciliation', desc: 'Track COD, UPI, and bank transfers separately.' },
+  { icon: RotateCcw, label: 'Dues & Recovery Control', desc: 'Manage rider shortages and FIFO recoveries.' },
+  { icon: Building2, label: 'Multi-Hub Management', desc: 'Role-scoped views across all branches.' },
+  { icon: BarChart3, label: 'Closing Reports & Analytics', desc: 'One-click Excel and PDF exports.' },
 ];
-
-interface SignInForm {
-  email: string;
-  password: string;
-}
-
-interface SignUpForm {
-  name: string;
-  email: string;
-  password: string;
-  confirmPassword: string;
-}
 
 type Mode = 'signin' | 'signup';
 
@@ -64,12 +40,12 @@ export default function Login() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const [signInForm, setSignInForm] = useState<SignInForm>({ email: '', password: '' });
-  const [signUpForm, setSignUpForm] = useState<SignUpForm>({ name: '', email: '', password: '', confirmPassword: '' });
-  const [signUpErrors, setSignUpErrors] = useState<Partial<SignUpForm>>({});
+  const [signInForm, setSignInForm] = useState({ email: '', password: '' });
+  const [signUpForm, setSignUpForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
+  const [signUpErrors, setSignUpErrors] = useState<{ name?: string; email?: string; password?: string; confirmPassword?: string }>({});
 
   const validateSignUp = (): boolean => {
-    const e: Partial<SignUpForm> = {};
+    const e: typeof signUpErrors = {};
     if (!signUpForm.name.trim()) e.name = 'Name is required';
     else if (signUpForm.name.trim().length < 2) e.name = 'Name must be at least 2 characters';
     if (!signUpForm.email.trim()) e.email = 'Email is required';
@@ -98,16 +74,12 @@ export default function Login() {
     e.preventDefault();
     if (!validateSignUp()) return;
     setLoading(true);
-    const { error } = await signUp(
-      signUpForm.name.trim(),
-      signUpForm.email.trim(),
-      signUpForm.password
-    );
+    const { error } = await signUp(signUpForm.name.trim(), signUpForm.email.trim(), signUpForm.password);
     if (error) {
       toast.error(error);
       setLoading(false);
     } else {
-      toast.success('Account created successfully! Welcome to HubVault.');
+      toast.success('Account created successfully. Welcome to HubVault.');
       navigate('/dashboard');
     }
   };
@@ -120,204 +92,112 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#F8FAFC] dark:bg-[#0F172A]">
-      {/* Left brand panel — hidden on mobile, shown on desktop */}
-      <div className="hidden lg:flex lg:w-[48%] relative flex-col overflow-hidden bg-[#F1F5F9] dark:bg-[#1E293B] text-neutral-800 dark:text-neutral-200">
-        {/* Gradient glow blobs */}
-        <div className="absolute top-10 -right-20 w-80 h-80 rounded-full bg-brand-400/20 dark:bg-brand-600/25 blur-[100px]" />
-        <div className="absolute -bottom-20 -left-10 w-72 h-72 rounded-full bg-accent-400/20 dark:bg-accent-600/20 blur-[100px]" />
-        {/* Dot pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.12] dark:opacity-[0.06]"
-          style={{
-            backgroundImage: 'radial-gradient(circle at 25% 25%, #6366F1 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
+    <div className="min-h-screen flex flex-col lg:flex-row bg-white">
+      {/* Left Navy Brand Panel */}
+      <div className="hidden lg:flex lg:w-[46%] flex-col justify-between bg-[#101D36] text-white p-12 border-r border-[#172B4D]">
+        <Link to="/" className="flex items-center gap-2.5 w-fit">
+          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#315B9A] text-white">
+            <Wallet className="h-5 w-5" />
+          </div>
+          <div className="leading-tight">
+            <p className="text-base font-bold tracking-tight">HubVault</p>
+            <p className="text-[11px] text-white/60">Collection Reconciliation Suite</p>
+          </div>
+        </Link>
 
-        {/* Floating cash & money elements */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute top-[12%] right-[10%] animate-sway">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-600/15 backdrop-blur text-brand-600 dark:text-brand-400 shadow-lg ring-2 ring-brand-600/20">
-              <Coins className="h-6 w-6" />
-            </div>
-          </div>
-          <div className="absolute top-[42%] left-[6%] animate-sway-reverse" style={{ animationDelay: '1s' }}>
-            <div className="flex h-10 w-16 items-center justify-center rounded-lg bg-white/60 dark:bg-white/10 backdrop-blur text-brand-600 dark:text-brand-400 shadow-md ring-1 ring-brand-600/15">
-              <Banknote className="h-5 w-5" />
-            </div>
-          </div>
-          <div className="absolute bottom-[15%] right-[8%] animate-sway" style={{ animationDelay: '0.5s' }}>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-500/15 text-accent-500 dark:text-accent-400 shadow-md ring-1 ring-accent-500/15">
-              <Coins className="h-4 w-4" />
-            </div>
-          </div>
-          <div className="absolute top-[68%] right-[12%] animate-sway-reverse" style={{ animationDelay: '2s' }}>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/60 dark:bg-white/10 backdrop-blur text-brand-600 dark:text-brand-400 shadow-md ring-1 ring-brand-600/15">
-              <Wallet className="h-5 w-5" />
-            </div>
-          </div>
-          <div className="absolute bottom-0 left-[15%] animate-float-coin" style={{ animationDelay: '1s' }}>
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-400/30 text-brand-600 dark:text-brand-400 ring-1 ring-brand-600/15">
-              <Coins className="h-4 w-4" />
-            </div>
-          </div>
-          <div className="absolute bottom-0 right-[30%] animate-float-note" style={{ animationDelay: '3s' }}>
-            <div className="flex h-6 w-10 items-center justify-center rounded-md bg-accent-400/30 text-accent-600 dark:text-accent-400 ring-1 ring-accent-500/10">
-              <Banknote className="h-3.5 w-3.5" />
-            </div>
-          </div>
-        </div>
-
-        <div className="relative flex-1 flex flex-col p-7 lg:p-12 overflow-y-auto">
-          {/* Logo — clickable, goes to homepage */}
-          <Link
-            to="/"
-            className="flex items-center gap-3 shrink-0 group cursor-pointer w-fit"
-            title="Back to homepage"
-          >
-            <div className="rounded-2xl bg-gradient-to-br from-brand-600 to-brand-400 p-3 text-white shadow-glow transition-transform group-hover:scale-105 group-active:scale-95">
-              <Wallet className="h-7 w-7" />
-            </div>
-            <div>
-              <h1 className="text-xl font-bold tracking-tight">HubVault</h1>
-              <p className="text-neutral-500 dark:text-neutral-400 text-sm font-medium">Collection Reconciliation Suite</p>
-            </div>
-          </Link>
-
-          {/* Headline */}
-          <div className="mt-8 shrink-0">
-            <h2 className="text-[1.75rem] lg:text-4xl font-bold leading-[1.15] tracking-tight text-neutral-800 dark:text-neutral-200">
-              Everything your logistics business needs to <span className="gradient-text">reconcile collections.</span>
-            </h2>
-            <p className="mt-4 text-neutral-500 dark:text-neutral-400 leading-relaxed text-[15px] max-w-lg">
-              A complete platform for daily collection reconciliation — track cash and online
-              payments, manage dues, and operate multiple hubs with real-time visibility.
+        <div className="max-w-md space-y-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#A2B9DC] mb-2">100% Free Platform</p>
+            <h1 className="text-3xl font-bold tracking-tight leading-tight">
+              Complete collection reconciliation for logistics hubs.
+            </h1>
+            <p className="mt-3 text-sm text-white/70 leading-relaxed">
+              Manage daily cash handovers, online payments, COD reconciliation, deposits, and rider dues in one clean
+              workspace.
             </p>
           </div>
 
-          {/* Services grid */}
-          <div className="mt-7 grid grid-cols-2 gap-2.5">
-            {SERVICES.map((s, i) => (
-              <div
-                key={s.label}
-                className="group flex items-start gap-2.5 rounded-xl bg-white/50 dark:bg-white/5 backdrop-blur px-3 py-2.5 border border-brand-600/10 hover:border-brand-600/25 hover:shadow-soft transition-all duration-200 animate-count-up"
-                style={{ animationDelay: `${i * 0.08}s` }}
-              >
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600/15 text-brand-600 dark:text-brand-400 shrink-0 group-hover:bg-brand-600/25 transition-colors">
-                  <s.icon className="h-4 w-4" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[13px] font-semibold text-neutral-800 dark:text-neutral-200 leading-tight">{s.label}</p>
-                  <p className="text-[11px] text-brand-600/70 dark:text-brand-400/70 leading-tight mt-0.5">{s.desc}</p>
+          <div className="space-y-3 pt-2">
+            {HIGHLIGHTS.map(({ icon: Icon, label, desc }) => (
+              <div key={label} className="flex items-start gap-3 rounded-lg bg-[#172B4D] border border-white/10 p-3.5">
+                <Icon className="h-4 w-4 text-[#A2B9DC] shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm font-semibold text-white">{label}</p>
+                  <p className="text-xs text-white/65 mt-0.5">{desc}</p>
                 </div>
               </div>
             ))}
           </div>
+        </div>
 
-          {/* Footer */}
-          <div className="mt-6 pt-5 border-t border-brand-600/10 shrink-0">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-brand-600/80 dark:text-brand-400/80">
-              <span className="flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                Secure authentication
-              </span>
-              <span className="flex items-center gap-1.5">
-                <BarChart3 className="h-3.5 w-3.5" />
-                Real-time data
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Users className="h-3.5 w-3.5" />
-                Role-based access
-              </span>
-            </div>
-          </div>
+        <div className="flex items-center gap-5 text-xs text-white/60">
+          <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-[#16A36A]" /> Secure Auth</span>
+          <span className="inline-flex items-center gap-1.5"><Users className="h-3.5 w-3.5 text-[#A2B9DC]" /> Role-Based Access</span>
+          <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-[#16A36A]" /> Free Forever</span>
         </div>
       </div>
 
-      {/* Right form panel */}
-      <div className="lg:w-[52%] flex items-center justify-center p-6 sm:p-8 lg:p-12 relative bg-[#F8FAFC] dark:bg-[#0F172A] min-h-screen lg:min-h-0">
-        <div className="absolute top-5 right-5 flex items-center gap-3">
-          <Link
-            to="/"
-            className="flex items-center gap-1.5 text-sm font-medium text-neutral-500 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span className="hidden sm:inline">Home</span>
+      {/* Right White Form Panel */}
+      <div className="flex-1 flex items-center justify-center p-6 sm:p-10 bg-[#F5F7FA] relative">
+        <Link
+          to="/"
+          className="absolute top-5 right-5 inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF1] bg-white px-3 py-1.5 text-xs font-medium text-[#64748B] hover:text-[#101D36] hover:bg-[#F5F7FA]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to Home
+        </Link>
+
+        <div className="w-full max-w-md rounded-xl border border-[#E5EAF1] bg-white p-7 sm:p-8 shadow-card">
+          <Link to="/" className="flex items-center gap-2.5 mb-6 lg:hidden w-fit">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#101D36] text-white">
+              <Wallet className="h-4 w-4" />
+            </div>
+            <span className="text-base font-bold text-[#101D36]">HubVault</span>
           </Link>
-          <ThemeToggle />
-        </div>
 
-        <div className="w-full max-w-md animate-slide-up">
-          <div className="mb-6">
-            {/* Mobile logo — clickable, goes to homepage */}
-            <Link to="/" className="flex items-center gap-3 mb-6 lg:hidden group w-fit" title="Back to homepage">
-              <div className="rounded-xl bg-gradient-to-br from-brand-600 to-brand-400 p-2.5 text-white shadow-glow transition-transform group-hover:scale-105 group-active:scale-95">
-                <Wallet className="h-6 w-6" />
-              </div>
-              <div>
-                <h1 className="text-lg font-bold text-neutral-800 dark:text-neutral-200">HubVault</h1>
-                <p className="text-sm text-neutral-500">Collection Reconciliation Suite</p>
-              </div>
-            </Link>
-
-            {/* Friendly badge */}
-            <div className="hidden lg:flex items-center gap-1.5 mb-4 text-xs font-semibold text-brand-600 dark:text-brand-400">
-              <Sparkles className="h-3.5 w-3.5" />
-              Trusted by logistics businesses across India
-            </div>
-
-            {/* Mode toggle */}
-            <div className="flex gap-1 p-1 rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] mb-6">
-              <button
-                type="button"
-                onClick={() => switchMode('signin')}
-                className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all ${
-                  mode === 'signin'
-                    ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-glow'
-                    : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200'
-                }`}
-              >
-                <LogIn className="h-4 w-4" />
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => switchMode('signup')}
-                className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all ${
-                  mode === 'signup'
-                    ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-glow'
-                    : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200'
-                }`}
-              >
-                <UserPlus className="h-4 w-4" />
-                New User
-              </button>
-            </div>
-
-            {mode === 'signin' ? (
-              <>
-                <h2 className="text-2xl lg:text-3xl font-bold text-neutral-800 dark:text-neutral-200 tracking-tight">Welcome back!</h2>
-                <p className="text-neutral-500 mt-1.5 text-sm">Glad to see you again. Sign in to manage your collections.</p>
-              </>
-            ) : (
-              <>
-                <h2 className="text-2xl lg:text-3xl font-bold text-neutral-800 dark:text-neutral-200 tracking-tight">Join HubVault</h2>
-                <p className="text-neutral-500 mt-1.5 text-sm">Create your account and start reconciling in minutes.</p>
-              </>
-            )}
+          <div className="flex gap-1 p-1 rounded-lg bg-[#F5F7FA] border border-[#E5EAF1] mb-6">
+            <button
+              type="button"
+              onClick={() => switchMode('signin')}
+              className={`flex-1 flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition-colors ${
+                mode === 'signin' ? 'bg-[#101D36] text-white' : 'text-[#64748B] hover:text-[#101D36]'
+              }`}
+            >
+              <LogIn className="h-3.5 w-3.5" />
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => switchMode('signup')}
+              className={`flex-1 flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-xs font-semibold transition-colors ${
+                mode === 'signup' ? 'bg-[#101D36] text-white' : 'text-[#64748B] hover:text-[#101D36]'
+              }`}
+            >
+              <UserPlus className="h-3.5 w-3.5" />
+              Create Account
+            </button>
           </div>
 
-          {/* Sign In Form */}
-          {mode === 'signin' && (
-            <form onSubmit={handleSignIn} className="space-y-5">
+          <div className="mb-6">
+            <h2 className="text-xl font-bold text-[#101D36] tracking-tight">
+              {mode === 'signin' ? 'Sign in to HubVault' : 'Create your account'}
+            </h2>
+            <p className="text-sm text-[#64748B] mt-1">
+              {mode === 'signin'
+                ? 'Enter your credentials to access your hub workspace.'
+                : 'Start managing collections free — no credit card needed.'}
+            </p>
+          </div>
+
+          {mode === 'signin' ? (
+            <form onSubmit={handleSignIn} className="space-y-4">
               <Input
                 label="Email"
                 type="email"
                 name="email"
                 value={signInForm.email}
                 onChange={(e) => setSignInForm({ ...signInForm, email: e.target.value })}
-                placeholder="you@example.com"
+                placeholder="you@company.com"
                 required
                 autoComplete="email"
               />
@@ -336,16 +216,14 @@ export default function Login() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-3 top-[38px] text-neutral-400 hover:text-brand-600 transition"
+                  className="absolute right-3 top-[34px] text-[#64748B] hover:text-[#101D36]"
+                  aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
               <div className="flex justify-end">
-                <Link
-                  to="/forgot-password"
-                  className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline transition"
-                >
+                <Link to="/forgot-password" className="text-xs font-medium text-[#315B9A] hover:underline">
                   Forgot password?
                 </Link>
               </div>
@@ -354,10 +232,7 @@ export default function Login() {
                 {!loading && <ArrowRight className="h-4 w-4" />}
               </Button>
             </form>
-          )}
-
-          {/* Sign Up Form */}
-          {mode === 'signup' && (
+          ) : (
             <form onSubmit={handleSignUp} className="space-y-4">
               <div className="relative">
                 <Input
@@ -372,10 +247,9 @@ export default function Login() {
                   placeholder="Your full name"
                   error={signUpErrors.name}
                   required
-                  autoComplete="name"
                   className="pr-10"
                 />
-                <User className="absolute right-3 top-[38px] h-4 w-4 text-neutral-400" />
+                <User className="absolute right-3 top-[34px] h-4 w-4 text-[#94A3B8]" />
               </div>
               <Input
                 label="Email"
@@ -386,10 +260,9 @@ export default function Login() {
                   setSignUpForm({ ...signUpForm, email: e.target.value });
                   if (signUpErrors.email) setSignUpErrors({ ...signUpErrors, email: undefined });
                 }}
-                placeholder="you@example.com"
+                placeholder="you@company.com"
                 error={signUpErrors.email}
                 required
-                autoComplete="email"
               />
               <div className="relative">
                 <Input
@@ -404,13 +277,13 @@ export default function Login() {
                   placeholder="At least 6 characters"
                   error={signUpErrors.password}
                   required
-                  autoComplete="new-password"
                   className="pr-10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
-                  className="absolute right-3 top-[38px] text-neutral-400 hover:text-brand-600 transition"
+                  className="absolute right-3 top-[34px] text-[#64748B] hover:text-[#101D36]"
+                  aria-label="Toggle password visibility"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -425,34 +298,32 @@ export default function Login() {
                     setSignUpForm({ ...signUpForm, confirmPassword: e.target.value });
                     if (signUpErrors.confirmPassword) setSignUpErrors({ ...signUpErrors, confirmPassword: undefined });
                   }}
-                  placeholder="Re-enter your password"
+                  placeholder="Re-enter password"
                   error={signUpErrors.confirmPassword}
                   required
-                  autoComplete="new-password"
                   className="pr-10"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword((s) => !s)}
-                  className="absolute right-3 top-[38px] text-neutral-400 hover:text-brand-600 transition"
+                  className="absolute right-3 top-[34px] text-[#64748B] hover:text-[#101D36]"
+                  aria-label="Toggle confirm password visibility"
                 >
                   {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
               <Button type="submit" size="lg" className="w-full" loading={loading} disabled={loading}>
-                Create Account
+                Create Free Account
                 {!loading && <ArrowRight className="h-4 w-4" />}
               </Button>
-              <p className="text-center text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                By creating an account, you agree to our{' '}
-                <Link to="/terms" className="font-semibold text-brand-600 dark:text-brand-400 hover:underline">Terms</Link>
+              <p className="text-center text-xs text-[#64748B]">
+                By continuing, you agree to our{' '}
+                <Link to="/terms" className="font-medium text-[#315B9A] hover:underline">Terms</Link>
                 {' '}and{' '}
-                <Link to="/privacy" className="font-semibold text-brand-600 dark:text-brand-400 hover:underline">Privacy Policy</Link>.
+                <Link to="/privacy" className="font-medium text-[#315B9A] hover:underline">Privacy Policy</Link>.
               </p>
             </form>
           )}
-
-          {loading && <div className="sr-only">Loading…</div>}
         </div>
       </div>
     </div>

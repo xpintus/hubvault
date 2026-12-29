@@ -462,3 +462,44 @@ All operational collection/reconciliation/payment-tracking files remain intact a
   - `node`, `npm`, and `git` are not installed on this shell's default `PATH`, so `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build` must be executed on your local machine (or CI) before deployment.
 - **Outstanding Security Items from Phase 1 (Still Recommended Next):**
   - P0 RLS hardening migration (`dues`, `recoveries`, `rider_dues*`, `drs_report_history`, `drs_reset_audit_logs`, `contact_messages`, `purchase_requests`), `SECURITY DEFINER` RPC hardening, `manage-user` `hub_admin` escalation fix (`reset-password`/`delete`/`update`), `khatabookExport.ts` XSS escape, and removing live prod writes from `src/__tests__/debugLiveDelete.test.ts`.
+
+
+---
+
+## 11. UI/UX Redesign Completed — Single Theme (White + Navy Blue)
+
+**Date:** 2026-12-29  
+**Design System:** Stripe / Linear inspired clean enterprise SaaS — single **White + Navy Blue** theme (dark mode completely removed).  
+**Deployment Status:** **NOT deployed** (awaiting approval).
+
+### 11.1 Dark Theme Completely Removed
+- Deleted `src/lib/theme.tsx` and `src/components/ui/ThemeToggle.tsx`.
+- Removed `darkMode: 'class'` from [tailwind.config.js](file:///c:/Users/xpintus/Documents/GitHub/hubvault/tailwind.config.js).
+- Removed `.dark` CSS block, dark variables, and dark overrides from [src/index.css](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/index.css).
+- Removed `ThemeProvider` / `ThemeToggle` / `useTheme` from `App.tsx`, `AppLayout.tsx`, `PublicLayout.tsx`, `Login.tsx`, `ForgotPassword.tsx`, `Reports.tsx`, and `CashCalculator.tsx`.
+- Stripped `hubvault_theme` inline scripts and dark theme colors from all 9 root `*.html` files and [public/manifest.webmanifest](file:///c:/Users/xpintus/Documents/GitHub/hubvault/public/manifest.webmanifest).
+- Stripped all Tailwind `dark:*` utility classes across **160 source files** in `src/`.
+- Recolored **21 files** containing dark/purple hero gradients (`bg-slate-950`, `via-indigo-950`, `to-violet-900`, etc.) to solid Primary Navy (`#101D36`).
+- Removed unused seasonal dark/festive files: `DiwaliCelebration.tsx`, `DiwaliDecorations.tsx`, `DiwaliFireworksCanvas.tsx`.
+
+### 11.2 Design System Tokens Implemented
+Configured in [src/index.css](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/index.css) and [tailwind.config.js](file:///c:/Users/xpintus/Documents/GitHub/hubvault/tailwind.config.js):
+- Primary Navy: `#101D36` | Secondary Navy: `#172B4D` | Accent Blue: `#315B9A`
+- Background: `#FFFFFF` | Secondary Background: `#F5F7FA` | Border: `#E5EAF1`
+- Primary Text: `#172033` | Secondary Text: `#64748B`
+- Success: `#16A36A` | Danger: `#DC4545` | Warning: `#E9A23B`
+- Updated UI primitives (`Button`, `Card`, `Badge`, `Input`, `Select`, `Textarea`, `EmptyState`, `Modal`, `KPICard`) with crisp `#E5EAF1` borders, flat minimal shadows, Navy primary buttons, and zero glassmorphism/excessive gradients.
+
+### 11.3 Redesigned Surfaces
+- **[PublicLayout.tsx](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/components/PublicLayout.tsx):** Clean white header (`Product`, `Features`, `Solutions`, `About`, `Contact`, `Login`, `Get Started`) and structured enterprise footer.
+- **[Home.tsx](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/pages/public/Home.tsx):** Complete 15-section enterprise homepage featuring the exact requested hero headline/copy/CTAs, structural dashboard overview preview (zero fake logos, testimonials, or fabricated stats), logistics ops grid, collection management, COD reconciliation, cash & online tracking, rider dues & recovery, multi-hub management, reports & analytics, why HubVault, how it works, security, FAQ accordion, and final CTA.
+- **[Sidebar.tsx](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/components/Sidebar.tsx):** Collapsible deep Navy (`#101D36`) sidebar grouped into `Main`, `Operations`, and `Admin` sections with crisp active highlights.
+- **[AppLayout.tsx](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/components/AppLayout.tsx):** Clean white top header with breadcrumbs, page title, date, offline sync status, notifications indicator, hub selector, and user profile menu.
+- **[App.tsx](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/App.tsx) (`GuestAppLayout`) & [GuestDashboard.tsx](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/pages/GuestDashboard.tsx):** Fixed the mobile sidebar drawer bug (`-translate-x-full lg:translate-x-0`), removed hardcoded `"Mumbai Central"`, and redesigned in White + Navy Blue.
+- **[Login.tsx](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/pages/Login.tsx) & [ForgotPassword.tsx](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/pages/ForgotPassword.tsx):** Clean split Navy brand panel + crisp white auth card.
+- **[Dashboard.tsx](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/pages/Dashboard.tsx):** Added the 8-card enterprise operational summary strip wired to live data (`Total FEs`, `Waybills Assigned`, `Delivered Shipments`, `Delivery Percentage`, `FAD Percentage`, `Cash Collected`, `Online Collection`, `Outstanding Dues`) — displays `—` honestly when no DRS snapshot exists.
+
+### 11.4 Verification Status
+- **Static verification passed:** Zero `dark:` Tailwind classes remaining in `src/`; zero `ThemeToggle`/`useTheme`/`ThemeProvider`/`hubvault_theme`/`prefers-color-scheme`/`darkMode` references in active app, HTML, Tailwind config, or manifest (only `qrcode`'s own `color.dark` library option in `CashCalculatorTools.tsx`); zero broken imports to removed theme/seasonal files.
+- **Test file updated:** [src/__tests__/cashCalculator.test.ts](file:///c:/Users/xpintus/Documents/GitHub/hubvault/src/__tests__/cashCalculator.test.ts) updated to assert removal of `ThemeToggle` and `dark:` classes.
+- **Dynamic build/test reminder:** `node`/`npm`/`git` are not on this shell's default `PATH`; run `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build` locally or in CI before deployment.

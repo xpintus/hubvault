@@ -63,7 +63,7 @@ export const EmployeeLedgerModal: React.FC<EmployeeLedgerModalProps> = ({
     >
       <div className="space-y-4">
         {/* Ledger Filters */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-neutral-50 dark:bg-neutral-950 p-3 rounded-xl border border-neutral-200 dark:border-neutral-800">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-neutral-50 p-3 rounded-xl border border-neutral-200">
           <Input
             placeholder="Search ledger entries..."
             value={ledgerSearch}
@@ -84,9 +84,9 @@ export const EmployeeLedgerModal: React.FC<EmployeeLedgerModalProps> = ({
         </div>
 
         {/* Ledger Timeline Table */}
-        <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-xl">
+        <div className="overflow-x-auto border border-neutral-200 rounded-xl">
           <table className="w-full text-sm">
-            <thead className="bg-neutral-100 dark:bg-neutral-900 text-neutral-500 text-xs uppercase tracking-wide">
+            <thead className="bg-neutral-100 text-neutral-500 text-xs uppercase tracking-wide">
               <tr>
                 <th className="text-left px-4 py-3 font-semibold">Date</th>
                 <th className="text-left px-4 py-3 font-semibold">Type</th>
@@ -97,14 +97,14 @@ export const EmployeeLedgerModal: React.FC<EmployeeLedgerModalProps> = ({
                 <th className="text-left px-4 py-3 font-semibold">Remarks</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+            <tbody className="divide-y divide-neutral-200">
               {filteredLedgerEvents.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="text-center py-6 text-neutral-500">No ledger transactions found.</td>
                 </tr>
               ) : (
                 filteredLedgerEvents.map((evt) => (
-                  <tr key={evt.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-950/70 transition-colors">
+                  <tr key={evt.id} className="hover:bg-neutral-50 transition-colors">
                     <td className="px-4 py-3 font-medium tabular-nums">{formatDate(evt.dateStr)}</td>
                     <td className="px-4 py-3">
                       <span className={clsx(
@@ -124,7 +124,7 @@ export const EmployeeLedgerModal: React.FC<EmployeeLedgerModalProps> = ({
                       {formatINR(evt.runningBalance)}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs">{evt.paymentMode}</td>
-                    <td className="px-4 py-3 text-xs text-neutral-600 dark:text-neutral-400 italic">{evt.remarks}</td>
+                    <td className="px-4 py-3 text-xs text-neutral-600 italic">{evt.remarks}</td>
                   </tr>
                 ))
               )}

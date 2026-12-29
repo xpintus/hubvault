@@ -118,17 +118,17 @@ export default function RiderProfileStatementModal({
     >
       <div className="space-y-4">
         {/* Quick Actions Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-200">
           <div className="flex items-center gap-2">
             <span
               className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
                 riderSummary.status === 'Fully Recovered'
-                  ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                  ? 'bg-emerald-500/15 text-emerald-600'
                   : riderSummary.status === 'Overdue'
-                  ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                  ? 'bg-rose-500/15 text-rose-600'
                   : riderSummary.status === 'Partially Recovered'
-                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
-                  : 'bg-slate-500/15 text-slate-600 dark:text-slate-400'
+                  ? 'bg-amber-500/15 text-amber-600'
+                  : 'bg-slate-500/15 text-slate-600'
               }`}
             >
               {riderSummary.status}
@@ -162,44 +162,44 @@ export default function RiderProfileStatementModal({
 
         {/* Financial Highlights Ribbon */}
         <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">
+          <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <span className="text-[11px] font-semibold text-slate-500 block">
               Total Dues Generated
             </span>
-            <span className="text-lg font-black text-slate-900 dark:text-white mt-0.5 block">
+            <span className="text-lg font-black text-slate-900 mt-0.5 block">
               {formatINR(riderSummary.totalDues)}
             </span>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/40">
-            <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 block">
+          <div className="p-3.5 rounded-2xl bg-emerald-50/50 border border-emerald-100">
+            <span className="text-[11px] font-semibold text-emerald-700 block">
               Total Amount Recovered
             </span>
-            <span className="text-lg font-black text-emerald-600 dark:text-emerald-400 mt-0.5 block">
+            <span className="text-lg font-black text-emerald-600 mt-0.5 block">
               {formatINR(riderSummary.totalRecovered)}
             </span>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-rose-50/50 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/40">
-            <span className="text-[11px] font-semibold text-rose-700 dark:text-rose-400 block">
+          <div className="p-3.5 rounded-2xl bg-rose-50/50 border border-rose-100">
+            <span className="text-[11px] font-semibold text-rose-700 block">
               Current Outstanding
             </span>
-            <span className="text-lg font-black text-rose-600 dark:text-rose-400 mt-0.5 block">
+            <span className="text-lg font-black text-rose-600 mt-0.5 block">
               {formatINR(riderSummary.outstandingBalance)}
             </span>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40">
-            <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-400 block">
+          <div className="p-3.5 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+            <span className="text-[11px] font-semibold text-indigo-700 block">
               Recovery Rate %
             </span>
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-lg font-black text-indigo-600 dark:text-indigo-400">
+              <span className="text-lg font-black text-indigo-600">
                 {recoveryRate}%
               </span>
-              <div className="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div className="flex-1 h-1.5 rounded-full bg-slate-200 overflow-hidden">
                 <div
-                  className="h-full bg-indigo-600 rounded-full"
+                  className="h-full bg-[#101D36] rounded-full"
                   style={{ width: `${recoveryRate}%` }}
                 />
               </div>
@@ -209,7 +209,7 @@ export default function RiderProfileStatementModal({
 
         {/* Dues Category Breakdown Pills */}
         {categoryBreakdown.length > 0 && (
-          <div className="mt-4 p-3 rounded-2xl bg-slate-50/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+          <div className="mt-4 p-3 rounded-2xl bg-slate-50/60 border border-slate-200">
             <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
               Dues Category Breakdown
             </div>
@@ -217,13 +217,13 @@ export default function RiderProfileStatementModal({
               {categoryBreakdown.map((item) => (
                 <div
                   key={item.category}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1 text-xs shadow-sm"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 px-3 py-1 text-xs shadow-sm"
                 >
                   <Tag className="h-3 w-3 text-indigo-500" />
-                  <span className="font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="font-semibold text-slate-700">
                     {item.category}:
                   </span>
-                  <span className="font-bold text-slate-900 dark:text-white">
+                  <span className="font-bold text-slate-900">
                     {formatINR(item.total)}
                   </span>
                   <span className="text-[10px] text-slate-400">({item.count})</span>
@@ -236,13 +236,13 @@ export default function RiderProfileStatementModal({
         {/* Action Toolbar */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-2">
           {/* Sub Navigation Tabs */}
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+          <div className="inline-flex rounded-xl bg-slate-100 p-1">
             <button
               onClick={() => setActiveTab('statement')}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 activeTab === 'statement'
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Statement Ledger ({statementRows.length})
@@ -251,8 +251,8 @@ export default function RiderProfileStatementModal({
               onClick={() => setActiveTab('dues')}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 activeTab === 'dues'
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Dues History ({riderSummary.dues.length})
@@ -261,8 +261,8 @@ export default function RiderProfileStatementModal({
               onClick={() => setActiveTab('recoveries')}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 activeTab === 'recoveries'
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Recovery History ({riderSummary.recoveries.length})
@@ -271,8 +271,8 @@ export default function RiderProfileStatementModal({
               onClick={() => setActiveTab('messages')}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 activeTab === 'messages'
-                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               Messages ({riderSummary.messages.length})
@@ -285,7 +285,7 @@ export default function RiderProfileStatementModal({
               variant="secondary"
               size="sm"
               onClick={onOpenWhatsApp}
-              className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800"
+              className="inline-flex items-center gap-1.5 text-emerald-700 border-emerald-200"
             >
               <MessageCircle className="h-3.5 w-3.5 text-emerald-500" />
               <span>Send WhatsApp</span>
@@ -303,12 +303,12 @@ export default function RiderProfileStatementModal({
         </div>
 
         {/* Tab Content Tables */}
-        <div className="mt-4 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-white dark:bg-slate-900">
+        <div className="mt-4 rounded-2xl border border-slate-200 overflow-hidden bg-white">
           {/* TAB 1: Date-Wise Chronological Statement */}
           {activeTab === 'statement' && (
             <div className="max-h-[380px] overflow-y-auto">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 bg-slate-50 dark:bg-slate-800/90 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold border-b border-slate-200 dark:border-slate-800 z-10 backdrop-blur-sm">
+                <thead className="sticky top-0 bg-slate-50 text-slate-500 uppercase text-[10px] font-bold border-b border-slate-200 z-10 backdrop-blur-sm">
                   <tr>
                     <th className="py-2.5 px-3">Date</th>
                     <th className="py-2.5 px-3">Type</th>
@@ -320,7 +320,7 @@ export default function RiderProfileStatementModal({
                     <th className="py-2.5 px-3 text-right">Running Balance</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
+                <tbody className="divide-y divide-slate-100 font-mono">
                   {statementRows.length === 0 ? (
                     <tr>
                       <td colSpan={8} className="py-8 text-center text-slate-400 font-sans">
@@ -331,40 +331,40 @@ export default function RiderProfileStatementModal({
                     statementRows.map((row) => (
                       <tr
                         key={row.id}
-                        className={`hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition ${
+                        className={`hover:bg-slate-50/60 transition ${
                           row.isReversed ? 'opacity-50 line-through' : ''
                         }`}
                       >
-                        <td className="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-400">
+                        <td className="py-2.5 px-3 font-sans text-slate-600">
                           {formatDate(row.date)}
                         </td>
                         <td className="py-2.5 px-3 font-sans">
                           <span
                             className={`inline-flex items-center gap-1 font-bold text-[10px] px-2 py-0.5 rounded-full ${
                               row.type === 'Due'
-                                ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400'
+                                ? 'bg-rose-50 text-rose-600'
                                 : row.type === 'Recovery'
-                                ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400'
-                                : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                                ? 'bg-emerald-50 text-emerald-600'
+                                : 'bg-slate-100 text-slate-600'
                             }`}
                           >
                             {row.type}
                           </span>
                         </td>
-                        <td className="py-2.5 px-3 font-sans font-medium text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 font-sans font-medium text-slate-700">
                           {row.categoryOrMode}
                         </td>
                         <td className="py-2.5 px-3 text-slate-500 text-[11px]">{row.reference}</td>
-                        <td className="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-400 max-w-xs truncate">
+                        <td className="py-2.5 px-3 font-sans text-slate-600 max-w-xs truncate">
                           {row.description}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-rose-600 dark:text-rose-400 font-bold">
+                        <td className="py-2.5 px-3 text-right text-rose-600 font-bold">
                           {row.debit ? formatINR(row.debit) : '-'}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-emerald-600 dark:text-emerald-400 font-bold">
+                        <td className="py-2.5 px-3 text-right text-emerald-600 font-bold">
                           {row.credit ? formatINR(row.credit) : '-'}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-black text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 text-right font-black text-slate-900">
                           {formatINR(row.balance)}
                         </td>
                       </tr>
@@ -379,7 +379,7 @@ export default function RiderProfileStatementModal({
           {activeTab === 'dues' && (
             <div className="max-h-[380px] overflow-y-auto">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 bg-slate-50 dark:bg-slate-800/90 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold border-b border-slate-200 dark:border-slate-800 z-10">
+                <thead className="sticky top-0 bg-slate-50 text-slate-500 uppercase text-[10px] font-bold border-b border-slate-200 z-10">
                   <tr>
                     <th className="py-2.5 px-3">Dues Date</th>
                     <th className="py-2.5 px-3">Category</th>
@@ -391,7 +391,7 @@ export default function RiderProfileStatementModal({
                     <th className="py-2.5 px-3">Description</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
+                <tbody className="divide-y divide-slate-100 font-mono">
                   {riderSummary.dues.length === 0 ? (
                     <tr>
                       <td colSpan={8} className="py-8 text-center text-slate-400 font-sans">
@@ -400,20 +400,20 @@ export default function RiderProfileStatementModal({
                     </tr>
                   ) : (
                     riderSummary.dues.map((d) => (
-                      <tr key={d.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
-                        <td className="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-400">
+                      <tr key={d.id} className="hover:bg-slate-50/60">
+                        <td className="py-2.5 px-3 font-sans text-slate-600">
                           {formatDate(d.dues_date)}
                         </td>
-                        <td className="py-2.5 px-3 font-sans font-semibold text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 font-sans font-semibold text-slate-900">
                           {d.category}
                         </td>
-                        <td className="py-2.5 px-3 text-slate-900 dark:text-white font-bold">
+                        <td className="py-2.5 px-3 text-slate-900 font-bold">
                           {formatINR(d.amount)}
                         </td>
-                        <td className="py-2.5 px-3 text-emerald-600 dark:text-emerald-400">
+                        <td className="py-2.5 px-3 text-emerald-600">
                           {formatINR(d.recovered_amount)}
                         </td>
-                        <td className="py-2.5 px-3 text-rose-600 dark:text-rose-400 font-bold">
+                        <td className="py-2.5 px-3 text-rose-600 font-bold">
                           {formatINR(d.remaining_amount)}
                         </td>
                         <td className="py-2.5 px-3 font-sans">
@@ -432,7 +432,7 @@ export default function RiderProfileStatementModal({
                         <td className="py-2.5 px-3 text-slate-500 text-[11px]">
                           {d.reference_id || '-'}
                         </td>
-                        <td className="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-400 max-w-xs truncate">
+                        <td className="py-2.5 px-3 font-sans text-slate-600 max-w-xs truncate">
                           {d.description || d.remarks || '-'}
                         </td>
                       </tr>
@@ -447,7 +447,7 @@ export default function RiderProfileStatementModal({
           {activeTab === 'recoveries' && (
             <div className="max-h-[380px] overflow-y-auto">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 bg-slate-50 dark:bg-slate-800/90 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold border-b border-slate-200 dark:border-slate-800 z-10">
+                <thead className="sticky top-0 bg-slate-50 text-slate-500 uppercase text-[10px] font-bold border-b border-slate-200 z-10">
                   <tr>
                     <th className="py-2.5 px-3">Date</th>
                     <th className="py-2.5 px-3">Amount</th>
@@ -459,7 +459,7 @@ export default function RiderProfileStatementModal({
                     <th className="py-2.5 px-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
+                <tbody className="divide-y divide-slate-100 font-mono">
                   {riderSummary.recoveries.length === 0 ? (
                     <tr>
                       <td colSpan={8} className="py-8 text-center text-slate-400 font-sans">
@@ -470,29 +470,29 @@ export default function RiderProfileStatementModal({
                     riderSummary.recoveries.map((r) => (
                       <tr
                         key={r.id}
-                        className={`hover:bg-slate-50/60 dark:hover:bg-slate-800/40 ${
-                          r.is_reversed ? 'opacity-60 bg-slate-50/40 dark:bg-slate-900/40' : ''
+                        className={`hover:bg-slate-50/60 ${
+                          r.is_reversed ? 'opacity-60 bg-slate-50/40' : ''
                         }`}
                       >
-                        <td className="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-400">
+                        <td className="py-2.5 px-3 font-sans text-slate-600">
                           {formatDate(r.recovery_date)}
                         </td>
                         <td
                           className={`py-2.5 px-3 font-bold ${
                             r.is_reversed
                               ? 'text-slate-400 line-through'
-                              : 'text-emerald-600 dark:text-emerald-400'
+                              : 'text-emerald-600'
                           }`}
                         >
                           {formatINR(r.amount)}
                         </td>
-                        <td className="py-2.5 px-3 font-sans font-medium text-slate-700 dark:text-slate-300">
+                        <td className="py-2.5 px-3 font-sans font-medium text-slate-700">
                           {r.payment_mode}
                         </td>
                         <td className="py-2.5 px-3 text-slate-500 text-[11px]">
                           {r.transaction_id || '-'}
                         </td>
-                        <td className="py-2.5 px-3 font-sans text-slate-600 dark:text-slate-400">
+                        <td className="py-2.5 px-3 font-sans text-slate-600">
                           {r.collected_by || '-'}
                         </td>
                         <td className="py-2.5 px-3 font-sans text-slate-500 max-w-xs truncate">
@@ -502,11 +502,11 @@ export default function RiderProfileStatementModal({
                         </td>
                         <td className="py-2.5 px-3 font-sans">
                           {r.is_reversed ? (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-600">
                               Reversed
                             </span>
                           ) : (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600">
                               Active
                             </span>
                           )}
@@ -535,7 +535,7 @@ export default function RiderProfileStatementModal({
           {activeTab === 'messages' && (
             <div className="max-h-[380px] overflow-y-auto">
               <table className="w-full text-left text-xs">
-                <thead className="sticky top-0 bg-slate-50 dark:bg-slate-800/90 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold border-b border-slate-200 dark:border-slate-800 z-10">
+                <thead className="sticky top-0 bg-slate-50 text-slate-500 uppercase text-[10px] font-bold border-b border-slate-200 z-10">
                   <tr>
                     <th className="py-2.5 px-3">Date &amp; Time</th>
                     <th className="py-2.5 px-3">Message Type</th>
@@ -546,7 +546,7 @@ export default function RiderProfileStatementModal({
                     <th className="py-2.5 px-3">Message Preview</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                <tbody className="divide-y divide-slate-100">
                   {riderSummary.messages.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="py-8 text-center text-slate-400">
@@ -555,27 +555,27 @@ export default function RiderProfileStatementModal({
                     </tr>
                   ) : (
                     riderSummary.messages.map((m) => (
-                      <tr key={m.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
+                      <tr key={m.id} className="hover:bg-slate-50/60">
                         <td className="py-2.5 px-3 text-slate-500 text-[11px] whitespace-nowrap font-mono">
                           {new Date(m.created_at).toLocaleString('en-IN', {
                             dateStyle: 'short',
                             timeStyle: 'short',
                           })}
                         </td>
-                        <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">
+                        <td className="py-2.5 px-3 font-semibold text-slate-900">
                           {m.message_type}
                         </td>
-                        <td className="py-2.5 px-3 font-medium text-emerald-600 dark:text-emerald-400">
+                        <td className="py-2.5 px-3 font-medium text-emerald-600">
                           {m.channel}
                         </td>
-                        <td className="py-2.5 px-3 text-slate-600 dark:text-slate-400 font-mono">
+                        <td className="py-2.5 px-3 text-slate-600 font-mono">
                           {m.recipient_phone}
                         </td>
                         <td className="py-2.5 px-3 text-rose-600 font-mono font-bold">
                           {formatINR(m.snapshot_balance)}
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">
                             {m.status}
                           </span>
                         </td>
@@ -592,10 +592,10 @@ export default function RiderProfileStatementModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="mt-5 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+        <div className="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
           <div>
             Last Recovery:{' '}
-            <span className="font-semibold text-slate-700 dark:text-slate-300">
+            <span className="font-semibold text-slate-700">
               {riderSummary.lastRecoveryDate ? formatDate(riderSummary.lastRecoveryDate) : 'Never'}
             </span>
           </div>

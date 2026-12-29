@@ -153,21 +153,21 @@ export const NDRImportModal: React.FC<NDRImportModalProps> = ({ isOpen, onClose,
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
-      <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl bg-[var(--card-bg)] border border-neutral-200 shadow-2xl overflow-hidden">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-brand-50 dark:bg-brand-600/15 text-brand-600 dark:text-brand-400">
+            <div className="p-2.5 rounded-xl bg-brand-50 text-brand-600">
               <FileSpreadsheet className="h-6 w-6" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">Import Daily NDR Report</h2>
+              <h2 className="text-lg font-bold text-neutral-900">Import Daily NDR Report</h2>
               <p className="text-xs text-neutral-500">Upload XLSX, XLS, or CSV files containing undelivered shipments</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+            className="p-2 rounded-lg text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 transition"
           >
             <X className="h-5 w-5" />
           </button>
@@ -176,7 +176,7 @@ export const NDRImportModal: React.FC<NDRImportModalProps> = ({ isOpen, onClose,
         {/* Modal Body */}
         <div data-ndr-vertical-scroll className="flex-1 overflow-y-auto p-6 space-y-6">
           {errorMsg && (
-            <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-800/40 text-rose-600 dark:text-rose-400 text-sm flex items-start gap-2.5">
+            <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-sm flex items-start gap-2.5">
               <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
               <div className="flex-1">
                 <p className="font-semibold">Import Error</p>
@@ -186,14 +186,14 @@ export const NDRImportModal: React.FC<NDRImportModalProps> = ({ isOpen, onClose,
           )}
 
           {/* Download Sample Template */}
-          <div className="flex items-center justify-between p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800">
+          <div className="flex items-center justify-between p-4 rounded-xl bg-neutral-50 border border-neutral-200">
             <div>
-              <p className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">Need the standard NDR column mapping?</p>
+              <p className="text-xs font-semibold text-neutral-700">Need the standard NDR column mapping?</p>
               <p className="text-[11px] text-neutral-500">Supports waybill_no, drs_code, Employee_name, partner_name, reason, etc.</p>
             </div>
             <button
               onClick={downloadNDRImportTemplate}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-300 dark:hover:bg-neutral-700 transition flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-200 text-neutral-700 hover:bg-neutral-300 transition flex items-center gap-1.5"
             >
               <Download className="h-3.5 w-3.5" /> Download Template
             </button>
@@ -204,14 +204,14 @@ export const NDRImportModal: React.FC<NDRImportModalProps> = ({ isOpen, onClose,
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
-            className={`border-2 border-dashed rounded-2xl p-8 flex flex-col items-center justify-center cursor-pointer transition bg-neutral-50/50 dark:bg-neutral-900/20 group ${
+            className={`border-2 border-dashed rounded-2xl p-8 flex flex-col items-center justify-center cursor-pointer transition bg-neutral-50/50 group ${
               isDragging
-                ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-900/20'
-                : 'border-neutral-300 dark:border-neutral-700 hover:border-brand-500 dark:hover:border-brand-400'
+                ? 'border-brand-500 bg-brand-50/50'
+                : 'border-neutral-300 hover:border-brand-500'
             }`}
           >
             <UploadCloud className="h-10 w-10 text-neutral-400 group-hover:text-brand-500 transition mb-3" />
-            <p className="text-sm font-semibold text-neutral-800 dark:text-neutral-200">
+            <p className="text-sm font-semibold text-neutral-800">
               {file ? file.name : 'Click or drop NDR Excel / CSV file here'}
             </p>
             <p className="text-xs text-neutral-500 mt-1">Supports .xlsx, .xls, .csv files up to 50MB</p>
@@ -234,46 +234,46 @@ export const NDRImportModal: React.FC<NDRImportModalProps> = ({ isOpen, onClose,
           {/* Validation Breakdown Preview Cards */}
           {preview && !loading && !importing && (
             <div className="space-y-4">
-              <h3 className="text-sm font-bold text-neutral-800 dark:text-neutral-200 uppercase tracking-wider">
+              <h3 className="text-sm font-bold text-neutral-800 uppercase tracking-wider">
                 Import Validation Summary
               </h3>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5">
-                <div className="p-3 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-center">
+                <div className="p-3 rounded-xl bg-neutral-100 border border-neutral-200 text-center">
                   <p className="text-[11px] text-neutral-500 font-medium">Total Rows</p>
-                  <p className="text-lg font-bold text-neutral-900 dark:text-neutral-100">{preview.totalRows}</p>
+                  <p className="text-lg font-bold text-neutral-900">{preview.totalRows}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center">
-                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">UNDEL Eligible</p>
-                  <p className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{preview.undelEligibleCount}</p>
+                  <p className="text-[11px] text-emerald-600 font-medium">UNDEL Eligible</p>
+                  <p className="text-lg font-bold text-emerald-600">{preview.undelEligibleCount}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-500/20 text-center">
-                  <p className="text-[11px] text-purple-600 dark:text-purple-400 font-medium">DEL Skipped</p>
-                  <p className="text-lg font-bold text-purple-600 dark:text-purple-400">{preview.delSkippedCount}</p>
+                  <p className="text-[11px] text-purple-600 font-medium">DEL Skipped</p>
+                  <p className="text-lg font-bold text-purple-600">{preview.delSkippedCount}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-center">
-                  <p className="text-[11px] text-amber-600 dark:text-amber-400 font-medium">File Duplicates</p>
-                  <p className="text-lg font-bold text-amber-600 dark:text-amber-400">{preview.duplicateRows.length}</p>
+                  <p className="text-[11px] text-amber-600 font-medium">File Duplicates</p>
+                  <p className="text-lg font-bold text-amber-600">{preview.duplicateRows.length}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-center">
-                  <p className="text-[11px] text-blue-600 dark:text-blue-400 font-medium">Existing Active NDR</p>
-                  <p className="text-lg font-bold text-blue-600 dark:text-blue-400">{preview.existingRows.length}</p>
+                  <p className="text-[11px] text-blue-600 font-medium">Existing Active NDR</p>
+                  <p className="text-lg font-bold text-blue-600">{preview.existingRows.length}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-center">
-                  <p className="text-[11px] text-rose-600 dark:text-rose-400 font-medium">Invalid Rows</p>
-                  <p className="text-lg font-bold text-rose-600 dark:text-rose-400">{preview.invalidRows.length}</p>
+                  <p className="text-[11px] text-rose-600 font-medium">Invalid Rows</p>
+                  <p className="text-lg font-bold text-rose-600">{preview.invalidRows.length}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-brand-500/10 border border-brand-500/20 text-center">
-                  <p className="text-[11px] text-brand-600 dark:text-brand-400 font-medium">Ready to Import</p>
-                  <p className="text-lg font-bold text-brand-600 dark:text-brand-400">{preview.readyToImportCount}</p>
+                  <p className="text-[11px] text-brand-600 font-medium">Ready to Import</p>
+                  <p className="text-lg font-bold text-brand-600">{preview.readyToImportCount}</p>
                 </div>
               </div>
 
 
               {/* Sample Data Table Preview */}
-              <div data-ndr-vertical-scroll className="border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden max-h-56 overflow-y-auto">
+              <div data-ndr-vertical-scroll className="border border-neutral-200 rounded-xl overflow-hidden max-h-56 overflow-y-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 font-semibold sticky top-0">
+                  <thead className="bg-neutral-100 text-neutral-600 font-semibold sticky top-0">
                     <tr>
                       <th className="px-3 py-2">Row</th>
                       <th className="px-3 py-2">AWB Number</th>
@@ -285,11 +285,11 @@ export const NDRImportModal: React.FC<NDRImportModalProps> = ({ isOpen, onClose,
                       <th className="px-3 py-2">Validation</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                  <tbody className="divide-y divide-neutral-200">
                     {preview.validRows.slice(0, 10).map((r) => (
-                      <tr key={r.rowIndex} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/40">
+                      <tr key={r.rowIndex} className="hover:bg-neutral-50">
                         <td className="px-3 py-2 font-mono text-neutral-500">{r.rowIndex}</td>
-                        <td className="px-3 py-2 font-semibold text-neutral-900 dark:text-neutral-100">{r.waybill_no}</td>
+                        <td className="px-3 py-2 font-semibold text-neutral-900">{r.waybill_no}</td>
                         <td className="px-3 py-2">{r.consignee}</td>
                         <td className="px-3 py-2">{r.Employee_name}</td>
                         <td className="px-3 py-2 font-mono">{r.delivery_pincode || '-'}</td>
@@ -297,11 +297,11 @@ export const NDRImportModal: React.FC<NDRImportModalProps> = ({ isOpen, onClose,
                         <td className="px-3 py-2 max-w-[180px] truncate text-neutral-500">{r.reason}</td>
                         <td className="px-3 py-2">
                           {r.warnings && r.warnings.length > 0 ? (
-                            <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-medium" title={r.warnings.join(', ')}>
+                            <span className="inline-flex items-center gap-1 text-amber-600 font-medium" title={r.warnings.join(', ')}>
                               <AlertTriangle className="h-3.5 w-3.5" /> Warning
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
+                            <span className="inline-flex items-center gap-1 text-emerald-600 font-medium">
                               <CheckCircle2 className="h-3.5 w-3.5" /> Ready
                             </span>
                           )}
@@ -316,11 +316,11 @@ export const NDRImportModal: React.FC<NDRImportModalProps> = ({ isOpen, onClose,
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/30">
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-neutral-200 bg-neutral-50/50">
           <button
             onClick={onClose}
             disabled={importing}
-            className="px-4 py-2 rounded-xl text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-200 dark:hover:bg-neutral-800 transition disabled:opacity-50"
+            className="px-4 py-2 rounded-xl text-sm font-medium text-neutral-600 hover:bg-neutral-200 transition disabled:opacity-50"
           >
             Cancel
           </button>

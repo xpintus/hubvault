@@ -213,17 +213,17 @@ export default function DuesBook() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-sm">
-                <BookOpen className="h-5 w-5 text-amber-400 dark:text-indigo-600" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm">
+                <BookOpen className="h-5 w-5 text-amber-400" />
               </div>
               <div>
-                <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+                <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                   Rider Dues Book
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
                     Live Ledger
                   </span>
                 </h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-500 mt-0.5">
                   Track individual rider dues, manual shortages, recoveries, and WhatsApp statements
                 </p>
               </div>
@@ -235,7 +235,7 @@ export default function DuesBook() {
             <button
               onClick={loadData}
               disabled={refreshing}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition active:scale-95 cursor-pointer"
+              className="rounded-xl border border-slate-200 bg-white p-2.5 text-slate-600 hover:bg-slate-50 transition active:scale-95 cursor-pointer"
               title="Refresh live ledger"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
@@ -254,7 +254,7 @@ export default function DuesBook() {
               <Button
                 variant="primary"
                 onClick={() => setAddDuesModalOpen(true)}
-                className="bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 text-white inline-flex items-center gap-2 shadow-sm text-xs font-bold"
+                className="bg-slate-900 hover:bg-slate-800 text-white inline-flex items-center gap-2 shadow-sm text-xs font-bold"
               >
                 <Plus className="h-4 w-4" />
                 <span>+ Add New Dues</span>
@@ -267,19 +267,19 @@ export default function DuesBook() {
         <DuesBookKPIs kpis={kpis} loading={loading} />
 
         {/* View Mode Switcher: Main Ledger vs Recovery Reports */}
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+        <div className="flex items-center justify-between border-b border-slate-200">
           <div className="flex items-center gap-6">
             <button
               onClick={() => setViewMode('ledger')}
               className={`py-3 text-sm font-bold border-b-2 transition cursor-pointer flex items-center gap-2 ${
                 viewMode === 'ledger'
-                  ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
-                  : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  ? 'border-indigo-600 text-indigo-600'
+                  : 'border-transparent text-slate-500 hover:text-slate-900'
               }`}
             >
               <Users className="h-4 w-4" />
               <span>Rider Dues Ledger</span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
                 {riderSummaries.length}
               </span>
             </button>
@@ -288,8 +288,8 @@ export default function DuesBook() {
               onClick={() => setViewMode('reports')}
               className={`py-3 text-sm font-bold border-b-2 transition cursor-pointer flex items-center gap-2 ${
                 viewMode === 'reports'
-                  ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
-                  : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  ? 'border-indigo-600 text-indigo-600'
+                  : 'border-transparent text-slate-500 hover:text-slate-900'
               }`}
             >
               <FileSpreadsheet className="h-4 w-4" />
@@ -302,7 +302,7 @@ export default function DuesBook() {
         {viewMode === 'ledger' && (
           <div className="space-y-4">
             {/* Filter & Search Ribbon */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-3">
               {/* Search Box */}
               <div className="relative w-full md:w-80">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
@@ -314,7 +314,7 @@ export default function DuesBook() {
                     setSearchQuery(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 pl-9 pr-3 py-2 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full text-xs rounded-xl border border-slate-200 bg-slate-50/70 pl-9 pr-3 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
 
@@ -328,7 +328,7 @@ export default function DuesBook() {
                       setSelectedHubFilter(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="text-xs font-medium rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   >
                     <option value="all">All Hubs</option>
                     {hubCtx.accessibleHubs.map((h: Hub) => (
@@ -346,7 +346,7 @@ export default function DuesBook() {
                     setSelectedStatusFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="text-xs font-medium rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 >
                   {STATUS_FILTERS.map((st) => (
                     <option key={st} value={st}>
@@ -362,7 +362,7 @@ export default function DuesBook() {
                     setSelectedCategoryFilter(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="text-xs font-medium rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 >
                   {CATEGORY_FILTERS.map((cat) => (
                     <option key={cat} value={cat}>
@@ -393,10 +393,10 @@ export default function DuesBook() {
             </div>
 
             {/* Table Container */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+            <div className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="sticky top-0 bg-slate-50 dark:bg-slate-800/90 text-slate-500 dark:text-slate-400 uppercase text-[10px] font-bold border-b border-slate-200 dark:border-slate-800 z-10 backdrop-blur-sm">
+                  <thead className="sticky top-0 bg-slate-50 text-slate-500 uppercase text-[10px] font-bold border-b border-slate-200 z-10 backdrop-blur-sm">
                     <tr>
                       <th className="py-3 px-3 text-center w-12">#</th>
                       <th className="py-3 px-4">Rider Name</th>
@@ -411,7 +411,7 @@ export default function DuesBook() {
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
+                  <tbody className="divide-y divide-slate-100 font-mono">
                     {loading ? (
                       <tr>
                         <td colSpan={11} className="py-12 text-center text-slate-400">
@@ -423,7 +423,7 @@ export default function DuesBook() {
                       <tr>
                         <td colSpan={11} className="py-12 text-center font-sans text-slate-400">
                           <AlertCircle className="h-8 w-8 mx-auto mb-2 text-slate-300" />
-                          <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                          <p className="text-sm font-semibold text-slate-700">
                             No riders found matching filters
                           </p>
                           <p className="text-xs text-slate-500 mt-1">
@@ -437,7 +437,7 @@ export default function DuesBook() {
                         return (
                           <tr
                             key={rider.riderId}
-                            className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition group"
+                            className="hover:bg-slate-50/70 transition group"
                           >
                             <td className="py-3 px-3 text-center text-slate-400 font-sans">
                               {serialNum}
@@ -447,7 +447,7 @@ export default function DuesBook() {
                             <td className="py-3 px-4 font-sans">
                               <button
                                 onClick={() => handleOpenStatement(rider)}
-                                className="font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline cursor-pointer text-left block"
+                                className="font-bold text-slate-900 hover:text-indigo-600 hover:underline cursor-pointer text-left block"
                               >
                                 {rider.riderName}
                               </button>
@@ -460,29 +460,29 @@ export default function DuesBook() {
                             <td className="py-3 px-3">
                               <button
                                 onClick={() => handleOpenStatement(rider)}
-                                className="font-mono font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                                className="font-mono font-semibold text-indigo-600 hover:underline cursor-pointer"
                               >
                                 {rider.feId}
                               </button>
                             </td>
 
                             {/* Mobile */}
-                            <td className="py-3 px-3 font-sans text-slate-600 dark:text-slate-300">
+                            <td className="py-3 px-3 font-sans text-slate-600">
                               {rider.phone}
                             </td>
 
                             {/* Hub */}
-                            <td className="py-3 px-3 font-sans text-slate-500 dark:text-slate-400">
+                            <td className="py-3 px-3 font-sans text-slate-500">
                               {rider.hubName}
                             </td>
 
                             {/* Total Dues */}
-                            <td className="py-3 px-3 text-right text-slate-800 dark:text-slate-200 font-bold">
+                            <td className="py-3 px-3 text-right text-slate-800 font-bold">
                               {formatINR(rider.totalDues)}
                             </td>
 
                             {/* Total Recovered (Green) */}
-                            <td className="py-3 px-3 text-right font-bold text-emerald-600 dark:text-emerald-400">
+                            <td className="py-3 px-3 text-right font-bold text-emerald-600">
                               {formatINR(rider.totalRecovered)}
                             </td>
 
@@ -491,8 +491,8 @@ export default function DuesBook() {
                               <span
                                 className={`text-sm font-black ${
                                   rider.outstandingBalance > 0
-                                    ? 'text-rose-600 dark:text-rose-400'
-                                    : 'text-slate-400 dark:text-slate-500'
+                                    ? 'text-rose-600'
+                                    : 'text-slate-400'
                                 }`}
                               >
                                 {formatINR(rider.outstandingBalance)}
@@ -509,12 +509,12 @@ export default function DuesBook() {
                               <span
                                 className={`inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
                                   rider.status === 'Fully Recovered'
-                                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                     : rider.status === 'Overdue'
-                                    ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-800 animate-pulse'
+                                    ? 'bg-rose-50 text-rose-700 border border-rose-200 animate-pulse'
                                     : rider.status === 'Partially Recovered'
-                                    ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
-                                    : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+                                    ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                                    : 'bg-slate-100 text-slate-700 border border-slate-200'
                                 }`}
                               >
                                 {rider.status}
@@ -527,7 +527,7 @@ export default function DuesBook() {
                                 {/* View Statement */}
                                 <button
                                   onClick={() => handleOpenStatement(rider)}
-                                  className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-slate-800 transition cursor-pointer"
+                                  className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition cursor-pointer"
                                   title="View complete rider profile & statement"
                                 >
                                   <Eye className="h-4 w-4" />
@@ -536,7 +536,7 @@ export default function DuesBook() {
                                 {/* WhatsApp Reminder */}
                                 <button
                                   onClick={() => handleOpenWhatsApp(rider)}
-                                  className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition cursor-pointer"
+                                  className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 transition cursor-pointer"
                                   title="Send WhatsApp dues reminder"
                                 >
                                   <MessageCircle className="h-4 w-4" />
@@ -546,7 +546,7 @@ export default function DuesBook() {
                                 {canManage && (
                                   <button
                                     onClick={() => handleOpenRecovery(rider)}
-                                    className="p-1.5 rounded-lg text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition cursor-pointer"
+                                    className="p-1.5 rounded-lg text-emerald-700 hover:bg-emerald-100 transition cursor-pointer"
                                     title="Record recovery payment"
                                   >
                                     <RotateCcw className="h-4 w-4" />
@@ -563,7 +563,7 @@ export default function DuesBook() {
               </div>
 
               {/* Table Pagination Bar */}
-              <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+              <div className="p-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
                 <div className="flex items-center gap-2">
                   <span>Showing</span>
                   <select
@@ -572,7 +572,7 @@ export default function DuesBook() {
                       setPageSize(Number(e.target.value));
                       setCurrentPage(1);
                     }}
-                    className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-1 text-slate-900 dark:text-white"
+                    className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-slate-900"
                   >
                     <option value={10}>10</option>
                     <option value={15}>15</option>
@@ -587,17 +587,17 @@ export default function DuesBook() {
                   <button
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="rounded-lg border border-slate-200 dark:border-slate-800 p-1.5 disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
+                    className="rounded-lg border border-slate-200 p-1.5 disabled:opacity-40 hover:bg-slate-50 transition cursor-pointer"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
-                  <span className="font-semibold text-slate-700 dark:text-slate-300">
+                  <span className="font-semibold text-slate-700">
                     Page {currentPage} of {totalPages}
                   </span>
                   <button
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    className="rounded-lg border border-slate-200 dark:border-slate-800 p-1.5 disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
+                    className="rounded-lg border border-slate-200 p-1.5 disabled:opacity-40 hover:bg-slate-50 transition cursor-pointer"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>

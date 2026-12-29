@@ -49,8 +49,8 @@ export default function HubOperationsLayout() {
   if (!supportsHubOperations(selectedHub?.logistics_company)) return <Navigate to="/dashboard" replace />;
   return (
     <div className="space-y-5">
-      <section className="overflow-hidden rounded-[28px] border border-neutral-200/80 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
-        <div className="flex flex-col gap-4 bg-gradient-to-r from-slate-950 via-indigo-950 to-brand-900 p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <section className="overflow-hidden rounded-[28px] border border-neutral-200/80 bg-white shadow-sm">
+        <div className="flex flex-col gap-4 bg-[#101D36] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-200">Operations workspace</p>
             <h1 className="mt-1 text-2xl font-black tracking-tight">Hub Operations</h1>
@@ -72,12 +72,12 @@ export default function HubOperationsLayout() {
                   clsx(
                     'group flex items-center gap-3 rounded-2xl border px-4 py-3 transition-all',
                     location.pathname.startsWith(tab.match)
-                      ? 'border-brand-200 bg-brand-50 text-brand-700 shadow-sm dark:border-brand-800 dark:bg-brand-950/40 dark:text-brand-300'
-                      : 'border-transparent text-neutral-600 hover:border-neutral-200 hover:bg-neutral-50 dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:bg-neutral-800/70'
+                      ? 'border-brand-200 bg-brand-50 text-brand-700 shadow-sm'
+                      : 'border-transparent text-neutral-600 hover:border-neutral-200 hover:bg-neutral-50'
                   )
                 }
               >
-                <span className="rounded-xl border border-neutral-100 bg-white p-2 shadow-sm dark:border-neutral-700 dark:bg-neutral-800"><Icon className="h-5 w-5" /></span>
+                <span className="rounded-xl border border-neutral-100 bg-white p-2 shadow-sm"><Icon className="h-5 w-5" /></span>
                 <span>
                   <strong className="block text-sm">{tab.label}</strong>
                   <span className="block text-[10px] font-medium opacity-70">{tab.description}</span>

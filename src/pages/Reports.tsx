@@ -5,7 +5,6 @@ import { exportEntriesToExcel } from '@/lib/excel';
 import { formatDate,formatINR,toISODate } from '@/lib/format';
 import { useHub } from '@/lib/hubContext';
 import { supabase } from '@/lib/supabase';
-import { useTheme } from '@/lib/theme';
 import { CollectionEntry,Collector,EntryStatus,Hub,STATUS_LABELS } from '@/types';
 import { clsx } from 'clsx';
 import { eachDayOfInterval,endOfMonth,format,isSameDay,parseISO,startOfMonth,subDays } from 'date-fns';
@@ -41,11 +40,9 @@ const GRID_DARK = '#334155';
 
 export default function Reports() {
   const { profile } = useAuth();
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === 'dark';
-  const axisFill = isDark ? AXIS_DARK : AXIS_LIGHT;
-  const gridStroke = isDark ? GRID_DARK : GRID_LIGHT;
-  const tooltipStyle = isDark ? darkChartTooltipStyle : chartTooltipStyle;
+  const axisFill = '#64748B';
+  const gridStroke = '#E5EAF1';
+  const tooltipStyle = chartTooltipStyle;
   const toast = useToast();
   const [loading, setLoading] = useState(true);
   const [entries, setEntries] = useState<CollectionEntry[]>([]);
@@ -167,12 +164,12 @@ export default function Reports() {
   ];
 
   const accentMap: Record<string, string> = {
-    slate: 'bg-neutral-100 dark:bg-neutral-900 text-neutral-500 dark:text-neutral-400 ring-neutral-200 dark:ring-neutral-800',
-    emerald: 'bg-success-50 dark:bg-success-500/10 text-success-600 dark:text-success-400 ring-success-200 dark:ring-success-500/20',
-    blue: 'bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 ring-brand-200 dark:ring-brand-500/20',
-    brand: 'bg-brand-50 dark:bg-brand-600/15 text-brand-600 dark:text-brand-400 ring-brand-200 dark:ring-brand-600/30',
-    red: 'bg-error-50 dark:bg-error-500/10 text-error-600 dark:text-error-400 ring-error-200 dark:ring-error-500/20',
-    amber: 'bg-warning-50 dark:bg-warning-500/10 text-warning-600 dark:text-warning-400 ring-warning-200 dark:ring-warning-500/20',
+    slate: 'bg-neutral-100 text-neutral-500 ring-neutral-200',
+    emerald: 'bg-success-50 text-success-600 ring-success-200',
+    blue: 'bg-brand-50 text-brand-600 ring-brand-200',
+    brand: 'bg-brand-50 text-brand-600 ring-brand-200',
+    red: 'bg-error-50 text-error-600 ring-error-200',
+    amber: 'bg-warning-50 text-warning-600 ring-warning-200',
   };
 
   return (
@@ -180,7 +177,7 @@ export default function Reports() {
       {/* Page header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">Reports & Analytics</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-neutral-900">Reports & Analytics</h1>
           <p className="mt-1 text-sm text-neutral-500">Track collection performance and reconciliation trends.</p>
           <div className="mt-2 flex items-center gap-2 text-sm text-neutral-500">
             <Calendar className="h-4 w-4 text-neutral-400" />
@@ -208,7 +205,7 @@ export default function Reports() {
               'inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition-all active:scale-95',
               activePreset === preset.key
                 ? 'bg-brand-600 text-white shadow-soft'
-                : 'bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400'
+                : 'bg-[var(--card-bg)] border border-neutral-200 text-neutral-600 hover:border-brand-400 hover:text-brand-600'
             )}
           >
             <Calendar className="h-3.5 w-3.5" />
@@ -221,11 +218,11 @@ export default function Reports() {
       <Card className="p-4">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1.5">From Date</label>
+            <label className="block text-xs font-semibold text-neutral-500 mb-1.5">From Date</label>
             <input type="date" value={from} onChange={(e) => { setFrom(e.target.value); setActivePreset(''); }} className="input-base py-2 text-sm" />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1.5">To Date</label>
+            <label className="block text-xs font-semibold text-neutral-500 mb-1.5">To Date</label>
             <input type="date" value={to} onChange={(e) => { setTo(e.target.value); setActivePreset(''); }} className="input-base py-2 text-sm" />
           </div>
           {isSuperAdmin && hubCtx.isAllHubs && (
@@ -275,7 +272,7 @@ export default function Reports() {
                   <c.icon className="h-5 w-5" />
                 </div>
                 <p className="mt-3 text-xs font-medium text-neutral-500">{c.label}</p>
-                <p className="mt-1 text-xl lg:text-2xl font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">{formatINR(c.value)}</p>
+                <p className="mt-1 text-xl lg:text-2xl font-bold text-neutral-900 tabular-nums">{formatINR(c.value)}</p>
               </Card>
             ))}
           </div>
@@ -287,7 +284,7 @@ export default function Reports() {
                   <c.icon className="h-5 w-5" />
                 </div>
                 <p className="mt-3 text-xs font-medium text-neutral-500">{c.label}</p>
-                <p className="mt-1 text-xl font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">{formatINR(c.value)}</p>
+                <p className="mt-1 text-xl font-bold text-neutral-900 tabular-nums">{formatINR(c.value)}</p>
               </Card>
             ))}
           </div>
@@ -304,8 +301,8 @@ export default function Reports() {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <Card className="p-5">
-            <h3 className="font-bold text-neutral-900 dark:text-neutral-100">Daily Collection Trend</h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-4 mt-0.5">Collection vs expected over the date range</p>
+            <h3 className="font-bold text-neutral-900">Daily Collection Trend</h3>
+            <p className="text-xs text-neutral-500 mb-4 mt-0.5">Collection vs expected over the date range</p>
             <ResponsiveContainer width="100%" height={260}>
               <AreaChart data={dailyTrend}>
                 <defs>
@@ -330,8 +327,8 @@ export default function Reports() {
           </Card>
 
           <Card className="p-5">
-            <h3 className="font-bold text-neutral-900 dark:text-neutral-100">Cash vs Online</h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-4 mt-0.5">Payment method distribution</p>
+            <h3 className="font-bold text-neutral-900">Cash vs Online</h3>
+            <p className="text-xs text-neutral-500 mb-4 mt-0.5">Payment method distribution</p>
             <ResponsiveContainer width="100%" height={260}>
               <PieChart>
                 <Pie data={cashVsOnline} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={60} outerRadius={95} paddingAngle={3}>
@@ -344,8 +341,8 @@ export default function Reports() {
           </Card>
 
           <Card className="p-5">
-            <h3 className="font-bold text-neutral-900 dark:text-neutral-100">Employee-wise Collection</h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-4 mt-0.5">Top employees by total collection</p>
+            <h3 className="font-bold text-neutral-900">Employee-wise Collection</h3>
+            <p className="text-xs text-neutral-500 mb-4 mt-0.5">Top employees by total collection</p>
             <ResponsiveContainer width="100%" height={260}>
               <BarChart data={collectorWise} layout="vertical" margin={{ left: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} horizontal={false} />
@@ -358,8 +355,8 @@ export default function Reports() {
           </Card>
 
           <Card className="p-5">
-            <h3 className="font-bold text-neutral-900 dark:text-neutral-100">Shortage & Excess Analysis</h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-4 mt-0.5">Reconciliation status breakdown</p>
+            <h3 className="font-bold text-neutral-900">Shortage & Excess Analysis</h3>
+            <p className="text-xs text-neutral-500 mb-4 mt-0.5">Reconciliation status breakdown</p>
             <ResponsiveContainer width="100%" height={260}>
               <BarChart data={statusAnalysis}>
                 <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} vertical={false} />

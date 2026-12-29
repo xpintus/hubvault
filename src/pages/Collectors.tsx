@@ -316,7 +316,7 @@ export default function Collectors() {
       {/* Page header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">Employee Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-neutral-900">Employee Management</h1>
           <p className="mt-1 text-sm text-neutral-500">Manage field employees who collect cash and online payments.</p>
           <p className="mt-2 text-sm text-neutral-500 font-medium">{collectors.length} employee{collectors.length !== 1 ? 's' : ''} registered</p>
         </div>
@@ -325,7 +325,7 @@ export default function Collectors() {
 
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500 dark:text-neutral-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by name, employee ID, or phone…" className="input-base pl-10" />
         </div>
           {isSuperAdmin && hubCtx.isAllHubs && (
@@ -351,7 +351,7 @@ export default function Collectors() {
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-neutral-50 dark:bg-neutral-900/60 text-neutral-500 text-xs uppercase tracking-wide sticky top-0">
+              <thead className="bg-neutral-50 text-neutral-500 text-xs uppercase tracking-wide sticky top-0">
                 <tr>
                   <th className="text-left px-5 py-3 font-semibold">Employee</th>
                   <th className="text-left px-4 py-3 font-semibold hidden sm:table-cell">Employee ID</th>
@@ -362,37 +362,37 @@ export default function Collectors() {
                   <th className="text-right px-5 py-3 font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              <tbody className="divide-y divide-neutral-200">
                 {filtered.map((c) => (
-                  <tr key={c.id} className="group hover:bg-neutral-50 dark:hover:bg-neutral-950/70 transition-colors">
+                  <tr key={c.id} className="group hover:bg-neutral-50 transition-colors">
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-3">
                         <div className="h-9 w-9 rounded-full bg-gradient-to-br from-brand-600/20 to-brand-600/10 text-brand-600 flex items-center justify-center font-bold text-xs shrink-0">
                           {c.name.charAt(0).toUpperCase()}
                         </div>
                         <div className="min-w-0">
-                          <p className="font-semibold text-neutral-800 dark:text-neutral-200 truncate">{c.name}</p>
-                          <p className="text-xs text-neutral-500 dark:text-neutral-400 sm:hidden font-mono">{c.employee_id}</p>
+                          <p className="font-semibold text-neutral-800 truncate">{c.name}</p>
+                          <p className="text-xs text-neutral-500 sm:hidden font-mono">{c.employee_id}</p>
                           <p className="mt-0.5 max-w-56 truncate text-[10px] font-medium text-brand-600">{c.delivery_pincodes?.length ? `PIN: ${c.delivery_pincodes.join(', ')}` : 'No delivery pincode'}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 text-neutral-500 dark:text-neutral-400 font-mono text-xs hidden sm:table-cell">{c.employee_id}</td>
-                    <td className="px-4 py-3.5 text-neutral-500 dark:text-neutral-400 hidden md:table-cell">{c.phone ? <span className="flex items-center gap-1.5"><Phone className="h-3.5 w-3.5 text-neutral-500 dark:text-neutral-400" />{c.phone}</span> : '—'}</td>
-                    {isSuperAdmin && hubCtx.isAllHubs && <td className="px-4 py-3.5 text-neutral-500 dark:text-neutral-400 hidden lg:table-cell">{c.hub?.name ?? '—'}</td>}
-                    <td className="px-4 py-3.5 text-right tabular-nums hidden xl:table-cell text-neutral-500 dark:text-neutral-400">—</td>
+                    <td className="px-4 py-3.5 text-neutral-500 font-mono text-xs hidden sm:table-cell">{c.employee_id}</td>
+                    <td className="px-4 py-3.5 text-neutral-500 hidden md:table-cell">{c.phone ? <span className="flex items-center gap-1.5"><Phone className="h-3.5 w-3.5 text-neutral-500" />{c.phone}</span> : '—'}</td>
+                    {isSuperAdmin && hubCtx.isAllHubs && <td className="px-4 py-3.5 text-neutral-500 hidden lg:table-cell">{c.hub?.name ?? '—'}</td>}
+                    <td className="px-4 py-3.5 text-right tabular-nums hidden xl:table-cell text-neutral-500">—</td>
                     <td className="px-4 py-3.5 text-center">
-                      <span className={clsx('inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset', c.status === 'active' ? 'bg-brand-50 dark:bg-brand-600/15 text-brand-600 ring-brand-600/30' : 'bg-[var(--card-bg)] text-neutral-500 ring-neutral-200 dark:ring-neutral-700/60')}>
+                      <span className={clsx('inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset', c.status === 'active' ? 'bg-brand-50 text-brand-600 ring-brand-600/30' : 'bg-[var(--card-bg)] text-neutral-500 ring-neutral-200')}>
                         <span className={clsx('h-1.5 w-1.5 rounded-full', c.status === 'active' ? 'bg-brand-500' : 'bg-slate-400')} />
                         {c.status}
                       </span>
                     </td>
                     <td className="px-5 py-3.5">
                       <div className="flex items-center justify-end gap-0.5 opacity-60 group-hover:opacity-100 transition-opacity">
-                        <button onClick={() => openProfile(c)} title="View Profile" className="p-1.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition active:scale-90"><Eye className="h-4 w-4" /></button>
-                        <button onClick={() => openRecoveryModal(c)} title="Record Recovery" className="p-1.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition active:scale-90"><RotateCcw className="h-4 w-4" /></button>
-                        <button onClick={() => openEdit(c)} title="Edit" className="p-1.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-600/15 transition active:scale-90"><Pencil className="h-4 w-4" /></button>
-                        <button onClick={() => toggleStatus(c)} title={c.status === 'active' ? 'Disable' : 'Enable'} className="p-1.5 rounded-lg text-neutral-500 dark:text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition active:scale-90">
+                        <button onClick={() => openProfile(c)} title="View Profile" className="p-1.5 rounded-lg text-neutral-500 hover:text-blue-400 hover:bg-blue-500/10 transition active:scale-90"><Eye className="h-4 w-4" /></button>
+                        <button onClick={() => openRecoveryModal(c)} title="Record Recovery" className="p-1.5 rounded-lg text-neutral-500 hover:text-blue-400 hover:bg-blue-500/10 transition active:scale-90"><RotateCcw className="h-4 w-4" /></button>
+                        <button onClick={() => openEdit(c)} title="Edit" className="p-1.5 rounded-lg text-neutral-500 hover:text-brand-600 hover:bg-brand-50 transition active:scale-90"><Pencil className="h-4 w-4" /></button>
+                        <button onClick={() => toggleStatus(c)} title={c.status === 'active' ? 'Disable' : 'Enable'} className="p-1.5 rounded-lg text-neutral-500 hover:text-amber-400 hover:bg-amber-500/10 transition active:scale-90">
                           {c.status === 'active' ? <Ban className="h-4 w-4" /> : <BadgeCheck className="h-4 w-4" />}
                         </button>
                       </div>
@@ -432,12 +432,12 @@ export default function Collectors() {
               <option value="inactive">Inactive</option>
             </Select>
           </div>
-          <div className="rounded-2xl border border-brand-100 bg-brand-50/50 p-4 dark:border-brand-800/40 dark:bg-brand-950/20">
+          <div className="rounded-2xl border border-brand-100 bg-brand-50/50 p-4">
             <p className="mb-3 text-xs font-black uppercase tracking-[.14em] text-brand-600">Delivery Coverage</p>
             <Input label="Delivery Pincodes" name="delivery_pincodes" value={form.delivery_pincodes} onChange={(e) => setForm({ ...form, delivery_pincodes: e.target.value })} error={errors.delivery_pincodes} placeholder="851101, 851117, 851218" />
             <p className="mt-1 text-[11px] text-neutral-500">Comma se multiple 6-digit pincodes add karein.</p>
             <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="sm:col-span-2"><p className="mb-2 text-xs font-bold text-neutral-600 dark:text-neutral-300">Delivery Routes (maximum 3)</p><div className="grid gap-3 sm:grid-cols-3">{[0,1,2].map(index=>{const selected=form.delivery_route.split(',').map(route=>route.trim()).filter(Boolean);return <select aria-label={`Delivery Route ${index+1}`} className="input-base" value={selected[index]??''} onChange={(e)=>{const next=[...selected];if(e.target.value)next[index]=e.target.value;else next.splice(index,1);const unique=Array.from(new Set(next.filter(Boolean))).slice(0,3);const routeAreas=unique.flatMap(code=>deliveryRoutes.find(route=>route.code===code)?.areas??[]);const existing=form.delivery_area.split(',').map(area=>area.trim()).filter(Boolean);const merged=Array.from(new Map([...existing,...routeAreas].map(area=>[area.toLowerCase(),area])).values());setForm({...form,delivery_route:unique.join(', '),delivery_area:merged.join(', ')});}} key={index}><option value="">Route {index+1}</option>{deliveryRoutes.filter(route=>!selected.includes(route.code)||selected[index]===route.code).map(route=><option value={route.code} key={route.id}>{route.code} · {route.name}</option>)}</select>})}</div></div>
+              <div className="sm:col-span-2"><p className="mb-2 text-xs font-bold text-neutral-600">Delivery Routes (maximum 3)</p><div className="grid gap-3 sm:grid-cols-3">{[0,1,2].map(index=>{const selected=form.delivery_route.split(',').map(route=>route.trim()).filter(Boolean);return <select aria-label={`Delivery Route ${index+1}`} className="input-base" value={selected[index]??''} onChange={(e)=>{const next=[...selected];if(e.target.value)next[index]=e.target.value;else next.splice(index,1);const unique=Array.from(new Set(next.filter(Boolean))).slice(0,3);const routeAreas=unique.flatMap(code=>deliveryRoutes.find(route=>route.code===code)?.areas??[]);const existing=form.delivery_area.split(',').map(area=>area.trim()).filter(Boolean);const merged=Array.from(new Map([...existing,...routeAreas].map(area=>[area.toLowerCase(),area])).values());setForm({...form,delivery_route:unique.join(', '),delivery_area:merged.join(', ')});}} key={index}><option value="">Route {index+1}</option>{deliveryRoutes.filter(route=>!selected.includes(route.code)||selected[index]===route.code).map(route=><option value={route.code} key={route.id}>{route.code} · {route.name}</option>)}</select>})}</div></div>
               <Input label="Delivery Areas (comma separated)" value={form.delivery_area} onChange={(e) => setForm({ ...form, delivery_area: e.target.value })} placeholder="Pokharia, Bagha, Singhaul, Lohiya Nagar" />
             </div>
             <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -482,31 +482,31 @@ export default function Collectors() {
                 { label: 'Outstanding Due', value: profileSummary.outstandingDue, icon: TrendingDown, color: 'text-red-400 bg-red-500/10' },
                 { label: 'Total Recovered', value: profileSummary.totalRecovered, icon: CheckCircle2, color: 'text-blue-400 bg-blue-500/10' },
               ].map((s) => (
-                <div key={s.label} className="rounded-xl border border-neutral-200 dark:border-neutral-800/70 p-3">
+                <div key={s.label} className="rounded-xl border border-neutral-200 p-3">
                   <div className={clsx('inline-flex h-9 w-9 items-center justify-center rounded-lg mb-2', s.color)}>
                     <s.icon className="h-4 w-4" />
                   </div>
                   <p className="text-xs text-neutral-500">{s.label}</p>
-                  <p className="text-base font-bold text-neutral-800 dark:text-neutral-200 tabular-nums mt-0.5">{formatINR(s.value)}</p>
+                  <p className="text-base font-bold text-neutral-800 tabular-nums mt-0.5">{formatINR(s.value)}</p>
                 </div>
               ))}
             </div>
 
             {profileDues.length > 0 && (
               <div>
-                <h4 className="text-sm font-bold text-neutral-700 dark:text-neutral-300 mb-2">Due History</h4>
+                <h4 className="text-sm font-bold text-neutral-700 mb-2">Due History</h4>
                 <div className="space-y-2 max-h-48 overflow-y-auto">
                   {profileDues.map((d) => (
-                    <div key={d.id} className="flex items-center justify-between rounded-lg border border-neutral-200 dark:border-neutral-800/60 px-3 py-2 text-sm">
+                    <div key={d.id} className="flex items-center justify-between rounded-lg border border-neutral-200 px-3 py-2 text-sm">
                       <div>
-                        <span className="text-neutral-500 dark:text-neutral-400">Due {formatINR(d.original_amount)}</span>
-                        <span className="text-neutral-500 dark:text-neutral-400 text-xs ml-2">since {formatDate(d.due_date)}</span>
+                        <span className="text-neutral-500">Due {formatINR(d.original_amount)}</span>
+                        <span className="text-neutral-500 text-xs ml-2">since {formatDate(d.due_date)}</span>
                       </div>
                       <div className="flex items-center gap-3">
                         <span className="text-xs text-brand-600">Recovered: {formatINR(d.recovered_amount)}</span>
                         <span className={clsx('text-xs font-semibold', d.remaining_amount > 0 ? 'text-red-400' : 'text-brand-600')}>Remaining: {formatINR(d.remaining_amount)}</span>
                         <span className={clsx('rounded px-2 py-0.5 text-[10px] font-bold ring-1 ring-inset',
-                          d.status === 'fully_recovered' ? 'bg-brand-50 dark:bg-brand-600/15 text-brand-600 ring-brand-600/30' :
+                          d.status === 'fully_recovered' ? 'bg-brand-50 text-brand-600 ring-brand-600/30' :
                           d.status === 'partially_recovered' ? 'bg-amber-500/10 text-amber-400 ring-amber-500/30' :
                           'bg-red-500/10 text-red-400 ring-red-500/30'
                         )}>{d.status.replace('_', ' ')}</span>
@@ -519,18 +519,18 @@ export default function Collectors() {
 
             {profileRecoveries.length > 0 && (
               <div>
-                <h4 className="text-sm font-bold text-neutral-700 dark:text-neutral-300 mb-2">Recovery History</h4>
+                <h4 className="text-sm font-bold text-neutral-700 mb-2">Recovery History</h4>
                 <div className="space-y-2 max-h-48 overflow-y-auto">
                   {profileRecoveries.map((r) => (
-                    <div key={r.id} className="flex items-center justify-between rounded-lg border border-neutral-200 dark:border-neutral-800/60 px-3 py-2 text-sm">
+                    <div key={r.id} className="flex items-center justify-between rounded-lg border border-neutral-200 px-3 py-2 text-sm">
                       <div className="flex items-center gap-2">
                         <span className="text-blue-400 font-semibold tabular-nums">{formatINR(r.amount)}</span>
-                        <span className="text-neutral-500 dark:text-neutral-400 text-xs">{formatDate(r.recovery_date)}</span>
+                        <span className="text-neutral-500 text-xs">{formatDate(r.recovery_date)}</span>
                       </div>
                       <span className={clsx('rounded px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset',
-                        r.payment_mode === 'cash' ? 'bg-brand-50 dark:bg-brand-600/15 text-brand-600 ring-brand-600/30' :
+                        r.payment_mode === 'cash' ? 'bg-brand-50 text-brand-600 ring-brand-600/30' :
                         r.payment_mode === 'online' ? 'bg-blue-500/10 text-blue-400 ring-blue-200/60' :
-                        'bg-[var(--card-bg)] text-neutral-500 dark:text-neutral-400 ring-neutral-200 dark:ring-neutral-700/60'
+                        'bg-[var(--card-bg)] text-neutral-500 ring-neutral-200'
                       )}>{r.payment_mode}</span>
                     </div>
                   ))}
@@ -539,7 +539,7 @@ export default function Collectors() {
             )}
 
             {profileDues.length === 0 && profileRecoveries.length === 0 && (
-              <div className="text-center py-6 text-sm text-neutral-500 dark:text-neutral-400">No dues or recovery records for this employee.</div>
+              <div className="text-center py-6 text-sm text-neutral-500">No dues or recovery records for this employee.</div>
             )}
           </div>
         ) : null}
@@ -560,7 +560,7 @@ export default function Collectors() {
         }
       >
         {recoveryDues.length === 0 ? (
-          <div className="text-center py-6 text-sm text-neutral-500 dark:text-neutral-400">This employee has no outstanding dues to recover.</div>
+          <div className="text-center py-6 text-sm text-neutral-500">This employee has no outstanding dues to recover.</div>
         ) : (
           <div className="space-y-4">
             <Select label="Against Due" value={recoveryForm.due_id} onChange={(e) => setRecoveryForm({ ...recoveryForm, due_id: e.target.value })}>
@@ -579,7 +579,7 @@ export default function Collectors() {
             </Select>
             <Input label="Reference Number (optional)" value={recoveryForm.reference_number} onChange={(e) => setRecoveryForm({ ...recoveryForm, reference_number: e.target.value })} placeholder="Transaction ID…" />
             <div>
-              <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">Notes (optional)</label>
+              <label className="block text-sm font-medium text-neutral-700 mb-1.5">Notes (optional)</label>
               <textarea value={recoveryForm.notes} onChange={(e) => setRecoveryForm({ ...recoveryForm, notes: e.target.value })} rows={2} placeholder="Notes…" className="input-base resize-none" />
             </div>
           </div>

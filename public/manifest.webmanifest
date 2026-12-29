@@ -6,8 +6,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0F172A",
-  "theme_color": "#6D28D9",
+  "background_color": "#FFFFFF",
+  "theme_color": "#101D36",
   "shortcuts": [
     {
       "name": "Smart Cash Calculator",

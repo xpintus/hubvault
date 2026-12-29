@@ -1,14 +1,12 @@
 import AppLayout from '@/components/AppLayout';
 import PublicLayout from '@/components/PublicLayout';
 import { FullPageSpinner } from '@/components/ui/primitives';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { ToastProvider } from '@/components/ui/Toast';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { HubProvider } from '@/lib/hubContext';
 import { NotificationProvider } from '@/lib/notifications';
 import { SyncProvider } from '@/lib/offline/SyncContext';
 import { SettingsProvider } from '@/lib/settings';
-import { ThemeProvider } from '@/lib/theme';
 import ForgotPassword from '@/pages/ForgotPassword';
 import GuestDashboard from '@/pages/GuestDashboard';
 import Login from '@/pages/Login';
@@ -137,8 +135,7 @@ export default function App() {
   ].includes(window.location.pathname);
   return (
     <HelmetProvider>
-      <ThemeProvider>
-        <AuthProvider>
+      <AuthProvider>
           <ToastProvider>
             <NotificationProvider>
               <SettingsProvider>
@@ -423,7 +420,6 @@ export default function App() {
             </NotificationProvider>
           </ToastProvider>
         </AuthProvider>
-      </ThemeProvider>
     </HelmetProvider>
   );
 }
@@ -460,36 +456,33 @@ function GuestAppLayout() {
   };
 
   return (
-    <div className="app-shell flex h-dvh max-w-full overflow-hidden" style={{ background: 'var(--page-bg)' }}>
-      {/* Simplified sidebar for guest */}
-      {sidebarOpen && <div className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden animate-fade-in" onClick={() => setSidebarOpen(false)} />}
-      <aside className="fixed lg:sticky top-0 z-40 h-screen w-64 border-r border-neutral-200 dark:border-neutral-800 flex flex-col shrink-0" style={{ background: 'var(--card-bg)' }}>
-        <Link to="/" className="flex items-center gap-2.5 h-16 px-5 border-b border-neutral-200 dark:border-neutral-800 shrink-0 rounded-xl transition active:scale-95" title="Go to homepage">
-          <div className="rounded-xl bg-gradient-to-br from-brand-600 to-brand-400 p-2 text-white shadow-glow shrink-0">
-            <Wallet className="h-5 w-5" />
+    <div className="app-shell flex h-dvh max-w-full overflow-hidden bg-[#F5F7FA]">
+      {sidebarOpen && <div className="fixed inset-0 z-30 bg-[#101D36]/45 lg:hidden animate-fade-in" onClick={() => setSidebarOpen(false)} />}
+      <aside className={`fixed lg:sticky top-0 z-40 h-dvh w-64 bg-[#101D36] text-white border-r border-[#172B4D] flex flex-col shrink-0 transition-transform duration-200 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+        <Link to="/" className="flex items-center gap-2.5 h-16 px-4 border-b border-white/10 shrink-0" title="Go to homepage">
+          <div className="rounded-lg bg-[#315B9A] p-2 text-white shrink-0">
+            <Wallet className="h-4 w-4" />
           </div>
-          <div className="min-w-0">
-            <p className="font-bold text-neutral-900 dark:text-neutral-100 text-sm leading-tight truncate">HubVault</p>
-            <p className="text-[11px] text-neutral-500 leading-tight">Reconciliation Suite</p>
+          <div className="min-w-0 leading-tight">
+            <p className="font-bold text-white text-sm truncate">HubVault</p>
+            <p className="text-[10px] text-white/55">Reconciliation Suite</p>
           </div>
         </Link>
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-          <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Menu</p>
-          <Link to="/dashboard" onClick={() => setSidebarOpen(false)} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium relative ${location.pathname === '/dashboard' ? 'bg-brand-50 dark:bg-brand-600/15 text-brand-600' : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800'}`}>
-            {location.pathname === '/dashboard' && <span className="absolute left-0 w-1 h-6 rounded-r-full bg-brand-600 shadow-glow" />}
-            <LayoutDashboard className="h-[18px] w-[18px] text-brand-600" />
+          <p className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-white/40">Menu</p>
+          <Link to="/dashboard" onClick={() => setSidebarOpen(false)} className={`flex items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${location.pathname === '/dashboard' ? 'bg-[#172B4D] text-white ring-1 ring-inset ring-white/10' : 'text-white/70 hover:bg-white/5 hover:text-white'}`}>
+            <LayoutDashboard className="h-4 w-4" />
             <span>Dashboard</span>
           </Link>
-          <Link to="/khatabook" onClick={() => setSidebarOpen(false)} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium relative ${isKhataBookRoute ? 'bg-brand-50 dark:bg-brand-600/15 text-brand-600' : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800'}`}>
-            {isKhataBookRoute && <span className="absolute left-0 w-1 h-6 rounded-r-full bg-brand-600 shadow-glow" />}
-            <BookOpen className="h-[18px] w-[18px]" />
+          <Link to="/khatabook" onClick={() => setSidebarOpen(false)} className={`flex items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${isKhataBookRoute ? 'bg-[#172B4D] text-white ring-1 ring-inset ring-white/10' : 'text-white/70 hover:bg-white/5 hover:text-white'}`}>
+            <BookOpen className="h-4 w-4" />
             <span>KhataBook</span>
           </Link>
-          <a href="/tools/cash-calculator" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800">
-            <Banknote className="h-[18px] w-[18px]" />
+          <a href="/tools/cash-calculator" className="flex items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] font-medium text-white/70 hover:bg-white/5 hover:text-white transition-colors">
+            <Banknote className="h-4 w-4" />
             <span>Cash Calculator</span>
           </a>
-          <p className="px-3 pt-4 pb-2 text-[10px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Locked Features</p>
+          <p className="px-2.5 pt-4 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-white/40">Hub Features</p>
           {[
             { label: 'Reports', icon: FileBarChart },
             { label: 'Hub Management', icon: Building2 },
@@ -499,66 +492,57 @@ function GuestAppLayout() {
             { label: 'Recovery', icon: RotateCcw },
             { label: 'Users & Access', icon: UserCog },
           ].map((item) => (
-            <div key={item.label} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-600 dark:text-neutral-400 cursor-not-allowed">
-              <item.icon className="h-[18px] w-[18px] text-neutral-700 dark:text-neutral-300" />
+            <div key={item.label} className="flex items-center gap-3 rounded-lg px-2.5 py-2 text-[13px] font-medium text-white/35 cursor-not-allowed">
+              <item.icon className="h-4 w-4" />
               <span>{item.label}</span>
-              <Lock className="h-3.5 w-3.5 text-neutral-700 dark:text-neutral-300 ml-auto" />
+              <Lock className="h-3.5 w-3.5 ml-auto" />
             </div>
           ))}
         </nav>
-        <div className="border-t border-neutral-200 dark:border-neutral-800 p-3 shrink-0" style={{ background: 'var(--card-bg)' }}>
-          <div className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-neutral-100/60 dark:hover:bg-neutral-800/60 transition">
-            <div className="h-9 w-9 rounded-full bg-gradient-to-br from-brand-600 to-brand-400 text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-glow">
+        <div className="border-t border-white/10 p-3 shrink-0">
+          <div className="flex items-center gap-2.5 rounded-lg bg-[#172B4D]/70 px-2.5 py-2">
+            <div className="h-8 w-8 rounded-full bg-[#315B9A] text-white flex items-center justify-center font-semibold text-xs shrink-0">
               {profile.name.charAt(0).toUpperCase()}
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-neutral-800 dark:text-neutral-200 truncate">{profile.name}</p>
-              <p className="text-[11px] text-neutral-500 truncate font-medium">Guest User</p>
+            <div className="min-w-0 flex-1 leading-tight">
+              <p className="text-xs font-semibold text-white truncate">{profile.name}</p>
+              <p className="text-[11px] text-white/55 truncate">Free Workspace</p>
             </div>
-            <button onClick={handleSignOut} title="Sign out" className="text-neutral-500 hover:text-red-500 p-2 rounded-lg hover:bg-red-500/10 transition active:scale-90">
-              <LogOut className="h-[18px] w-[18px]" />
+            <button onClick={handleSignOut} title="Sign out" aria-label="Sign out" className="text-white/60 hover:text-white p-1.5 rounded-md hover:bg-white/10">
+              <LogOut className="h-4 w-4" />
             </button>
           </div>
         </div>
       </aside>
       <div className="app-frame flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-neutral-200 px-4 backdrop-blur-xl dark:border-neutral-800 lg:px-6" style={{ background: 'color-mix(in srgb, var(--page-bg) 90%, transparent)' }}>
+        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[#E5EAF1] bg-white px-4 lg:px-6">
           <div className="flex items-center gap-3 min-w-0">
-            <button onClick={() => setSidebarOpen(true)} className="lg:hidden text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 p-2 -ml-2 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-800 transition active:scale-95">
+            <button onClick={() => setSidebarOpen(true)} aria-label="Open navigation" className="lg:hidden text-[#64748B] hover:text-[#101D36] p-2 -ml-2 rounded-lg hover:bg-[#F5F7FA]">
               <Menu className="h-5 w-5" />
             </button>
-            <div className="min-w-0">
-              <h1 className="text-base lg:text-lg font-bold text-neutral-900 dark:text-neutral-100 truncate tracking-tight">{isKhataBookRoute ? 'KhataBook' : 'Dashboard'}</h1>
-              <p className="hidden sm:flex items-center gap-1.5 text-xs text-neutral-500 font-medium">
+            <div className="min-w-0 leading-tight">
+              <h1 className="text-base lg:text-lg font-semibold text-[#101D36] truncate tracking-tight">{isKhataBookRoute ? 'KhataBook' : 'Dashboard'}</h1>
+              <p className="hidden sm:flex items-center gap-1.5 text-[11px] text-[#64748B]">
                 <Calendar className="h-3 w-3" />
                 {formatDateLong(new Date())}
               </p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2 rounded-xl bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 px-3 py-2">
-              <Building2 className="h-4 w-4 text-brand-600" />
-              <div className="text-left">
-                <p className="text-[10px] text-brand-600/80 leading-none uppercase tracking-wider font-bold">Hub / Branch</p>
-                <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 leading-tight mt-0.5">Mumbai Central</p>
-              </div>
-            </div>
-            <ThemeToggle />
-            <div className="flex items-center gap-2 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-800 px-2 py-1.5 transition">
-              <div className="h-9 w-9 rounded-full bg-gradient-to-br from-brand-600 to-brand-400 text-white flex items-center justify-center font-bold text-sm shadow-glow">
+            <div className="flex items-center gap-2 px-2 py-1">
+              <div className="h-8 w-8 rounded-full bg-[#101D36] text-white flex items-center justify-center font-semibold text-xs">
                 {profile.name.charAt(0).toUpperCase()}
               </div>
-              <div className="hidden md:block text-left">
-                <p className="text-sm font-semibold text-neutral-800 dark:text-neutral-200 leading-tight max-w-[140px] truncate">{profile.name}</p>
-                <p className="text-xs text-neutral-500 leading-tight">Guest User</p>
+              <div className="hidden md:block text-left leading-tight">
+                <p className="text-xs font-semibold text-[#172033] max-w-[140px] truncate">{profile.name}</p>
+                <p className="text-[11px] text-[#64748B]">Free Workspace</p>
               </div>
             </div>
           </div>
         </header>
-        <main className="app-content min-h-0 min-w-0 max-w-full overflow-x-hidden overflow-y-auto p-3 sm:p-4 lg:p-6">
-          <div className="max-w-7xl mx-auto">
-            {isKhataBookRoute?<Outlet/>:<GuestDashboard />}
-
+        <main className="app-content min-h-0 min-w-0 max-w-full overflow-x-hidden overflow-y-auto p-3 sm:p-5 lg:p-6">
+          <div className="max-w-[1440px] mx-auto">
+            {isKhataBookRoute ? <Outlet /> : <GuestDashboard />}
           </div>
         </main>
       </div>

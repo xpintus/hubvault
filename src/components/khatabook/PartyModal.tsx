@@ -89,17 +89,17 @@ export default function PartyModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
       <div
-        className="w-full max-w-xl rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-xl rounded-2xl border border-neutral-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         style={{ background: 'var(--card-bg)' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-brand-50 dark:bg-brand-600/10 text-brand-600 dark:text-brand-400">
+            <div className="p-2 rounded-xl bg-brand-50 text-brand-600">
               <Users className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 leading-tight">
+              <h2 className="text-base font-bold text-neutral-900 leading-tight">
                 {editingParty ? 'Edit Party Master' : 'Create New Party'}
               </h2>
               <p className="text-xs text-neutral-500">Party details for KhataBook ledger</p>
@@ -107,7 +107,7 @@ export default function PartyModal({
           </div>
           <button
             onClick={onClose}
-            className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+            className="text-neutral-400 hover:text-neutral-700 p-1.5 rounded-lg hover:bg-neutral-100 transition"
           >
             <X className="h-5 w-5" />
           </button>
@@ -181,7 +181,7 @@ export default function PartyModal({
             onChange={(e) => setNotes(e.target.value)}
           />
 
-          <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-end gap-3 shrink-0">
+          <div className="pt-4 border-t border-neutral-200 flex items-center justify-end gap-3 shrink-0">
             <Button type="button" variant="outline" onClick={onClose} disabled={loading}>
               Cancel
             </Button>

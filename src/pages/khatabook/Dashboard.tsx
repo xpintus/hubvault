@@ -126,7 +126,7 @@ export default function Dashboard() {
       {/* Header Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">Summary Dashboard</h2>
+          <h2 className="text-lg font-bold text-neutral-900">Summary Dashboard</h2>
           <p className="text-xs text-neutral-500">Real-time overview of party ledgers and balances</p>
         </div>
         <div className="flex items-center gap-2.5">
@@ -167,7 +167,7 @@ export default function Dashboard() {
               <span className="text-xs font-bold uppercase tracking-wider">Total Parties</span>
               <Users className="h-4 w-4 text-brand-600" />
             </div>
-            <p className="text-xl font-bold text-neutral-900 dark:text-neutral-100 mt-2">{summary.total_parties}</p>
+            <p className="text-xl font-bold text-neutral-900 mt-2">{summary.total_parties}</p>
             <p className="text-[11px] text-neutral-500 mt-1 flex items-center gap-1">
               Active ledger accounts <ChevronRight className="h-3 w-3" />
             </p>
@@ -182,7 +182,7 @@ export default function Dashboard() {
               <span className="text-xs font-bold uppercase tracking-wider">Total Received</span>
               <ArrowDownLeft className="h-4 w-4 text-emerald-500" />
             </div>
-            <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-2">{formatINRNumber(summary.total_received)}</p>
+            <p className="text-xl font-bold text-emerald-600 mt-2">{formatINRNumber(summary.total_received)}</p>
             <p className="text-[11px] text-neutral-500 mt-1">From all parties</p>
           </Card>
 
@@ -195,7 +195,7 @@ export default function Dashboard() {
               <span className="text-xs font-bold uppercase tracking-wider">Cash Paid</span>
               <Wallet className="h-4 w-4 text-amber-500" />
             </div>
-            <p className="text-xl font-bold text-amber-600 dark:text-amber-400 mt-2">{formatINRNumber(summary.total_cash_paid)}</p>
+            <p className="text-xl font-bold text-amber-600 mt-2">{formatINRNumber(summary.total_cash_paid)}</p>
             <p className="text-[11px] text-neutral-500 mt-1">Physical cash payments</p>
           </Card>
 
@@ -208,7 +208,7 @@ export default function Dashboard() {
               <span className="text-xs font-bold uppercase tracking-wider">Online Paid</span>
               <CreditCard className="h-4 w-4 text-blue-500" />
             </div>
-            <p className="text-xl font-bold text-blue-600 dark:text-blue-400 mt-2">{formatINRNumber(summary.total_online_paid)}</p>
+            <p className="text-xl font-bold text-blue-600 mt-2">{formatINRNumber(summary.total_online_paid)}</p>
             <p className="text-[11px] text-neutral-500 mt-1">UPI / Bank payments</p>
           </Card>
 
@@ -221,7 +221,7 @@ export default function Dashboard() {
               <span className="text-xs font-bold uppercase tracking-wider">Total Paid</span>
               <DollarSign className="h-4 w-4 text-indigo-500" />
             </div>
-            <p className="text-xl font-bold text-indigo-600 dark:text-indigo-400 mt-2">{formatINRNumber(summary.total_paid)}</p>
+            <p className="text-xl font-bold text-indigo-600 mt-2">{formatINRNumber(summary.total_paid)}</p>
             <p className="text-[11px] text-neutral-500 mt-1">Cash + Online total</p>
           </Card>
 
@@ -234,7 +234,7 @@ export default function Dashboard() {
               <span className="text-xs font-bold uppercase tracking-wider">Current Pending</span>
               <Clock className="h-4 w-4 text-red-500" />
             </div>
-            <p className="text-xl font-bold text-red-600 dark:text-red-400 mt-2">{formatINRNumber(summary.current_pending)}</p>
+            <p className="text-xl font-bold text-red-600 mt-2">{formatINRNumber(summary.current_pending)}</p>
             <p className="text-[11px] text-neutral-500 mt-1">Pending dues to pay</p>
           </Card>
 
@@ -247,7 +247,7 @@ export default function Dashboard() {
               <span className="text-xs font-bold uppercase tracking-wider">Current Excess</span>
               <ArrowUpRight className="h-4 w-4 text-blue-600" />
             </div>
-            <p className="text-xl font-bold text-blue-600 dark:text-blue-400 mt-2">{formatINRNumber(summary.current_excess)}</p>
+            <p className="text-xl font-bold text-blue-600 mt-2">{formatINRNumber(summary.current_excess)}</p>
             <p className="text-[11px] text-neutral-500 mt-1">Excess paid to receive</p>
           </Card>
 
@@ -260,7 +260,7 @@ export default function Dashboard() {
               <span className="text-xs font-bold uppercase tracking-wider">Settled Parties</span>
               <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             </div>
-            <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-2">{summary.settled_parties}</p>
+            <p className="text-xl font-bold text-emerald-600 mt-2">{summary.settled_parties}</p>
             <p className="text-[11px] text-neutral-500 mt-1">Zero balance accounts</p>
           </Card>
 
@@ -273,16 +273,16 @@ export default function Dashboard() {
               <span className="text-xs font-bold uppercase tracking-wider">Today's Txns</span>
               <Calendar className="h-4 w-4 text-purple-500" />
             </div>
-            <p className="text-xl font-bold text-purple-600 dark:text-purple-400 mt-2">{summary.today_transactions_count}</p>
+            <p className="text-xl font-bold text-purple-600 mt-2">{summary.today_transactions_count}</p>
             <p className="text-[11px] text-neutral-500 mt-1">Recorded today</p>
           </Card>
         </div>
       )}
 
       {/* Party Dashboard Grid Header */}
-      <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pt-4 border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">Party Accounts</h3>
+          <h3 className="text-base font-bold text-neutral-900">Party Accounts</h3>
           <p className="text-xs text-neutral-500">Individual ledger status cards</p>
         </div>
 
@@ -298,15 +298,15 @@ export default function Dashboard() {
             />
           </div>
 
-          <div className="flex items-center rounded-xl bg-neutral-100 dark:bg-neutral-800 p-1 border border-neutral-200 dark:border-neutral-700 text-xs">
+          <div className="flex items-center rounded-xl bg-neutral-100 p-1 border border-neutral-200 text-xs">
             {(['all', 'pending', 'excess', 'settled'] as const).map((st) => (
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1 rounded-lg font-semibold capitalize transition ${
                   statusFilter === st
-                    ? 'bg-white dark:bg-neutral-900 text-brand-600 dark:text-brand-400 shadow-soft'
-                    : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
+                    ? 'bg-white text-brand-600 shadow-soft'
+                    : 'text-neutral-500 hover:text-neutral-800'
                 }`}
               >
                 {st}
@@ -342,12 +342,12 @@ export default function Dashboard() {
             return (
               <Card
                 key={p.id}
-                className="p-5 flex flex-col justify-between space-y-4 hover:shadow-soft-lg transition border border-neutral-200 dark:border-neutral-800"
+                className="p-5 flex flex-col justify-between space-y-4 hover:shadow-soft-lg transition border border-neutral-200"
               >
                 {/* Header */}
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h4 className="text-base font-bold text-neutral-900 dark:text-neutral-100 leading-tight">
+                    <h4 className="text-base font-bold text-neutral-900 leading-tight">
                       {p.name}
                     </h4>
                     {p.company_name && (
@@ -369,28 +369,28 @@ export default function Dashboard() {
                 </div>
 
                 {/* Amount Totals */}
-                <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200/60 dark:border-neutral-800/60 text-xs">
+                <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-neutral-50 border border-neutral-200/60 text-xs">
                   <div>
                     <span className="text-[10px] text-neutral-400 font-semibold uppercase">Total Received</span>
-                    <p className="font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
+                    <p className="font-semibold text-emerald-600 mt-0.5">
                       {formatINRNumber(card.total_received)}
                     </p>
                   </div>
                   <div>
                     <span className="text-[10px] text-neutral-400 font-semibold uppercase">Total Paid</span>
-                    <p className="font-semibold text-brand-600 dark:text-brand-400 mt-0.5">
+                    <p className="font-semibold text-brand-600 mt-0.5">
                       {formatINRNumber(card.total_paid)}
                     </p>
                   </div>
                   <div>
                     <span className="text-[10px] text-neutral-400 font-semibold uppercase">Cash Paid</span>
-                    <p className="font-medium text-neutral-700 dark:text-neutral-300 mt-0.5">
+                    <p className="font-medium text-neutral-700 mt-0.5">
                       {formatINRNumber(card.cash_paid)}
                     </p>
                   </div>
                   <div>
                     <span className="text-[10px] text-neutral-400 font-semibold uppercase">Online Paid</span>
-                    <p className="font-medium text-neutral-700 dark:text-neutral-300 mt-0.5">
+                    <p className="font-medium text-neutral-700 mt-0.5">
                       {formatINRNumber(card.online_paid)}
                     </p>
                   </div>
@@ -400,10 +400,10 @@ export default function Dashboard() {
                 <div
                   className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition ${
                     card.status === 'pending'
-                      ? 'bg-red-50/60 dark:bg-red-500/10 border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400'
+                      ? 'bg-red-50/60 border-red-200 text-red-700'
                       : card.status === 'excess'
-                      ? 'bg-blue-50/60 dark:bg-blue-500/10 border-blue-200 dark:border-blue-500/20 text-blue-700 dark:text-blue-400'
-                      : 'bg-emerald-50/60 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-400'
+                      ? 'bg-blue-50/60 border-blue-200 text-blue-700'
+                      : 'bg-emerald-50/60 border-emerald-200 text-emerald-700'
                   }`}
                   onClick={() => openAdjustmentDetail(p, card.status === 'pending' ? 'pending' : card.status === 'excess' ? 'excess' : 'all')}
                 >
@@ -415,7 +415,7 @@ export default function Dashboard() {
                 </div>
 
                 {/* Footer Actions */}
-                <div className="pt-2 flex items-center justify-between text-xs border-t border-neutral-100 dark:border-neutral-800">
+                <div className="pt-2 flex items-center justify-between text-xs border-t border-neutral-100">
                   <span className="text-neutral-400">
                     {card.last_transaction_date ? `Last: ${card.last_transaction_date}` : 'No transactions'}
                   </span>

@@ -109,17 +109,17 @@ export default function TransactionModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
       <div
-        className="w-full max-w-xl rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-xl rounded-2xl border border-neutral-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         style={{ background: 'var(--card-bg)' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-brand-50 dark:bg-brand-600/10 text-brand-600 dark:text-brand-400">
+            <div className="p-2 rounded-xl bg-brand-50 text-brand-600">
               <Receipt className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 leading-tight">
+              <h2 className="text-base font-bold text-neutral-900 leading-tight">
                 {editingTx ? 'Edit Transaction' : 'Record Transaction Entry'}
               </h2>
               <p className="text-xs text-neutral-500">KhataBook Party Ledger Transaction</p>
@@ -127,7 +127,7 @@ export default function TransactionModal({
           </div>
           <button
             onClick={onClose}
-            className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 p-1.5 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+            className="text-neutral-400 hover:text-neutral-700 p-1.5 rounded-lg hover:bg-neutral-100 transition"
           >
             <X className="h-5 w-5" />
           </button>
@@ -159,7 +159,7 @@ export default function TransactionModal({
             />
           </div>
 
-          <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 space-y-3">
+          <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">Amount Details</p>
 
             <Input
@@ -195,22 +195,22 @@ export default function TransactionModal({
           </div>
 
           {/* Auto calculation summary badge */}
-          <div className="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-brand-50/50 dark:bg-brand-600/10 border border-brand-200/50 dark:border-brand-600/20">
+          <div className="grid grid-cols-3 gap-3 p-3.5 rounded-xl bg-brand-50/50 border border-brand-200/50">
             <div>
               <p className="text-[10px] uppercase font-bold text-neutral-500">Received</p>
-              <p className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
+              <p className="text-sm font-semibold text-emerald-600 mt-0.5">
                 {formatINRNumber(numReceived)}
               </p>
             </div>
             <div>
               <p className="text-[10px] uppercase font-bold text-neutral-500">Total Paid</p>
-              <p className="text-sm font-semibold text-brand-600 dark:text-brand-400 mt-0.5">
+              <p className="text-sm font-semibold text-brand-600 mt-0.5">
                 {formatINRNumber(totalPaid)}
               </p>
             </div>
             <div>
               <p className="text-[10px] uppercase font-bold text-neutral-500">Difference</p>
-              <p className={`text-sm font-bold mt-0.5 ${netDifference >= 0 ? 'text-red-600 dark:text-red-400' : 'text-blue-600 dark:text-blue-400'}`}>
+              <p className={`text-sm font-bold mt-0.5 ${netDifference >= 0 ? 'text-red-600' : 'text-blue-600'}`}>
                 {formatINRNumber(netDifference)}
               </p>
             </div>
@@ -239,7 +239,7 @@ export default function TransactionModal({
             onChange={(e) => setRemarks(e.target.value)}
           />
 
-          <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-end gap-3 shrink-0">
+          <div className="pt-4 border-t border-neutral-200 flex items-center justify-end gap-3 shrink-0">
             <Button type="button" variant="outline" onClick={onClose} disabled={loading}>
               Cancel
             </Button>

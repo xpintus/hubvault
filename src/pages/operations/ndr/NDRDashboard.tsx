@@ -253,20 +253,20 @@ export default function NDRDashboard() {
 
   return (
     <div className="space-y-5">
-      <section className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white px-5 py-5 shadow-[0_20px_60px_-46px_rgba(15,23,42,.65)] dark:border-white/10 dark:bg-slate-900 sm:px-6">
-        <div className="pointer-events-none absolute right-0 top-0 h-full w-72 bg-gradient-to-l from-indigo-50/80 to-transparent dark:from-indigo-500/5" />
+      <section className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-white px-5 py-5 shadow-[0_20px_60px_-46px_rgba(15,23,42,.65)] sm:px-6">
+        <div className="pointer-events-none absolute right-0 top-0 h-full w-72 bg-gradient-to-l from-indigo-50/80 to-transparent" />
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-[10px] font-black uppercase tracking-[.18em] text-indigo-600 dark:text-indigo-300"><span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,.12)]" /> Operations overview</div>
-          <h2 className="text-xl font-black tracking-[-.025em] text-slate-950 dark:text-white sm:text-2xl">Today&apos;s NDR Command Center</h2>
-          <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">Live workload, resolution queues and exception intelligence.</p>
+          <div className="mb-2 flex items-center gap-2 text-[10px] font-black uppercase tracking-[.18em] text-indigo-600"><span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,.12)]" /> Operations overview</div>
+          <h2 className="text-xl font-black tracking-[-.025em] text-slate-950 sm:text-2xl">Today&apos;s NDR Command Center</h2>
+          <p className="mt-1 text-xs font-medium text-slate-500">Live workload, resolution queues and exception intelligence.</p>
         </div>
-        <button onClick={loadData} className="inline-flex min-h-10 w-fit items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-indigo-500/10">
+        <button onClick={loadData} className="inline-flex min-h-10 w-fit items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700">
           <RefreshCw className="h-3.5 w-3.5" /> Refresh data
         </button>
       </div></section>
       {/* Enterprise Data Management Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-slate-950 p-3 text-white shadow-[0_18px_45px_-30px_rgba(15,23,42,.9)] dark:border-white/10 sm:px-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-[#101D36] p-3 text-white shadow-[0_18px_45px_-30px_rgba(15,23,42,.9)] sm:px-4">
         <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
           <span className="grid h-8 w-8 place-items-center rounded-xl bg-white/10"><Archive className="h-4 w-4 text-indigo-300" /></span>
           <span>Data controls</span>
@@ -309,15 +309,15 @@ export default function NDRDashboard() {
               key={card.label}
               onClick={() => navigate(card.route)}
               aria-label={`Open ${card.label}: ${card.value}`}
-              className={`group relative min-h-[138px] w-full cursor-pointer overflow-hidden rounded-2xl border bg-white p-4 text-left shadow-[0_16px_40px_-34px_rgba(15,23,42,.7)] transition-all hover:-translate-y-1 hover:border-indigo-300 hover:shadow-[0_24px_55px_-35px_rgba(79,70,229,.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 active:scale-[.98] dark:bg-slate-900 sm:p-5 ${card.bgColor}`}
+              className={`group relative min-h-[138px] w-full cursor-pointer overflow-hidden rounded-2xl border bg-white p-4 text-left shadow-[0_16px_40px_-34px_rgba(15,23,42,.7)] transition-all hover:-translate-y-1 hover:border-indigo-300 hover:shadow-[0_24px_55px_-35px_rgba(79,70,229,.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 active:scale-[.98] sm:p-5 ${card.bgColor}`}
             >
               <div className="absolute inset-x-0 top-0 h-[3px] bg-current opacity-70" />
               <div className="flex h-full flex-col justify-between gap-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 sm:text-[11px]">
+                <span className="text-[10px] font-black uppercase tracking-[0.12em] text-slate-500 sm:text-[11px]">
                   {card.label}
                 </span>
-                <span className="rounded-xl border border-slate-200/80 bg-slate-50 p-2.5 dark:border-white/10 dark:bg-white/5"><Icon className={`h-5 w-5 ${card.color} transition-transform group-hover:scale-110`} /></span>
+                <span className="rounded-xl border border-slate-200/80 bg-slate-50 p-2.5"><Icon className={`h-5 w-5 ${card.color} transition-transform group-hover:scale-110`} /></span>
               </div>
 
               {card.badge && (
@@ -340,14 +340,14 @@ export default function NDRDashboard() {
       </div>
 
       {/* 11 Reason-Wise KPI Cards */}
-      <div className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_20px_60px_-48px_rgba(15,23,42,.7)] dark:border-white/10 dark:bg-slate-900 sm:p-6">
-        <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-3">
+      <div className="space-y-4 rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_20px_60px_-48px_rgba(15,23,42,.7)] sm:p-6">
+        <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-brand-500/10 text-brand-600">
               <ShieldAlert className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-sm font-black text-slate-950 dark:text-white uppercase tracking-wider">
+              <h2 className="text-sm font-black text-slate-950 uppercase tracking-wider">
                 Exception Intelligence
               </h2>
               <p className="text-xs text-neutral-500">Click any reason card to view filtered NDR shipments.</p>
@@ -364,11 +364,11 @@ export default function NDRDashboard() {
                 key={r.label}
                 onClick={() => navigate(`/operations/ndr/shipments?reason=${encodeURIComponent(r.reason)}`)}
                 aria-label={`Filter by ${r.label}: ${r.count}`}
-                className={`group min-h-[108px] w-full cursor-pointer rounded-2xl border bg-slate-50/70 p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 active:scale-[.98] dark:bg-white/[.035] ${r.bgColor}`}
+                className={`group min-h-[108px] w-full cursor-pointer rounded-2xl border bg-slate-50/70 p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-white hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 active:scale-[.98] ${r.bgColor}`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-neutral-600 dark:text-neutral-400 line-clamp-1">{r.label}</span>
-                  <span className="rounded-lg bg-white/70 p-1.5 shadow-sm dark:bg-neutral-900/50"><Icon className={`h-4 w-4 ${r.color} transition-transform group-hover:scale-110`} /></span>
+                  <span className="text-[11px] font-bold text-neutral-600 line-clamp-1">{r.label}</span>
+                  <span className="rounded-lg bg-white/70 p-1.5 shadow-sm"><Icon className={`h-4 w-4 ${r.color} transition-transform group-hover:scale-110`} /></span>
                 </div>
                 <div className="mt-3 flex items-baseline justify-between">
                   <span className={`font-mono text-2xl font-black ${r.color}`}>{r.count}</span>

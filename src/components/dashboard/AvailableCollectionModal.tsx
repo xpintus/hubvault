@@ -88,10 +88,10 @@ export const AvailableCollectionModal: React.FC<AvailableCollectionModalProps> =
         {/* Top 3 Metric Group Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {/* Normal Collection */}
-          <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 p-3.5 space-y-1">
+          <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-3.5 space-y-1">
             <p className="text-xs font-bold text-neutral-500 uppercase tracking-wide">Normal Collection</p>
-            <p className="text-xl font-extrabold text-neutral-900 dark:text-neutral-100 tabular-nums">{formatINR(metrics.normalTotal)}</p>
-            <div className="text-xs text-neutral-500 pt-1 border-t border-neutral-200 dark:border-neutral-800/80 flex justify-between">
+            <p className="text-xl font-extrabold text-neutral-900 tabular-nums">{formatINR(metrics.normalTotal)}</p>
+            <div className="text-xs text-neutral-500 pt-1 border-t border-neutral-200 flex justify-between">
               <span>Cash: <strong className="text-emerald-600">{formatINR(metrics.normalCash)}</strong></span>
               <span>Online: <strong className="text-blue-500">{formatINR(metrics.normalOnline)}</strong></span>
             </div>
@@ -99,8 +99,8 @@ export const AvailableCollectionModal: React.FC<AvailableCollectionModalProps> =
 
           {/* Dues Recovery */}
           <div className="rounded-xl border border-brand-500/30 bg-brand-500/5 p-3.5 space-y-1">
-            <p className="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wide">Dues Recovery</p>
-            <p className="text-xl font-extrabold text-brand-600 dark:text-brand-400 tabular-nums">{formatINR(metrics.totalRec)}</p>
+            <p className="text-xs font-bold text-brand-600 uppercase tracking-wide">Dues Recovery</p>
+            <p className="text-xl font-extrabold text-brand-600 tabular-nums">{formatINR(metrics.totalRec)}</p>
             <div className="text-xs text-neutral-500 pt-1 border-t border-brand-500/20 flex flex-wrap justify-between gap-1">
               <span>Cash: <strong className="text-emerald-600">{formatINR(metrics.cashRec)}</strong></span>
               <span>Online: <strong className="text-blue-500">{formatINR(metrics.onlineRec)}</strong></span>
@@ -110,8 +110,8 @@ export const AvailableCollectionModal: React.FC<AvailableCollectionModalProps> =
 
           {/* Final Available */}
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3.5 space-y-1">
-            <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wide">Total Available</p>
-            <p className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">{formatINR(metrics.totalAvailableCollection)}</p>
+            <p className="text-xs font-bold text-emerald-600 uppercase tracking-wide">Total Available</p>
+            <p className="text-xl font-extrabold text-emerald-600 tabular-nums">{formatINR(metrics.totalAvailableCollection)}</p>
             <div className="text-xs text-neutral-500 pt-1 border-t border-emerald-500/20 flex justify-between">
               <span>Avail Cash: <strong className="text-emerald-600">{formatINR(metrics.availableCash)}</strong></span>
               <span>Avail Online: <strong className="text-blue-500">{formatINR(metrics.availableOnline)}</strong></span>
@@ -120,12 +120,12 @@ export const AvailableCollectionModal: React.FC<AvailableCollectionModalProps> =
         </div>
 
         {/* Live Formula Banner */}
-        <div className="rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-3 text-xs space-y-1">
-          <p className="font-bold text-neutral-800 dark:text-neutral-200">Reconciliation Formula Display:</p>
-          <p className="text-neutral-600 dark:text-neutral-400">
+        <div className="rounded-xl bg-neutral-100 border border-neutral-200 p-3 text-xs space-y-1">
+          <p className="font-bold text-neutral-800">Reconciliation Formula Display:</p>
+          <p className="text-neutral-600">
             • <strong>Available Cash ({formatINR(metrics.availableCash)})</strong> = Cash Collection ({formatINR(metrics.normalCash)}) + Cash Recovery ({formatINR(metrics.cashRec)})
           </p>
-          <p className="text-neutral-600 dark:text-neutral-400">
+          <p className="text-neutral-600">
             • <strong>Available Online ({formatINR(metrics.availableOnline)})</strong> = Online Collection ({formatINR(metrics.normalOnline)}) + Online Recovery ({formatINR(metrics.onlineRec)})
           </p>
         </div>
@@ -157,7 +157,7 @@ export const AvailableCollectionModal: React.FC<AvailableCollectionModalProps> =
                   'px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors min-h-[36px]',
                   filter === t.id
                     ? 'bg-brand-600 text-white font-bold'
-                    : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200'
+                    : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
                 )}
               >
                 {t.label}
@@ -172,9 +172,9 @@ export const AvailableCollectionModal: React.FC<AvailableCollectionModalProps> =
             <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
               1. Normal Collection Entries ({filteredEntries.length})
             </h3>
-            <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-xl">
+            <div className="overflow-x-auto border border-neutral-200 rounded-xl">
               <table className="w-full text-xs">
-                <thead className="bg-neutral-100 dark:bg-neutral-900 text-neutral-500 uppercase tracking-wider font-semibold">
+                <thead className="bg-neutral-100 text-neutral-500 uppercase tracking-wider font-semibold">
                   <tr>
                     <th className="text-left px-3.5 py-2.5">Employee</th>
                     <th className="text-left px-3.5 py-2.5">Emp ID</th>
@@ -184,10 +184,10 @@ export const AvailableCollectionModal: React.FC<AvailableCollectionModalProps> =
                     <th className="text-left px-3.5 py-2.5">Remarks</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-200 dark:border-neutral-800">
+                <tbody className="divide-y divide-neutral-200">
                   {filteredEntries.map((e) => (
-                    <tr key={e.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-950">
-                      <td className="px-3.5 py-2.5 font-bold text-neutral-900 dark:text-neutral-100">{e.collector?.name ?? '—'}</td>
+                    <tr key={e.id} className="hover:bg-neutral-50">
+                      <td className="px-3.5 py-2.5 font-bold text-neutral-900">{e.collector?.name ?? '—'}</td>
                       <td className="px-3.5 py-2.5 font-mono text-neutral-400">{e.collector?.employee_id ?? '—'}</td>
                       <td className="px-3.5 py-2.5 text-right font-semibold text-emerald-600 tabular-nums">{formatINR(e.cash_amount)}</td>
                       <td className="px-3.5 py-2.5 text-right font-semibold text-blue-500 tabular-nums">{formatINR(e.online_amount)}</td>
@@ -204,12 +204,12 @@ export const AvailableCollectionModal: React.FC<AvailableCollectionModalProps> =
         {/* Section 2: Itemized Dues Recoveries */}
         {filteredRecoveries.length > 0 && (
           <div className="space-y-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-600">
               2. Dues Recoveries Received ({filteredRecoveries.length})
             </h3>
-            <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-xl">
+            <div className="overflow-x-auto border border-neutral-200 rounded-xl">
               <table className="w-full text-xs">
-                <thead className="bg-brand-500/10 text-brand-600 dark:text-brand-400 uppercase tracking-wider font-semibold">
+                <thead className="bg-brand-500/10 text-brand-600 uppercase tracking-wider font-semibold">
                   <tr>
                     <th className="text-left px-3.5 py-2.5">Date</th>
                     <th className="text-left px-3.5 py-2.5">Employee</th>
@@ -220,14 +220,14 @@ export const AvailableCollectionModal: React.FC<AvailableCollectionModalProps> =
                     <th className="text-left px-3.5 py-2.5">Due Source</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-200 dark:border-neutral-800">
+                <tbody className="divide-y divide-neutral-200">
                   {filteredRecoveries.map((r) => {
                     const normMode = normalizeRecoveryMode(r.payment_mode);
                     return (
-                      <tr key={r.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-950">
+                      <tr key={r.id} className="hover:bg-neutral-50">
                         <td className="px-3.5 py-2.5 font-medium tabular-nums">{formatDate(r.recovery_date)}</td>
                         <td className="px-3.5 py-2.5">
-                          <p className="font-bold text-neutral-900 dark:text-neutral-100">{r.collector?.name ?? '—'}</p>
+                          <p className="font-bold text-neutral-900">{r.collector?.name ?? '—'}</p>
                           <p className="text-[10px] text-neutral-400 font-mono">{r.collector?.employee_id ?? '—'}</p>
                         </td>
                         <td className="px-3.5 py-2.5 text-right font-extrabold text-brand-600 tabular-nums">{formatINR(r.amount)}</td>
@@ -243,7 +243,7 @@ export const AvailableCollectionModal: React.FC<AvailableCollectionModalProps> =
                         </td>
                         <td className="px-3.5 py-2.5 font-mono text-[11px] text-neutral-500 max-w-[120px] truncate">{r.reference_number || '—'}</td>
                         <td className="px-3.5 py-2.5 text-neutral-500 italic max-w-[150px] truncate">{r.notes || '—'}</td>
-                        <td className="px-3.5 py-2.5 text-[11px] font-semibold text-neutral-600 dark:text-neutral-400">
+                        <td className="px-3.5 py-2.5 text-[11px] font-semibold text-neutral-600">
                           {r.due?.source === 'manual_old_due' || r.due?.collection_entry_id === null ? 'Manual Old Due' : 'Collection Shortage'}
                         </td>
                       </tr>

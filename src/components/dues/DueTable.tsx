@@ -29,7 +29,7 @@ export const DueTable: React.FC<DueTableProps> = ({
       {/* Desktop Table View */}
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full text-sm">
-          <thead className="bg-neutral-50/90 dark:bg-neutral-950/90 backdrop-blur-xs text-neutral-500 text-[11px] uppercase tracking-wider font-bold border-b border-neutral-200/80 dark:border-neutral-800/80 sticky top-0">
+          <thead className="bg-neutral-50/90 backdrop-blur-xs text-neutral-500 text-[11px] uppercase tracking-wider font-bold border-b border-neutral-200/80 sticky top-0">
             <tr>
               <th className="text-left px-5 py-3.5 font-bold">Due Date</th>
               <th className="text-left px-4 py-3.5 font-bold">Employee</th>
@@ -42,20 +42,20 @@ export const DueTable: React.FC<DueTableProps> = ({
               <th className="text-right px-5 py-3.5 font-bold">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+          <tbody className="divide-y divide-neutral-200">
             {dues.map((d) => {
               const cfg = statusConfig[d.status];
               const isManual = d.source === 'manual_old_due' || d.collection_entry_id === null;
 
               return (
-                <tr key={d.id} className="group hover:bg-neutral-50 dark:hover:bg-neutral-950/70 transition-colors">
-                  <td className="px-5 py-3.5 font-medium tabular-nums text-neutral-700 dark:text-neutral-300">{formatDate(d.due_date)}</td>
+                <tr key={d.id} className="group hover:bg-neutral-50 transition-colors">
+                  <td className="px-5 py-3.5 font-medium tabular-nums text-neutral-700">{formatDate(d.due_date)}</td>
                   <td className="px-4 py-3.5">
                     <div className="flex items-center gap-3">
                       <div className="h-8 w-8 rounded-full bg-gradient-to-br from-brand-600/20 to-brand-600/10 text-brand-600 flex items-center justify-center font-bold text-xs shrink-0">
                         {d.collector?.name?.charAt(0).toUpperCase() ?? '?'}
                       </div>
-                      <span className="font-semibold text-neutral-800 dark:text-neutral-200 truncate">{d.collector?.name ?? '—'}</span>
+                      <span className="font-semibold text-neutral-800 truncate">{d.collector?.name ?? '—'}</span>
                     </div>
                   </td>
                   <td className="px-4 py-3.5 text-neutral-500 font-mono text-xs">{d.collector?.employee_id ?? '—'}</td>
@@ -67,7 +67,7 @@ export const DueTable: React.FC<DueTableProps> = ({
                       {isManual ? 'Manual Old Due' : 'Collection Shortage'}
                     </span>
                   </td>
-                  <td className="px-4 py-3.5 text-right font-bold tabular-nums text-neutral-800 dark:text-neutral-200">{formatINR(d.original_amount)}</td>
+                  <td className="px-4 py-3.5 text-right font-bold tabular-nums text-neutral-800">{formatINR(d.original_amount)}</td>
                   <td className="px-4 py-3.5 text-right font-bold tabular-nums text-emerald-600">{formatINR(d.recovered_amount)}</td>
                   <td className="px-4 py-3.5 text-right font-extrabold tabular-nums text-red-500">{formatINR(d.remaining_amount)}</td>
                   <td className="px-4 py-3.5 text-center">
@@ -101,7 +101,7 @@ export const DueTable: React.FC<DueTableProps> = ({
       </div>
 
       {/* Mobile Card View */}
-      <div className="divide-y divide-neutral-200 dark:divide-neutral-800 md:hidden">
+      <div className="divide-y divide-neutral-200 md:hidden">
         {dues.map((d) => (
           <DueCard
             key={d.id}

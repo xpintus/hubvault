@@ -143,19 +143,19 @@ export const NDRSupervisorModal: React.FC<NDRSupervisorModalProps> = ({ shipment
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="flex h-dvh w-full flex-col overflow-hidden border border-neutral-200 bg-[var(--card-bg)] shadow-2xl dark:border-neutral-800 sm:h-auto sm:max-h-[92dvh] sm:max-w-3xl sm:rounded-2xl">
+      <div className="flex h-dvh w-full flex-col overflow-hidden border border-neutral-200 bg-[var(--card-bg)] shadow-2xl sm:h-auto sm:max-h-[92dvh] sm:max-w-3xl sm:rounded-2xl">
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3 dark:border-neutral-800 sm:px-6 sm:py-4">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3 sm:px-6 sm:py-4">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-600/15 text-rose-600 dark:text-rose-400">
+            <div className="p-2.5 rounded-xl bg-rose-50 text-rose-600">
               <ShieldCheck className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h2 className="truncate text-base font-bold text-neutral-900 dark:text-neutral-100 sm:text-lg">Supervisor Decision</h2>
+              <h2 className="truncate text-base font-bold text-neutral-900 sm:text-lg">Supervisor Decision</h2>
               <div className="mt-1 text-xs text-neutral-500"><AWBCopyButton awb={shipment.awb_number} /></div>
             </div>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close supervisor action" className="shrink-0 rounded-lg p-2 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600 dark:hover:bg-neutral-800 dark:hover:text-neutral-200">
+          <button type="button" onClick={onClose} aria-label="Close supervisor action" className="shrink-0 rounded-lg p-2 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -170,7 +170,7 @@ export const NDRSupervisorModal: React.FC<NDRSupervisorModalProps> = ({ shipment
           )}
 
           {/* Complete shipment and customer details */}
-          <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 text-xs space-y-2">
+          <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 text-xs space-y-2">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Detail label="Customer" value={shipment.consignee_name || '-'} />
               <Detail label="Phone" value={shipment.consignee_phone || (shipment.raw_data?.consignee_phone as string) || (shipment.raw_data?.phone as string) || '-'} mono />
@@ -185,34 +185,34 @@ export const NDRSupervisorModal: React.FC<NDRSupervisorModalProps> = ({ shipment
             </div>
           </div>
 
-          <div className="rounded-xl border border-purple-200 bg-purple-50/60 p-4 dark:border-purple-500/20 dark:bg-purple-500/5">
-            <div className="mb-3 flex items-center gap-2 text-sm font-bold text-purple-700 dark:text-purple-300">
+          <div className="rounded-xl border border-purple-200 bg-purple-50/60 p-4">
+            <div className="mb-3 flex items-center gap-2 text-sm font-bold text-purple-700">
               <PhoneCall className="h-4 w-4" /> Customer Call Details
             </div>
             <div className="space-y-3">
               <div>
                 <label className="mb-1.5 block text-xs font-bold">Call Result *</label>
-                <select value={callerResult} onChange={(e) => { setCallerResult(e.target.value as NDRCallerResult); setSupervisorRemarkIsAuto(true); }} className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-xs font-semibold dark:border-neutral-800 dark:bg-neutral-900">
+                <select value={callerResult} onChange={(e) => { setCallerResult(e.target.value as NDRCallerResult); setSupervisorRemarkIsAuto(true); }} className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-xs font-semibold">
                   {CALLER_RESULTS.map((result) => <option key={result} value={result}>{result}</option>)}
                 </select>
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <label className="text-xs font-bold">Next Follow-up Date
-                  <input type="date" value={nextFollowupDate} onChange={(e) => { setNextFollowupDate(e.target.value); setSupervisorRemarkIsAuto(true); }} className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 font-semibold dark:border-neutral-800 dark:bg-neutral-900" />
+                  <input type="date" value={nextFollowupDate} onChange={(e) => { setNextFollowupDate(e.target.value); setSupervisorRemarkIsAuto(true); }} className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 font-semibold" />
                 </label>
                 <label className="text-xs font-bold">Alternate Number
-                  <input type="tel" value={alternateNumber} onChange={(e) => setAlternateNumber(e.target.value)} placeholder="Alternate phone..." className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 font-semibold dark:border-neutral-800 dark:bg-neutral-900" />
+                  <input type="tel" value={alternateNumber} onChange={(e) => setAlternateNumber(e.target.value)} placeholder="Alternate phone..." className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 font-semibold" />
                 </label>
               </div>
               <label className="block text-xs font-bold">Caller Remark
-                <textarea rows={2} value={callerRemarks} onChange={(e) => setCallerRemarks(e.target.value)} placeholder="Enter customer call details..." className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 font-medium dark:border-neutral-800 dark:bg-neutral-900" />
+                <textarea rows={2} value={callerRemarks} onChange={(e) => setCallerRemarks(e.target.value)} placeholder="Enter customer call details..." className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 font-medium" />
               </label>
             </div>
           </div>
 
           {/* 3 Supervisor Decision Buttons */}
           <div>
-            <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-2">
+            <label className="block text-xs font-bold text-neutral-700 mb-2">
               Supervisor Decision *
             </label>
             <div className="grid grid-cols-1 gap-2 min-[430px]:grid-cols-3">
@@ -222,7 +222,7 @@ export const NDRSupervisorModal: React.FC<NDRSupervisorModalProps> = ({ shipment
                 className={`min-h-12 rounded-xl border p-3 text-xs font-bold transition flex min-[430px]:flex-col items-center justify-center gap-1.5 ${
                   actionTaken === 'Approve Delivery'
                     ? 'bg-emerald-600 text-white border-emerald-600 shadow-md ring-2 ring-emerald-500/30'
-                    : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20'
+                    : 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30 hover:bg-emerald-500/20'
                 }`}
               >
                 <CheckCircle2 className="h-4 w-4" /> Approve Delivery
@@ -234,7 +234,7 @@ export const NDRSupervisorModal: React.FC<NDRSupervisorModalProps> = ({ shipment
                 className={`min-h-12 rounded-xl border p-3 text-xs font-bold transition flex min-[430px]:flex-col items-center justify-center gap-1.5 ${
                   actionTaken === 'Approve Reattempt'
                     ? 'bg-orange-600 text-white border-orange-600 shadow-md ring-2 ring-orange-500/30'
-                    : 'bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/30 hover:bg-orange-500/20'
+                    : 'bg-orange-500/10 text-orange-700 border-orange-500/30 hover:bg-orange-500/20'
                 }`}
               >
                 <Truck className="h-4 w-4" /> Approve Reattempt
@@ -246,7 +246,7 @@ export const NDRSupervisorModal: React.FC<NDRSupervisorModalProps> = ({ shipment
                 className={`min-h-12 rounded-xl border p-3 text-xs font-bold transition flex min-[430px]:flex-col items-center justify-center gap-1.5 ${
                   actionTaken === 'Approve RTO'
                     ? 'bg-red-600 text-white border-red-600 shadow-md ring-2 ring-red-500/30'
-                    : 'bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/30 hover:bg-red-500/20'
+                    : 'bg-red-500/10 text-red-700 border-red-500/30 hover:bg-red-500/20'
                 }`}
               >
                 <RotateCcw className="h-4 w-4" /> Approve RTO
@@ -255,7 +255,7 @@ export const NDRSupervisorModal: React.FC<NDRSupervisorModalProps> = ({ shipment
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 mb-1.5">
+            <label className="block text-xs font-bold text-neutral-700 mb-1.5">
               Supervisor Remark * <span className="text-rose-500">(Mandatory)</span>
             </label>
             <textarea
@@ -263,18 +263,18 @@ export const NDRSupervisorModal: React.FC<NDRSupervisorModalProps> = ({ shipment
               placeholder="Enter mandatory supervisor instructions..."
               value={supervisorRemarks}
               onChange={(e) => { setSupervisorRemarks(e.target.value); setSupervisorRemarkIsAuto(false); }}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-medium"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-xs font-medium"
               required
             />
           </div>
 
           </div>
 
-          <div className="flex shrink-0 items-center justify-end gap-2 border-t border-neutral-200 bg-[var(--card-bg)] px-4 py-3 shadow-[0_-12px_30px_-24px_rgba(15,23,42,.45)] dark:border-neutral-800 sm:gap-3 sm:px-6 sm:py-4">
+          <div className="flex shrink-0 items-center justify-end gap-2 border-t border-neutral-200 bg-[var(--card-bg)] px-4 py-3 shadow-[0_-12px_30px_-24px_rgba(15,23,42,.45)] sm:gap-3 sm:px-6 sm:py-4">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-11 flex-1 rounded-xl px-4 py-2.5 text-xs font-semibold text-neutral-600 transition hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800 sm:flex-none"
+              className="min-h-11 flex-1 rounded-xl px-4 py-2.5 text-xs font-semibold text-neutral-600 transition hover:bg-neutral-100 sm:flex-none"
             >
               Cancel
             </button>
@@ -294,5 +294,5 @@ export const NDRSupervisorModal: React.FC<NDRSupervisorModalProps> = ({ shipment
 };
 
 function Detail({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) {
-  return <div className="min-w-0"><span className="block text-neutral-500">{label}</span><span className={`block break-words font-semibold text-neutral-900 dark:text-neutral-100 ${mono ? 'font-mono' : ''}`}>{value}</span></div>;
+  return <div className="min-w-0"><span className="block text-neutral-500">{label}</span><span className={`block break-words font-semibold text-neutral-900 ${mono ? 'font-mono' : ''}`}>{value}</span></div>;
 }

@@ -33,17 +33,17 @@ const icons = {
 };
 
 const styles = {
-  success: 'border-success-500/30 bg-[var(--card-bg)] text-neutral-800 dark:text-neutral-200',
-  error: 'border-error-500/30 bg-[var(--card-bg)] text-neutral-800 dark:text-neutral-200',
-  warning: 'border-warning-500/30 bg-[var(--card-bg)] text-neutral-800 dark:text-neutral-200',
-  info: 'border-brand-500/30 bg-[var(--card-bg)] text-neutral-800 dark:text-neutral-200',
+  success: 'border-success-500/30 bg-[var(--card-bg)] text-neutral-800',
+  error: 'border-error-500/30 bg-[var(--card-bg)] text-neutral-800',
+  warning: 'border-warning-500/30 bg-[var(--card-bg)] text-neutral-800',
+  info: 'border-brand-500/30 bg-[var(--card-bg)] text-neutral-800',
 };
 
 const iconColors = {
-  success: 'text-success-600 dark:text-success-400 bg-success-500/15',
-  error: 'text-error-600 dark:text-error-400 bg-error-500/15',
-  warning: 'text-warning-600 dark:text-warning-400 bg-warning-500/15',
-  info: 'text-brand-600 dark:text-brand-400 bg-brand-500/15',
+  success: 'text-success-600 bg-success-500/15',
+  error: 'text-error-600 bg-error-500/15',
+  warning: 'text-warning-600 bg-warning-500/15',
+  info: 'text-brand-600 bg-brand-500/15',
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -85,7 +85,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 <Icon className="h-4 w-4" />
               </div>
               <p className="text-sm font-medium flex-1 leading-snug pt-0.5">{t.message}</p>
-              <button onClick={() => remove(t.id)} className="shrink-0 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 transition pt-0.5">
+              <button onClick={() => remove(t.id)} className="shrink-0 text-neutral-400 hover:text-neutral-700 transition pt-0.5">
                 <X className="h-4 w-4" />
               </button>
             </div>

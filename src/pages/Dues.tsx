@@ -841,7 +841,7 @@ export default function Dues() {
       {/* 1. Header & Main Actions */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900">
             Dues & Recovery Management
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-neutral-500">
@@ -855,7 +855,7 @@ export default function Dues() {
               variant="outline"
               icon={<Plus className="h-4 w-4 text-amber-500" />}
               onClick={openAddManualDue}
-              className="min-h-[44px] px-3.5 text-xs sm:text-sm font-semibold border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10"
+              className="min-h-[44px] px-3.5 text-xs sm:text-sm font-semibold border-amber-500/30 text-amber-600 hover:bg-amber-500/10"
             >
               + Add Old Due
             </Button>
@@ -898,7 +898,7 @@ export default function Dues() {
             <p className="text-xs text-neutral-500 truncate">Total Dues Issued</p>
             <TrendingDown className="h-4 w-4 text-amber-500 shrink-0" />
           </div>
-          <p className="mt-2 text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-100 tabular-nums truncate">
+          <p className="mt-2 text-xl sm:text-2xl font-bold text-neutral-900 tabular-nums truncate">
             {formatINR(stats.totalDuesIssued)}
           </p>
           <p className="mt-1 text-xs text-neutral-400">{stats.manualDuesCount} manual old dues</p>
@@ -909,7 +909,7 @@ export default function Dues() {
             <p className="text-xs text-neutral-500 truncate">Recovered This Month</p>
             <CheckCircle2 className="h-4 w-4 text-brand-600 shrink-0" />
           </div>
-          <p className="mt-2 text-xl sm:text-2xl font-bold text-brand-600 dark:text-brand-400 tabular-nums truncate">
+          <p className="mt-2 text-xl sm:text-2xl font-bold text-brand-600 tabular-nums truncate">
             {formatINR(stats.recoveredThisMonth)}
           </p>
           <p className="mt-1 text-xs text-neutral-400">Total recoveries month-to-date</p>
@@ -920,7 +920,7 @@ export default function Dues() {
             <p className="text-xs text-neutral-500 truncate">Active Due Records</p>
             <Clock className="h-4 w-4 text-blue-500 shrink-0" />
           </div>
-          <p className="mt-2 text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-100 tabular-nums truncate">
+          <p className="mt-2 text-xl sm:text-2xl font-bold text-neutral-900 tabular-nums truncate">
             {dues.filter(d => d.status !== 'cancelled').length}
           </p>
           <p className="mt-1 text-xs text-neutral-400">Shortages + Old Dues</p>
@@ -965,7 +965,7 @@ export default function Dues() {
         </div>
 
         {/* Quick Filter Pills */}
-        <div className="flex items-center gap-2 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+        <div className="flex items-center gap-2 pt-2 border-t border-neutral-200">
           <span className="text-xs font-semibold text-neutral-500">Quick Filters:</span>
           <button
             onClick={() => setSourceFilter(sourceFilter === 'manual_old_due' ? 'all' : 'manual_old_due')}
@@ -973,7 +973,7 @@ export default function Dues() {
               'px-3 py-1 rounded-full text-xs font-bold transition-colors min-h-[32px] flex items-center gap-1',
               sourceFilter === 'manual_old_due'
                 ? 'bg-amber-500 text-neutral-950 font-extrabold'
-                : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200'
+                : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
             )}
           >
             <Tag className="h-3 w-3" /> Old Dues Only
@@ -984,7 +984,7 @@ export default function Dues() {
               'px-3 py-1 rounded-full text-xs font-bold transition-colors min-h-[32px] flex items-center gap-1',
               statusFilter === 'outstanding'
                 ? 'bg-red-500 text-white font-extrabold'
-                : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200'
+                : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'
             )}
           >
             <AlertCircle className="h-3 w-3" /> Outstanding Only
@@ -995,7 +995,7 @@ export default function Dues() {
       {/* 4. SECTION 4: Derived Employee Summary (Always Visible) */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+          <h2 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
             <UsersIcon className="h-4 w-4 text-brand-600" />
             Employee Dues Summary ({employeeSummaryRows.length} Employees)
           </h2>
@@ -1014,7 +1014,7 @@ export default function Dues() {
             <Card className="hidden md:block overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="bg-neutral-50 dark:bg-neutral-950/80 text-neutral-500 text-xs uppercase tracking-wide">
+                  <thead className="bg-neutral-50 text-neutral-500 text-xs uppercase tracking-wide">
                     <tr>
                       <th className="text-left px-5 py-3 font-semibold">Employee</th>
                       <th className="text-right px-4 py-3 font-semibold">Entries</th>
@@ -1027,22 +1027,22 @@ export default function Dues() {
                       <th className="text-right px-5 py-3 font-semibold">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                  <tbody className="divide-y divide-neutral-200">
                     {employeeSummaryRows.map((emp) => (
-                      <tr key={emp.collectorId} className="group hover:bg-neutral-50 dark:hover:bg-neutral-950/70 transition-colors">
+                      <tr key={emp.collectorId} className="group hover:bg-neutral-50 transition-colors">
                         <td className="px-5 py-3.5">
-                          <p className="font-bold text-neutral-900 dark:text-neutral-100">{emp.collectorName}</p>
+                          <p className="font-bold text-neutral-900">{emp.collectorName}</p>
                           <p className="text-xs text-neutral-400 font-mono">{emp.employeeId} · {emp.phone}</p>
                         </td>
                         <td className="px-4 py-3.5 text-right font-medium tabular-nums">{emp.dueEntryCount}</td>
-                        <td className="px-4 py-3.5 text-right font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">{formatINR(emp.totalOriginalDue)}</td>
+                        <td className="px-4 py-3.5 text-right font-bold text-neutral-900 tabular-nums">{formatINR(emp.totalOriginalDue)}</td>
                         <td className="px-4 py-3.5 text-right font-medium text-emerald-600 tabular-nums">{formatINR(emp.totalRecovered)}</td>
                         <td className={clsx('px-4 py-3.5 text-right font-bold tabular-nums', emp.currentOutstanding > 0 ? 'text-red-500' : 'text-neutral-400')}>
                           {formatINR(emp.currentOutstanding)}
                         </td>
                         <td className="px-4 py-3.5 text-center">
                           <div className="inline-flex items-center gap-1">
-                            <div className="w-12 bg-neutral-200 dark:bg-neutral-800 rounded-full h-1.5 overflow-hidden">
+                            <div className="w-12 bg-neutral-200 rounded-full h-1.5 overflow-hidden">
                               <div className="bg-brand-600 h-1.5 rounded-full" style={{ width: `${Math.min(100, emp.recoveryPercentage)}%` }} />
                             </div>
                             <span className="text-xs font-bold tabular-nums">{emp.recoveryPercentage}%</span>
@@ -1090,11 +1090,11 @@ export default function Dues() {
             {/* Mobile View: Cards (Strictly visible on screens < 768px / md:hidden) */}
             <div className="grid grid-cols-1 gap-3 md:hidden w-full max-w-full">
               {employeeSummaryRows.map((emp) => (
-                <Card key={emp.collectorId} className="p-4 space-y-3 border border-neutral-200 dark:border-neutral-800 w-full min-w-0 shadow-sm">
+                <Card key={emp.collectorId} className="p-4 space-y-3 border border-neutral-200 w-full min-w-0 shadow-sm">
                   {/* Card Header */}
-                  <div className="flex items-start justify-between gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-2.5">
+                  <div className="flex items-start justify-between gap-2 border-b border-neutral-200 pb-2.5">
                     <div className="min-w-0">
-                      <p className="font-bold text-base text-neutral-900 dark:text-neutral-100 truncate">{emp.collectorName}</p>
+                      <p className="font-bold text-base text-neutral-900 truncate">{emp.collectorName}</p>
                       <p className="text-xs text-neutral-400 font-mono mt-0.5">{emp.employeeId}</p>
                       <p className="text-xs text-neutral-500 font-mono mt-0.5">Phone: {emp.phone}</p>
                     </div>
@@ -1109,10 +1109,10 @@ export default function Dues() {
                   </div>
 
                   {/* Summary Metric Grid */}
-                  <div className="grid grid-cols-3 gap-1.5 p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-center text-xs border border-neutral-200/60 dark:border-neutral-800/60">
+                  <div className="grid grid-cols-3 gap-1.5 p-2.5 rounded-lg bg-neutral-50 text-center text-xs border border-neutral-200/60">
                     <div>
                       <p className="text-neutral-500 text-[11px]">Original</p>
-                      <p className="font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">{formatINR(emp.totalOriginalDue)}</p>
+                      <p className="font-bold text-neutral-900 tabular-nums">{formatINR(emp.totalOriginalDue)}</p>
                     </div>
                     <div>
                       <p className="text-emerald-600 text-[11px]">Recovered</p>
@@ -1127,22 +1127,22 @@ export default function Dues() {
                   </div>
 
                   {/* Secondary Details */}
-                  <div className="flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400 px-1">
+                  <div className="flex items-center justify-between text-xs text-neutral-600 px-1">
                     <div>
                       <span>Entries: </span>
-                      <span className="font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">{emp.dueEntryCount}</span>
+                      <span className="font-bold text-neutral-900 tabular-nums">{emp.dueEntryCount}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <span>Recovery: </span>
-                      <div className="w-10 bg-neutral-200 dark:bg-neutral-800 rounded-full h-1.5 overflow-hidden inline-block align-middle">
+                      <div className="w-10 bg-neutral-200 rounded-full h-1.5 overflow-hidden inline-block align-middle">
                         <div className="bg-brand-600 h-1.5 rounded-full" style={{ width: `${Math.min(100, emp.recoveryPercentage)}%` }} />
                       </div>
-                      <span className="font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">{emp.recoveryPercentage}%</span>
+                      <span className="font-bold text-neutral-900 tabular-nums">{emp.recoveryPercentage}%</span>
                     </div>
                   </div>
 
                   {/* Bottom Actions */}
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-neutral-200">
                     <Button size="sm" variant="outline" onClick={() => setSearch(emp.employeeId)} className="min-h-[44px] text-xs font-semibold px-3 flex-1 sm:flex-initial">
                       View Dues
                     </Button>
@@ -1185,10 +1185,10 @@ export default function Dues() {
               setIsIndividualDuesExpanded(prev => !prev);
             }
           }}
-          className="flex items-center justify-between p-4 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-200/70 dark:hover:bg-neutral-800/80 cursor-pointer select-none transition-colors"
+          className="flex items-center justify-between p-4 rounded-xl bg-neutral-100 border border-neutral-200 hover:bg-neutral-200/70 cursor-pointer select-none transition-colors"
         >
           <div>
-            <h2 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+            <h2 className="text-sm sm:text-base font-bold text-neutral-900 flex items-center gap-2">
               Individual Dues Records ({filtered.length} Records)
             </h2>
             <p className="text-xs text-neutral-500 mt-0.5">{filtered.length} matching dues</p>
@@ -1197,8 +1197,8 @@ export default function Dues() {
             <span className="text-xs font-semibold text-neutral-500 hidden sm:inline">
               {isIndividualDuesExpanded ? 'Collapse' : 'Expand'}
             </span>
-            <div className={clsx('h-8 w-8 rounded-lg bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center transition-transform duration-300', isIndividualDuesExpanded && 'rotate-180')}>
-              <ChevronDown className="h-5 w-5 text-neutral-600 dark:text-neutral-400" />
+            <div className={clsx('h-8 w-8 rounded-lg bg-neutral-200 flex items-center justify-center transition-transform duration-300', isIndividualDuesExpanded && 'rotate-180')}>
+              <ChevronDown className="h-5 w-5 text-neutral-600" />
             </div>
           </div>
         </div>
@@ -1221,11 +1221,11 @@ export default function Dues() {
                     const cfg = statusConfig[d.status] || statusConfig.outstanding;
 
                     return (
-                      <Card key={d.id} className="p-4 space-y-3 border border-neutral-200 dark:border-neutral-800 w-full min-w-0">
+                      <Card key={d.id} className="p-4 space-y-3 border border-neutral-200 w-full min-w-0">
                         {/* Card Header */}
-                        <div className="flex items-start justify-between gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-2.5">
+                        <div className="flex items-start justify-between gap-2 border-b border-neutral-200 pb-2.5">
                           <div className="min-w-0">
-                            <p className="font-bold text-sm text-neutral-900 dark:text-neutral-100 truncate">{d.collector?.name ?? '—'}</p>
+                            <p className="font-bold text-sm text-neutral-900 truncate">{d.collector?.name ?? '—'}</p>
                             <p className="text-xs text-neutral-400 font-mono mt-0.5">{d.collector?.employee_id ?? 'N/A'}</p>
                           </div>
                           <span className={clsx('inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ring-1 shrink-0', cfg.badge)}>
@@ -1237,12 +1237,12 @@ export default function Dues() {
                         <div className="grid grid-cols-2 gap-2 text-xs">
                           <div>
                             <p className="text-neutral-500">Due Date</p>
-                            <p className="font-semibold text-neutral-800 dark:text-neutral-200 tabular-nums">{formatDate(d.due_date)}</p>
+                            <p className="font-semibold text-neutral-800 tabular-nums">{formatDate(d.due_date)}</p>
                           </div>
                           <div>
                             <p className="text-neutral-500">Source</p>
                             {isManual ? (
-                              <span className="inline-flex items-center rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 px-1.5 py-0.5 text-[10px] font-bold ring-1 ring-amber-500/30">
+                              <span className="inline-flex items-center rounded-md bg-amber-500/10 text-amber-600 px-1.5 py-0.5 text-[10px] font-bold ring-1 ring-amber-500/30">
                                 MANUAL OLD DUE
                               </span>
                             ) : (
@@ -1253,17 +1253,17 @@ export default function Dues() {
                           </div>
                           <div className="col-span-2">
                             <p className="text-neutral-500">Reason</p>
-                            <p className="font-medium text-neutral-800 dark:text-neutral-200 truncate">
+                            <p className="font-medium text-neutral-800 truncate">
                               {d.due_reason || (isManual ? 'Old Due' : 'Collection Shortage')}
                             </p>
                           </div>
                         </div>
 
                         {/* Amount Grid */}
-                        <div className="grid grid-cols-3 gap-1.5 p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-center text-xs border border-neutral-200/60 dark:border-neutral-800/60">
+                        <div className="grid grid-cols-3 gap-1.5 p-2.5 rounded-lg bg-neutral-50 text-center text-xs border border-neutral-200/60">
                           <div>
                             <p className="text-neutral-500 text-[11px]">Original</p>
-                            <p className="font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">{formatINR(d.original_amount)}</p>
+                            <p className="font-bold text-neutral-900 tabular-nums">{formatINR(d.original_amount)}</p>
                           </div>
                           <div>
                             <p className="text-emerald-600 text-[11px]">Recovered</p>
@@ -1278,7 +1278,7 @@ export default function Dues() {
                         </div>
 
                         {/* Card Footer Actions (Minimum 44px touch targets) */}
-                        <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                        <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-neutral-200">
                           <Button size="sm" variant="outline" onClick={() => setDetailDue(d)} className="min-h-[44px] text-xs font-semibold px-3 flex-1 sm:flex-initial">
                             View
                           </Button>
@@ -1314,7 +1314,7 @@ export default function Dues() {
                 <Card className="hidden md:block overflow-hidden">
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
-                      <thead className="bg-neutral-50 dark:bg-neutral-950/80 text-neutral-500 text-xs uppercase tracking-wide">
+                      <thead className="bg-neutral-50 text-neutral-500 text-xs uppercase tracking-wide">
                         <tr>
                           <th className="text-left px-5 py-3 font-semibold">Due Date</th>
                           <th className="text-left px-4 py-3 font-semibold">Employee</th>
@@ -1327,23 +1327,23 @@ export default function Dues() {
                           <th className="text-right px-5 py-3 font-semibold">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                      <tbody className="divide-y divide-neutral-200">
                         {filtered.map((d) => {
                           const isManual = d.source === 'manual_old_due';
                           const cfg = statusConfig[d.status] || statusConfig.outstanding;
 
                           return (
-                            <tr key={d.id} className="group hover:bg-neutral-50 dark:hover:bg-neutral-950/70 transition-colors">
-                              <td className="px-5 py-3.5 font-semibold text-neutral-800 dark:text-neutral-200 tabular-nums">
+                            <tr key={d.id} className="group hover:bg-neutral-50 transition-colors">
+                              <td className="px-5 py-3.5 font-semibold text-neutral-800 tabular-nums">
                                 {formatDate(d.due_date)}
                               </td>
                               <td className="px-4 py-3.5">
-                                <p className="font-bold text-neutral-900 dark:text-neutral-100">{d.collector?.name ?? '—'}</p>
+                                <p className="font-bold text-neutral-900">{d.collector?.name ?? '—'}</p>
                                 <p className="text-xs text-neutral-400 font-mono">{d.collector?.employee_id ?? 'N/A'}</p>
                               </td>
                               <td className="px-4 py-3.5">
                                 {isManual ? (
-                                  <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2 py-0.5 text-[11px] font-bold ring-1 ring-amber-500/30">
+                                  <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/10 text-amber-600 px-2 py-0.5 text-[11px] font-bold ring-1 ring-amber-500/30">
                                     MANUAL OLD DUE
                                   </span>
                                 ) : (
@@ -1352,10 +1352,10 @@ export default function Dues() {
                                   </span>
                                 )}
                               </td>
-                              <td className="px-4 py-3.5 text-neutral-700 dark:text-neutral-300 font-medium text-xs">
+                              <td className="px-4 py-3.5 text-neutral-700 font-medium text-xs">
                                 {d.due_reason || (isManual ? 'Old Due' : 'Collection Shortage')}
                               </td>
-                              <td className="px-4 py-3.5 text-right tabular-nums font-bold text-neutral-900 dark:text-neutral-100">
+                              <td className="px-4 py-3.5 text-right tabular-nums font-bold text-neutral-900">
                                 {formatINR(d.original_amount)}
                               </td>
                               <td className="px-4 py-3.5 text-right tabular-nums text-emerald-600 font-medium">
@@ -1488,7 +1488,7 @@ export default function Dues() {
           />
 
           <div>
-            <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+            <label className="block text-sm font-medium text-neutral-700 mb-1.5">
               Remarks {manualForm.due_reason === 'Other' && <span className="text-red-500">*</span>}
             </label>
             <textarea
@@ -1521,14 +1521,14 @@ export default function Dues() {
         >
           <div className="space-y-4 text-sm">
             {/* Employee Metrics Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-50 dark:bg-neutral-950 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-50 p-4 rounded-xl border border-neutral-200">
               <div>
                 <p className="text-xs text-neutral-500">Active Dues</p>
-                <p className="font-bold text-neutral-900 dark:text-neutral-100">{recoveryEmployeeActiveDues.length} entries</p>
+                <p className="font-bold text-neutral-900">{recoveryEmployeeActiveDues.length} entries</p>
               </div>
               <div>
                 <p className="text-xs text-neutral-500">Total Original</p>
-                <p className="font-bold text-neutral-900 dark:text-neutral-100">{formatINR(recoveryEmployeeTotalOriginal)}</p>
+                <p className="font-bold text-neutral-900">{formatINR(recoveryEmployeeTotalOriginal)}</p>
               </div>
               <div>
                 <p className="text-xs text-emerald-600 font-semibold">Total Recovered</p>
@@ -1590,23 +1590,23 @@ export default function Dues() {
 
             {/* Live FIFO Allocation Preview */}
             {safeAmount(recoveryAmount) > 0 && (
-              <div className="space-y-2 border-t border-neutral-200 dark:border-neutral-800 pt-3">
-                <div className="flex items-center justify-between text-xs font-bold text-neutral-800 dark:text-neutral-200">
+              <div className="space-y-2 border-t border-neutral-200 pt-3">
+                <div className="flex items-center justify-between text-xs font-bold text-neutral-800">
                   <span>Live Outstanding Impact:</span>
                   <span className="tabular-nums">
                     ₹{recoveryEmployeeTotalOutstanding.toLocaleString('en-IN')} $\rightarrow$ ₹{Math.max(0, recoveryEmployeeTotalOutstanding - safeAmount(recoveryAmount)).toLocaleString('en-IN')}
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden text-xs">
-                  <div className="bg-neutral-100 dark:bg-neutral-900 px-3 py-2 font-bold text-neutral-600 dark:text-neutral-400">
+                <div className="rounded-xl border border-neutral-200 overflow-hidden text-xs">
+                  <div className="bg-neutral-100 px-3 py-2 font-bold text-neutral-600">
                     FIFO Allocation Preview (Oldest First):
                   </div>
-                  <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                  <div className="divide-y divide-neutral-200">
                     {recoveryFIFOPreview.map((item) => (
-                      <div key={item.due.id} className="p-3 flex justify-between items-center bg-neutral-50/50 dark:bg-neutral-950/50">
+                      <div key={item.due.id} className="p-3 flex justify-between items-center bg-neutral-50/50">
                         <div>
-                          <p className="font-semibold text-neutral-900 dark:text-neutral-100">
+                          <p className="font-semibold text-neutral-900">
                             {item.due.source === 'manual_old_due' ? 'Manual Old Due' : 'Collection Shortage'} ({formatDate(item.due.due_date)})
                           </p>
                           <p className="text-[11px] text-neutral-500">
@@ -1640,15 +1640,15 @@ export default function Dues() {
           }
         >
           <div className="space-y-4 text-sm">
-            <div className="grid grid-cols-2 gap-3 bg-neutral-50 dark:bg-neutral-950 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800">
+            <div className="grid grid-cols-2 gap-3 bg-neutral-50 p-4 rounded-xl border border-neutral-200">
               <div>
                 <p className="text-xs text-neutral-500">Employee Name</p>
-                <p className="font-bold text-neutral-900 dark:text-neutral-100">{detailDue.collector?.name ?? '—'}</p>
+                <p className="font-bold text-neutral-900">{detailDue.collector?.name ?? '—'}</p>
                 <p className="text-xs text-neutral-400 font-mono">{detailDue.collector?.employee_id ?? 'N/A'}</p>
               </div>
               <div>
                 <p className="text-xs text-neutral-500">Hub</p>
-                <p className="font-semibold text-neutral-800 dark:text-neutral-200">{detailDue.hub?.name ?? '—'}</p>
+                <p className="font-semibold text-neutral-800">{detailDue.hub?.name ?? '—'}</p>
               </div>
               <div>
                 <p className="text-xs text-neutral-500">Due Date</p>
@@ -1671,9 +1671,9 @@ export default function Dues() {
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="bg-neutral-100 dark:bg-neutral-900 p-3 rounded-lg">
+              <div className="bg-neutral-100 p-3 rounded-lg">
                 <p className="text-xs text-neutral-500">Original Amount</p>
-                <p className="font-bold text-neutral-900 dark:text-neutral-100">{formatINR(detailDue.original_amount)}</p>
+                <p className="font-bold text-neutral-900">{formatINR(detailDue.original_amount)}</p>
               </div>
               <div className="bg-emerald-500/10 p-3 rounded-lg">
                 <p className="text-xs text-emerald-500">Recovered</p>
@@ -1686,9 +1686,9 @@ export default function Dues() {
             </div>
 
             {detailDue.notes && (
-              <div className="p-3 bg-neutral-100 dark:bg-neutral-900 rounded-lg">
+              <div className="p-3 bg-neutral-100 rounded-lg">
                 <p className="text-xs font-semibold text-neutral-500 mb-1">Remarks / Notes</p>
-                <p className="text-xs text-neutral-700 dark:text-neutral-300 italic">{detailDue.notes}</p>
+                <p className="text-xs text-neutral-700 italic">{detailDue.notes}</p>
               </div>
             )}
           </div>
@@ -1708,9 +1708,9 @@ export default function Dues() {
           <Input placeholder="Search employee..." value={modalSearch} onChange={(e) => setModalSearch(e.target.value)} />
           <div className="space-y-2 max-h-96 overflow-y-auto">
             {filteredModalSummary.map((group) => (
-              <Card key={group.collectorId} className="p-3 flex justify-between items-center hover:bg-neutral-50 dark:hover:bg-neutral-900 transition-colors">
+              <Card key={group.collectorId} className="p-3 flex justify-between items-center hover:bg-neutral-50 transition-colors">
                 <div>
-                  <p className="font-bold text-neutral-900 dark:text-neutral-100">{group.collectorName} ({group.employeeId})</p>
+                  <p className="font-bold text-neutral-900">{group.collectorName} ({group.employeeId})</p>
                   <p className="text-xs text-neutral-500">{group.dueEntryCount} due records · Phone: {group.phone}</p>
                 </div>
                 <div className="text-right flex items-center gap-2">
@@ -1753,7 +1753,7 @@ export default function Dues() {
         >
           <div className="space-y-4">
             {/* Ledger Filters */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-neutral-50 dark:bg-neutral-950 p-3 rounded-xl border border-neutral-200 dark:border-neutral-800">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-neutral-50 p-3 rounded-xl border border-neutral-200">
               <Input
                 placeholder="Search ledger entries..."
                 value={ledgerSearch}
@@ -1774,9 +1774,9 @@ export default function Dues() {
             </div>
 
             {/* Ledger Timeline Table */}
-            <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-xl">
+            <div className="overflow-x-auto border border-neutral-200 rounded-xl">
               <table className="w-full text-sm">
-                <thead className="bg-neutral-100 dark:bg-neutral-900 text-neutral-500 text-xs uppercase tracking-wide">
+                <thead className="bg-neutral-100 text-neutral-500 text-xs uppercase tracking-wide">
                   <tr>
                     <th className="text-left px-4 py-3 font-semibold">Date</th>
                     <th className="text-left px-4 py-3 font-semibold">Type</th>
@@ -1787,14 +1787,14 @@ export default function Dues() {
                     <th className="text-left px-4 py-3 font-semibold">Remarks</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                <tbody className="divide-y divide-neutral-200">
                   {filteredLedgerEvents.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="text-center py-6 text-neutral-500">No ledger transactions found.</td>
                     </tr>
                   ) : (
                     filteredLedgerEvents.map((evt) => (
-                      <tr key={evt.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-950/70 transition-colors">
+                      <tr key={evt.id} className="hover:bg-neutral-50 transition-colors">
                         <td className="px-4 py-3 font-medium tabular-nums">{formatDate(evt.dateStr)}</td>
                         <td className="px-4 py-3">
                           <span className={clsx(
@@ -1814,7 +1814,7 @@ export default function Dues() {
                           {formatINR(evt.runningBalance)}
                         </td>
                         <td className="px-4 py-3 font-mono text-xs">{evt.paymentMode}</td>
-                        <td className="px-4 py-3 text-xs text-neutral-600 dark:text-neutral-400 italic">{evt.remarks}</td>
+                        <td className="px-4 py-3 text-xs text-neutral-600 italic">{evt.remarks}</td>
                       </tr>
                     ))
                   )}

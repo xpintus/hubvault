@@ -181,7 +181,7 @@ export default function Ledger() {
       {/* Header Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">Running Ledger View</h2>
+          <h2 className="text-lg font-bold text-neutral-900">Running Ledger View</h2>
           <p className="text-xs text-neutral-500">Date-wise running ledger with FIFO settlement tracking</p>
         </div>
         <div className="flex items-center gap-2.5">
@@ -205,7 +205,7 @@ export default function Ledger() {
       </div>
 
       {/* Filter Toolbar */}
-      <Card className="p-4 border border-neutral-200 dark:border-neutral-800 space-y-4">
+      <Card className="p-4 border border-neutral-200 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
           <Select
             label="Filter by Party"
@@ -251,7 +251,7 @@ export default function Ledger() {
           </Select>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-neutral-100">
           <div className="relative w-full sm:w-80">
             <Search className="h-4 w-4 absolute left-3 top-2.5 text-neutral-400" />
             <input
@@ -294,9 +294,9 @@ export default function Ledger() {
 
       {/* Selected Party Summary Bar */}
       {selectedParty && (
-        <div className="p-4 rounded-2xl bg-brand-50/70 dark:bg-brand-600/10 border border-brand-200 dark:border-brand-600/20 flex flex-wrap items-center justify-between gap-4">
+        <div className="p-4 rounded-2xl bg-brand-50/70 border border-brand-200 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">{selectedParty.name}</h3>
+            <h3 className="text-base font-bold text-neutral-900">{selectedParty.name}</h3>
             <p className="text-xs text-neutral-500">
               {selectedParty.company_name ? `Company: ${selectedParty.company_name} | ` : ''}
               {selectedParty.mobile ? `Mobile: ${selectedParty.mobile} | ` : ''}
@@ -306,17 +306,17 @@ export default function Ledger() {
           <div className="flex items-center gap-4 text-xs">
             <div>
               <span className="text-neutral-400 font-semibold block uppercase text-[10px]">Total Entries</span>
-              <span className="font-bold text-neutral-800 dark:text-neutral-200 text-sm">{displayLedgerEntries.length}</span>
+              <span className="font-bold text-neutral-800 text-sm">{displayLedgerEntries.length}</span>
             </div>
             <div>
               <span className="text-neutral-400 font-semibold block uppercase text-[10px]">Final Balance</span>
               <span
                 className={`font-bold text-sm ${
                   displayLedgerEntries.length > 0 && displayLedgerEntries[displayLedgerEntries.length - 1].running_balance > 0
-                    ? 'text-red-600 dark:text-red-400'
+                    ? 'text-red-600'
                     : displayLedgerEntries.length > 0 && displayLedgerEntries[displayLedgerEntries.length - 1].running_balance < 0
-                    ? 'text-blue-600 dark:text-blue-400'
-                    : 'text-emerald-600 dark:text-emerald-400'
+                    ? 'text-blue-600'
+                    : 'text-emerald-600'
                 }`}
               >
                 {displayLedgerEntries.length > 0
@@ -354,11 +354,11 @@ export default function Ledger() {
           }
         />
       ) : (
-        <Card className="overflow-hidden border border-neutral-200 dark:border-neutral-800">
+        <Card className="overflow-hidden border border-neutral-200">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-neutral-50 dark:bg-neutral-900/50 border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase tracking-wider font-semibold">
+                <tr className="bg-neutral-50 border-b border-neutral-200 text-neutral-500 uppercase tracking-wider font-semibold">
                   <th className="px-4 py-3">Date</th>
                   <th className="px-4 py-3">Party Name</th>
                   <th className="px-4 py-3 text-right">Received</th>
@@ -372,37 +372,37 @@ export default function Ledger() {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              <tbody className="divide-y divide-neutral-200">
                 {displayLedgerEntries.map((e) => (
-                  <tr key={e.id} className="hover:bg-neutral-50/60 dark:hover:bg-neutral-800/40 transition">
-                    <td className="px-4 py-3.5 whitespace-nowrap font-medium text-neutral-800 dark:text-neutral-200">
+                  <tr key={e.id} className="hover:bg-neutral-50/60 transition">
+                    <td className="px-4 py-3.5 whitespace-nowrap font-medium text-neutral-800">
                       {e.transaction_date}
                     </td>
-                    <td className="px-4 py-3.5 font-bold text-neutral-900 dark:text-neutral-100 whitespace-nowrap">
+                    <td className="px-4 py-3.5 font-bold text-neutral-900 whitespace-nowrap">
                       {e.party?.name || (selectedParty ? selectedParty.name : '-')}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-medium text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-right font-medium text-emerald-600 whitespace-nowrap">
                       {e.amount_received > 0 ? formatINRNumber(e.amount_received) : '-'}
                     </td>
-                    <td className="px-4 py-3.5 text-right text-neutral-700 dark:text-neutral-300 whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-right text-neutral-700 whitespace-nowrap">
                       {e.cash_paid > 0 ? formatINRNumber(e.cash_paid) : '-'}
                     </td>
-                    <td className="px-4 py-3.5 text-right text-neutral-700 dark:text-neutral-300 whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-right text-neutral-700 whitespace-nowrap">
                       {e.online_paid > 0 ? formatINRNumber(e.online_paid) : '-'}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-bold text-brand-600 dark:text-brand-400 whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-right font-bold text-brand-600 whitespace-nowrap">
                       {formatINRNumber(e.total_paid)}
                     </td>
-                    <td className={`px-4 py-3.5 text-right font-semibold whitespace-nowrap ${e.difference >= 0 ? 'text-red-600 dark:text-red-400' : 'text-blue-600 dark:text-blue-400'}`}>
+                    <td className={`px-4 py-3.5 text-right font-semibold whitespace-nowrap ${e.difference >= 0 ? 'text-red-600' : 'text-blue-600'}`}>
                       {formatINRNumber(e.difference)}
                     </td>
                     <td
                       className={`px-4 py-3.5 text-right font-bold whitespace-nowrap ${
                         e.running_balance > 0
-                          ? 'text-red-600 dark:text-red-400'
+                          ? 'text-red-600'
                           : e.running_balance < 0
-                          ? 'text-blue-600 dark:text-blue-400'
-                          : 'text-emerald-600 dark:text-emerald-400'
+                          ? 'text-blue-600'
+                          : 'text-emerald-600'
                       }`}
                     >
                       {formatINRNumber(e.running_balance)}

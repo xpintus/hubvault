@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-IN" class="light">
+<html lang="en-IN" >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,7 +27,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#6D28D9" />
+    <meta name="theme-color" content="#101D36" />
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"WebApplication","@id":"https://www.hubvault.in/tools/cash-calculator#app","name":"HubVault Smart Cash Calculator","alternateName":["AI-assisted Cash Calculator","Indian Cash Denomination Calculator","Cash Tally Calculator"],"url":"https://www.hubvault.in/tools/cash-calculator","applicationCategory":"FinanceApplication","applicationSubCategory":"Cash denomination counter and reconciliation tool","operatingSystem":"Any","inLanguage":["en-IN","hi-IN"],"description":"Free smart cash calculator for Indian currency with AI-assisted voice entry, photo OCR estimates, cash reconciliation, multi-bag totals, PDF, Excel and QR sharing.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"featureList":["Indian currency denomination counting","Hindi and English voice-assisted entry","Spoken live total","Editable photo OCR denomination estimates","Expected versus collected cash reconciliation","Matched, shortage and excess calculation","100-note bundles and reusable presets","Multi-bag counting with grand total","WhatsApp summary, share link and QR code","Branded PDF and Excel export","2-inch and 3-inch thermal printing","Local drafts and recent history","Installable web app"]}
     </script>
@@ -36,13 +36,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <script>
-      (function () {
-        var theme = localStorage.getItem('hubvault_theme');
-        document.documentElement.classList.toggle('light', theme !== 'dark');
-        document.documentElement.classList.toggle('dark', theme === 'dark');
-      })();
-    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>

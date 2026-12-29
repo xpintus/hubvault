@@ -101,19 +101,19 @@ export default function Messages() {
       <div className="space-y-5">
         <button
           onClick={() => setSelected(null)}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 transition"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 hover:text-neutral-700 transition"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Messages
         </button>
 
         <Card className="p-6">
-          <div className="flex items-start justify-between gap-4 pb-5 border-b border-neutral-200 dark:border-neutral-800">
+          <div className="flex items-start justify-between gap-4 pb-5 border-b border-neutral-200">
             <div className="min-w-0">
-              <h2 className="text-xl font-bold text-neutral-900 dark:text-neutral-100">{selected.subject}</h2>
+              <h2 className="text-xl font-bold text-neutral-900">{selected.subject}</h2>
               <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-neutral-500">
                 <span className="flex items-center gap-1.5">
-                  <User className="h-4 w-4 text-neutral-500 dark:text-neutral-400" />
+                  <User className="h-4 w-4 text-neutral-500" />
                   {selected.name}
                 </span>
                 <a href={`mailto:${selected.email}`} className="flex items-center gap-1.5 text-brand-600 hover:text-brand-600 font-medium">
@@ -122,18 +122,18 @@ export default function Messages() {
                 </a>
                 {selected.phone && (
                   <span className="flex items-center gap-1.5">
-                    <Phone className="h-4 w-4 text-neutral-500 dark:text-neutral-400" />
+                    <Phone className="h-4 w-4 text-neutral-500" />
                     {selected.phone}
                   </span>
                 )}
               </div>
               {selected.company && (
                 <p className="mt-2 flex items-center gap-1.5 text-sm text-neutral-500">
-                  <Building2 className="h-4 w-4 text-neutral-500 dark:text-neutral-400" />
+                  <Building2 className="h-4 w-4 text-neutral-500" />
                   {selected.company}
                 </p>
               )}
-              <p className="mt-2 flex items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-neutral-500">
                 <Calendar className="h-3.5 w-3.5" />
                 {formatDateTime(selected.created_at)}
               </p>
@@ -145,10 +145,10 @@ export default function Messages() {
           </div>
 
           <div className="mt-5">
-            <p className="text-[15px] text-neutral-700 dark:text-neutral-300 leading-[1.75] whitespace-pre-wrap">{selected.message}</p>
+            <p className="text-[15px] text-neutral-700 leading-[1.75] whitespace-pre-wrap">{selected.message}</p>
           </div>
 
-          <div className="mt-8 pt-5 border-t border-neutral-200 dark:border-neutral-800">
+          <div className="mt-8 pt-5 border-t border-neutral-200">
             <a href={`mailto:${selected.email}?subject=Re: ${encodeURIComponent(selected.subject)}`}>
               <Button variant="outline" size="md">
                 <Mail className="h-4 w-4" />
@@ -165,11 +165,11 @@ export default function Messages() {
     <div className="space-y-5">
       <div className="flex items-start justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">Messages</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-neutral-900">Messages</h1>
           <p className="mt-1 text-sm text-neutral-500">
             Contact form submissions from your website.
             {unreadCount > 0 && (
-              <span className="ml-1.5 inline-flex items-center gap-1 rounded-lg bg-brand-50 dark:bg-brand-600/15 px-2 py-0.5 text-xs font-bold text-brand-600 ring-1 ring-inset ring-brand-600/30">
+              <span className="ml-1.5 inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2 py-0.5 text-xs font-bold text-brand-600 ring-1 ring-inset ring-brand-600/30">
                 {unreadCount} unread
               </span>
             )}
@@ -182,7 +182,7 @@ export default function Messages() {
 
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500 dark:text-neutral-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -197,7 +197,7 @@ export default function Messages() {
               onClick={() => setFilter(f)}
               className={clsx(
                 'rounded-lg px-3.5 py-1.5 text-sm font-medium capitalize transition',
-                filter === f ? 'bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 shadow-soft' : 'text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300'
+                filter === f ? 'bg-neutral-100 text-neutral-900 shadow-soft' : 'text-neutral-500 hover:text-neutral-700'
               )}
             >
               {f}
@@ -220,29 +220,29 @@ export default function Messages() {
         </Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+          <div className="divide-y divide-neutral-200">
             {filtered.map((msg) => (
               <button
                 key={msg.id}
                 onClick={() => openMessage(msg)}
-                className="w-full flex items-start gap-4 p-4 hover:bg-neutral-100 dark:hover:bg-neutral-950/70 transition-colors text-left"
+                className="w-full flex items-start gap-4 p-4 hover:bg-neutral-100 transition-colors text-left"
               >
-                <div className={clsx('shrink-0 mt-1', msg.is_read ? 'text-neutral-500 dark:text-neutral-400' : 'text-brand-600')}>
+                <div className={clsx('shrink-0 mt-1', msg.is_read ? 'text-neutral-500' : 'text-brand-600')}>
                   {msg.is_read ? <MailOpen className="h-5 w-5" /> : <Mail className="h-5 w-5" />}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     {!msg.is_read && <Circle className="h-2 w-2 fill-brand-600 text-brand-600 shrink-0" />}
-                    <p className={clsx('text-sm truncate', msg.is_read ? 'font-medium text-neutral-500 dark:text-neutral-400' : 'font-bold text-neutral-900 dark:text-neutral-100')}>
+                    <p className={clsx('text-sm truncate', msg.is_read ? 'font-medium text-neutral-500' : 'font-bold text-neutral-900')}>
                       {msg.subject}
                     </p>
                   </div>
-                  <p className={clsx('mt-1 text-sm truncate', msg.is_read ? 'text-neutral-500' : 'text-neutral-700 dark:text-neutral-300')}>
+                  <p className={clsx('mt-1 text-sm truncate', msg.is_read ? 'text-neutral-500' : 'text-neutral-700')}>
                     <span className="font-medium">{msg.name}</span>
                     {' — '}
                     {msg.message}
                   </p>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-neutral-500">
                     <span className="flex items-center gap-1">
                       <Mail className="h-3 w-3" />
                       {msg.email}

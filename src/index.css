@@ -2,206 +2,139 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Keep the payment QR large enough for phone cameras to focus reliably. */
-img[alt="HubVault UPI payment QR code"] {
-  display: block;
-  width: min(100%, 340px);
-  min-width: 300px;
-  height: auto !important;
-  aspect-ratio: auto !important;
-  margin-inline: auto;
-}
-
-div.grid:has(> div > img[alt="HubVault UPI payment QR code"]) {
-  grid-template-columns: minmax(300px, 340px) minmax(0, 1fr) !important;
-}
-
-@media (max-width: 639px) {
-  img[alt="HubVault UPI payment QR code"] {
-    min-width: 0;
-    width: min(100%, 340px);
-  }
-
-  div.grid:has(> div > img[alt="HubVault UPI payment QR code"]) {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-}
-
 /* ============================================================
-   THEME TOKENS — Indigo SaaS palette
-   Primary #4F46E5 · Success #10B981 · Warning #F59E0B · Error #EF4444
+   HUBVAULT SINGLE DESIGN SYSTEM — WHITE + NAVY BLUE
+   Primary Navy:   #101D36   Secondary Navy: #172B4D
+   Accent Blue:    #315B9A   Background:     #FFFFFF
+   Surface BG:     #F5F7FA   Border:         #E5EAF1
+   Primary Text:   #172033   Secondary Text: #64748B
+   Success:        #16A36A   Danger:         #DC4545
+   Warning:        #E9A23B
    ============================================================ */
 
-:root, .dark {
-  /* RGB companions let Tailwind generate reliable /5 ... /95 opacity utilities. */
-  --brand-50-rgb: 238 242 255; --brand-100-rgb: 224 231 255; --brand-200-rgb: 199 210 254;
-  --brand-300-rgb: 165 180 252; --brand-400-rgb: 129 140 248; --brand-500-rgb: 99 102 241;
-  --brand-600-rgb: 79 70 229; --brand-700-rgb: 67 56 202; --brand-800-rgb: 55 48 163;
-  --brand-900-rgb: 49 46 129; --brand-950-rgb: 30 27 75;
-  --success-50-rgb: 236 253 245; --success-100-rgb: 209 250 229; --success-200-rgb: 167 243 208;
-  --success-300-rgb: 110 231 183; --success-400-rgb: 52 211 153; --success-500-rgb: 16 185 129;
-  --success-600-rgb: 5 150 105; --success-700-rgb: 4 120 87; --success-800-rgb: 6 95 70; --success-900-rgb: 6 78 59;
-  --warning-50-rgb: 255 251 235; --warning-100-rgb: 254 243 199; --warning-200-rgb: 253 230 138;
-  --warning-300-rgb: 252 211 77; --warning-400-rgb: 251 191 36; --warning-500-rgb: 245 158 11;
-  --warning-600-rgb: 217 119 6; --warning-700-rgb: 180 83 9; --warning-800-rgb: 146 64 14; --warning-900-rgb: 120 53 15;
-  --error-50-rgb: 254 242 242; --error-100-rgb: 254 226 226; --error-200-rgb: 254 202 202;
-  --error-300-rgb: 252 165 165; --error-400-rgb: 248 113 113; --error-500-rgb: 239 68 68;
-  --error-600-rgb: 220 38 38; --error-700-rgb: 185 28 28; --error-800-rgb: 153 27 27; --error-900-rgb: 127 29 29;
-  --neutral-50-rgb: 248 250 252; --neutral-100-rgb: 241 245 249; --neutral-200-rgb: 226 232 240;
-  --neutral-300-rgb: 203 213 225; --neutral-400-rgb: 148 163 184; --neutral-500-rgb: 100 116 139;
-  --neutral-600-rgb: 71 85 105; --neutral-700-rgb: 51 65 85; --neutral-800-rgb: 30 41 59;
-  --neutral-900-rgb: 15 23 42; --neutral-950-rgb: 2 6 23;
-  /* Brand — Indigo (same hue, both themes) */
-  --brand-50: #EEF2FF;
-  --brand-100: #E0E7FF;
-  --brand-200: #C7D2FE;
-  --brand-300: #A5B4FC;
-  --brand-400: #818CF8;
-  --brand-500: #6366F1;
-  --brand-600: #4F46E5;
-  --brand-700: #4338CA;
-  --brand-800: #3730A3;
-  --brand-900: #312E81;
-  --brand-950: #1E1B4B;
+:root {
+  color-scheme: light;
 
-  /* Success — Emerald (same in both themes) */
-  --success-50: #ECFDF5;
-  --success-100: #D1FAE5;
-  --success-200: #A7F3D0;
-  --success-300: #6EE7B7;
-  --success-400: #34D399;
-  --success-500: #10B981;
-  --success-600: #059669;
-  --success-700: #047857;
-  --success-800: #065F46;
-  --success-900: #064E3B;
+  /* Brand — Navy Blue scale */
+  --brand-50-rgb: 242 245 250;
+  --brand-100-rgb: 232 238 247;
+  --brand-200-rgb: 205 218 238;
+  --brand-300-rgb: 162 185 220;
+  --brand-400-rgb: 98 134 189;
+  --brand-500-rgb: 49 91 154;   /* Accent Blue #315B9A */
+  --brand-600-rgb: 23 43 77;    /* Secondary Navy #172B4D */
+  --brand-700-rgb: 16 29 54;    /* Primary Navy #101D36 */
+  --brand-800-rgb: 13 24 46;
+  --brand-900-rgb: 11 21 40;
+  --brand-950-rgb: 8 15 29;
 
-  /* Warning — Amber (same in both themes) */
-  --warning-50: #FFFBEB;
-  --warning-100: #FEF3C7;
-  --warning-200: #FDE68A;
-  --warning-300: #FCD34D;
-  --warning-400: #FBBF24;
-  --warning-500: #F59E0B;
-  --warning-600: #D97706;
-  --warning-700: #B45309;
-  --warning-800: #92400E;
-  --warning-900: #78350F;
+  /* Success #16A36A */
+  --success-50-rgb: 236 250 244;
+  --success-100-rgb: 209 243 229;
+  --success-200-rgb: 163 231 203;
+  --success-300-rgb: 109 213 171;
+  --success-400-rgb: 58 190 137;
+  --success-500-rgb: 22 163 106;
+  --success-600-rgb: 22 163 106;
+  --success-700-rgb: 17 130 85;
+  --success-800-rgb: 14 102 67;
+  --success-900-rgb: 11 79 52;
 
-  /* Error — Red (same in both themes) */
-  --error-50: #FEF2F2;
-  --error-100: #FEE2E2;
-  --error-200: #FECACA;
-  --error-300: #FCA5A5;
-  --error-400: #F87171;
-  --error-500: #EF4444;
-  --error-600: #DC2626;
-  --error-700: #B91C1C;
-  --error-800: #991B1B;
-  --error-900: #7F1D1D;
+  /* Warning #E9A23B */
+  --warning-50-rgb: 254 247 236;
+  --warning-100-rgb: 252 235 207;
+  --warning-200-rgb: 249 213 158;
+  --warning-300-rgb: 243 189 107;
+  --warning-400-rgb: 237 172 74;
+  --warning-500-rgb: 233 162 59;
+  --warning-600-rgb: 205 133 34;
+  --warning-700-rgb: 164 102 22;
+  --warning-800-rgb: 130 80 18;
+  --warning-900-rgb: 102 63 15;
 
-  /* Neutrals — DARK mode (dark backgrounds, light text) */
-  --neutral-50: #F8FAFC;
-  --neutral-100: #F1F5F9;
-  --neutral-200: #E2E8F0;
-  --neutral-300: #CBD5E1;
+  /* Danger #DC4545 */
+  --error-50-rgb: 253 239 239;
+  --error-100-rgb: 250 218 218;
+  --error-200-rgb: 245 182 182;
+  --error-300-rgb: 238 139 139;
+  --error-400-rgb: 229 98 98;
+  --error-500-rgb: 220 69 69;
+  --error-600-rgb: 220 69 69;
+  --error-700-rgb: 186 48 48;
+  --error-800-rgb: 151 39 39;
+  --error-900-rgb: 120 33 33;
+
+  /* Neutrals — White, Cool Gray & Navy Slate */
+  --neutral-50-rgb: 245 247 250;   /* #F5F7FA */
+  --neutral-100-rgb: 238 242 246;
+  --neutral-200-rgb: 229 234 241;  /* #E5EAF1 */
+  --neutral-300-rgb: 205 214 226;
+  --neutral-400-rgb: 148 163 184;
+  --neutral-500-rgb: 100 116 139;  /* #64748B */
+  --neutral-600-rgb: 71 85 105;
+  --neutral-700-rgb: 51 65 85;
+  --neutral-800-rgb: 30 41 59;
+  --neutral-900-rgb: 23 32 51;     /* #172033 */
+  --neutral-950-rgb: 16 29 54;     /* #101D36 */
+
+  --navy-primary: #101D36;
+  --navy-secondary: #172B4D;
+  --accent-blue: #315B9A;
+
+  --brand-50: #F2F5FA;
+  --brand-100: #E8EEF7;
+  --brand-200: #CDDAEE;
+  --brand-300: #A2B9DC;
+  --brand-400: #6286BD;
+  --brand-500: #315B9A;
+  --brand-600: #172B4D;
+  --brand-700: #101D36;
+  --brand-800: #0D182E;
+  --brand-900: #0B1528;
+  --brand-950: #080F1D;
+
+  --success-50: #ECFAF4;
+  --success-100: #D1F3E5;
+  --success-500: #16A36A;
+  --success-600: #16A36A;
+  --success-700: #118255;
+
+  --warning-50: #FEF7EC;
+  --warning-100: #FCEBCF;
+  --warning-500: #E9A23B;
+  --warning-600: #CD8522;
+  --warning-700: #A46616;
+
+  --error-50: #FDEFEF;
+  --error-100: #FADADA;
+  --error-500: #DC4545;
+  --error-600: #DC4545;
+  --error-700: #BA3030;
+
+  --neutral-50: #F5F7FA;
+  --neutral-100: #EEF2F6;
+  --neutral-200: #E5EAF1;
+  --neutral-300: #CDD6E2;
   --neutral-400: #94A3B8;
   --neutral-500: #64748B;
   --neutral-600: #475569;
   --neutral-700: #334155;
   --neutral-800: #1E293B;
-  --neutral-900: #0F172A;
-  --neutral-950: #020617;
+  --neutral-900: #172033;
+  --neutral-950: #101D36;
 
-  --page-bg: #0F172A;
-  --card-bg: #1E293B;
-  --card-border: #334155;
-  --input-bg: #1E293B;
-  --input-border: #334155;
-  --input-text: #F8FAFC;
-  --input-placeholder: #64748B;
-  --skeleton-base: #1E293B;
-  --skeleton-hi: #334155;
-
-  --glow-rgb: 99 102 241;
-  --glow-soft-rgb: 99 102 241;
-}
-
-.light {
-  /* Brand — Indigo stays same */
-  --brand-50: #EEF2FF;
-  --brand-100: #E0E7FF;
-  --brand-200: #C7D2FE;
-  --brand-300: #A5B4FC;
-  --brand-400: #818CF8;
-  --brand-500: #6366F1;
-  --brand-600: #4F46E5;
-  --brand-700: #4338CA;
-  --brand-800: #3730A3;
-  --brand-900: #312E81;
-  --brand-950: #1E1B4B;
-
-  /* Success — Emerald stays same */
-  --success-50: #ECFDF5;
-  --success-100: #D1FAE5;
-  --success-200: #A7F3D0;
-  --success-300: #6EE7B7;
-  --success-400: #34D399;
-  --success-500: #10B981;
-  --success-600: #059669;
-  --success-700: #047857;
-  --success-800: #065F46;
-  --success-900: #064E3B;
-
-  /* Warning — Amber stays same */
-  --warning-50: #FFFBEB;
-  --warning-100: #FEF3C7;
-  --warning-200: #FDE68A;
-  --warning-300: #FCD34D;
-  --warning-400: #FBBF24;
-  --warning-500: #F59E0B;
-  --warning-600: #D97706;
-  --warning-700: #B45309;
-  --warning-800: #92400E;
-  --warning-900: #78350F;
-
-  /* Error — Red stays same */
-  --error-50: #FEF2F2;
-  --error-100: #FEE2E2;
-  --error-200: #FECACA;
-  --error-300: #FCA5A5;
-  --error-400: #F87171;
-  --error-500: #EF4444;
-  --error-600: #DC2626;
-  --error-700: #B91C1C;
-  --error-800: #991B1B;
-  --error-900: #7F1D1D;
-
-  /* Neutrals — LIGHT mode (light backgrounds, dark text) */
-  --neutral-50: #F8FAFC;
-  --neutral-100: #F1F5F9;
-  --neutral-200: #E2E8F0;
-  --neutral-300: #CBD5E1;
-  --neutral-400: #94A3B8;
-  --neutral-500: #64748B;
-  --neutral-600: #475569;
-  --neutral-700: #334155;
-  --neutral-800: #1E293B;
-  --neutral-900: #0F172A;
-  --neutral-950: #020617;
-
-  --page-bg: #F8FAFC;
+  --page-bg: #F5F7FA;
+  --surface-bg: #FFFFFF;
   --card-bg: #FFFFFF;
-  --card-border: #E2E8F0;
+  --card-border: #E5EAF1;
   --input-bg: #FFFFFF;
-  --input-border: #E2E8F0;
-  --input-text: #0F172A;
+  --input-border: #E5EAF1;
+  --input-text: #172033;
   --input-placeholder: #94A3B8;
-  --skeleton-base: #F1F5F9;
-  --skeleton-hi: #E2E8F0;
-
-  --glow-rgb: 99 102 241;
-  --glow-soft-rgb: 99 102 241;
+  --skeleton-base: #EEF2F6;
+  --skeleton-hi: #E5EAF1;
+  --glow-rgb: 16 29 54;
+  --glow-soft-rgb: 49 91 154;
 }
 
 @layer base {
@@ -209,42 +142,44 @@ div.grid:has(> div > img[alt="HubVault UPI payment QR code"]) {
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
+    background: #FFFFFF;
+    color: #172033;
+    color-scheme: light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
+
   body {
     width: 100%;
     max-width: 100%;
     min-height: 100%;
     overflow-x: clip;
     font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    background: var(--page-bg);
-    color: var(--neutral-700);
+    background: #FFFFFF;
+    color: #172033;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-    transition: background-color 0.25s ease, color 0.25s ease;
   }
-  .dark body {
-    color: #E2E8F0;
-  }
+
   * {
-    border-color: var(--card-border);
+    border-color: #E5EAF1;
   }
+
   #root {
     width: 100%;
     max-width: 100%;
     min-height: 100dvh;
     overflow-x: clip;
+    background: #FFFFFF;
   }
+
   ::selection {
-    background: var(--brand-600);
+    background: #101D36;
     color: #FFFFFF;
   }
 }
 
-/* Responsive app content: keep the viewport fixed and let long labels/data
-   wrap instead of widening the page or being cut off. Data tables remain
-   bounded scroll regions when they cannot reasonably collapse into cards. */
+/* Application Shell Layout */
 .app-shell,
 .app-shell > *,
 .app-content,
@@ -252,8 +187,6 @@ div.grid:has(> div > img[alt="HubVault UPI payment QR code"]) {
   max-width: 100%;
 }
 
-/* The workspace is pinned to the viewport; CSS Grid gives the main panel a
-   definite remaining height so native browser scrolling works reliably. */
 .app-shell {
   position: fixed;
   inset: 0;
@@ -261,6 +194,7 @@ div.grid:has(> div > img[alt="HubVault UPI payment QR code"]) {
   height: auto;
   min-height: 0;
   overflow: hidden;
+  background: #F5F7FA;
 }
 
 .app-shell > .app-frame {
@@ -279,6 +213,7 @@ div.grid:has(> div > img[alt="HubVault UPI payment QR code"]) {
   overscroll-behavior-y: auto;
   scrollbar-gutter: stable both-edges;
   -webkit-overflow-scrolling: touch;
+  background: #F5F7FA;
 }
 
 .app-content :where(p, h1, h2, h3, h4, h5, h6, label, dd) {
@@ -293,59 +228,11 @@ div.grid:has(> div > img[alt="HubVault UPI payment QR code"]) {
   scrollbar-width: thin;
 }
 
-@media (max-width: 639px) {
-  .app-content .btn {
-    max-width: 100%;
-    height: auto;
-    white-space: normal;
-    text-align: center;
-  }
-
-  .app-content :where(.card, .card-hover) {
-    max-width: 100%;
-  }
-
-  .app-content {
-    padding-inline: .75rem;
-  }
-
-  .app-content :where(input, select, textarea, button) {
-    max-width: 100%;
-  }
-
-  .app-content :where(.grid) > * {
-    min-width: 0;
-  }
-}
-
-.action {
-  display: inline-flex;
-  min-height: 2.5rem;
-  align-items: center;
-  gap: .4rem;
-  border: 1px solid rgb(var(--neutral-200-rgb));
-  border-radius: .75rem;
-  padding: .55rem .8rem;
-  font-size: .75rem;
-  font-weight: 800;
-}
-.action svg { width: .9rem; height: .9rem; }
-.dark .action { border-color: rgb(var(--neutral-800-rgb)); }
-@media print { header, footer, button, nav { display: none !important; } }
-
-/* Keep one explicit content scroller on mobile. `svh` avoids the blank/hidden
-   content state caused by dynamic browser toolbars changing `dvh`. */
 @media (max-width: 1023px) {
   .app-shell {
     height: auto !important;
   }
-
-  .app-shell > .app-frame {
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-
   .app-shell .app-content {
-    height: auto;
     overflow-x: hidden !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
@@ -353,425 +240,235 @@ div.grid:has(> div > img[alt="HubVault UPI payment QR code"]) {
   }
 }
 
-/* DRS Performance — enterprise command center */
-.drs-pro {
-  --drs-blue: 79 70 229;
-  isolation: isolate;
+@media (max-width: 639px) {
+  .app-content .btn {
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+    text-align: center;
+  }
+  .app-content {
+    padding-inline: 0.75rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .app-content :where(input, select, textarea, button) {
+    max-width: 100%;
+  }
+  .app-content :where(.grid) > * {
+    min-width: 0;
+  }
 }
 
+/* Enterprise Component Primitives */
+@layer components {
+  .card {
+    border-radius: 0.75rem;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF1;
+    box-shadow: 0 1px 2px 0 rgb(16 29 54 / 0.04);
+  }
+
+  .card-hover {
+    border-radius: 0.75rem;
+    background: #FFFFFF;
+    border: 1px solid #E5EAF1;
+    box-shadow: 0 1px 2px 0 rgb(16 29 54 / 0.04);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .card-hover:hover {
+    border-color: #CDD6E2;
+    box-shadow: 0 4px 12px -2px rgb(16 29 54 / 0.07);
+  }
+
+  .input-base {
+    width: 100%;
+    min-height: 2.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid #E5EAF1;
+    background: #FFFFFF;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: #172033;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input-base::placeholder {
+    color: #94A3B8;
+  }
+
+  .input-base:hover {
+    border-color: #B8C4D4;
+  }
+
+  .input-base:focus {
+    border-color: #315B9A;
+    box-shadow: 0 0 0 3px rgb(49 91 154 / 0.12);
+  }
+
+  .input-base:disabled {
+    background: #F5F7FA;
+    color: #94A3B8;
+    cursor: not-allowed;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg text-sm font-semibold
+      transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap;
+    min-height: 2.5rem;
+    --tw-ring-offset-color: #FFFFFF;
+  }
+
+  .table-header {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #64748B;
+    background: #F5F7FA;
+  }
+
+  .gradient-text {
+    color: #101D36;
+  }
+}
+
+.action {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #E5EAF1;
+  border-radius: 0.5rem;
+  background: #FFFFFF;
+  color: #172033;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.action svg { width: 0.9rem; height: 0.9rem; }
+.action:hover { border-color: #B8C4D4; background: #F5F7FA; }
+
+/* Tables */
+.app-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.app-content thead {
+  background: #F5F7FA;
+}
+.app-content tbody tr {
+  transition: background-color 0.12s ease;
+}
+.app-content tbody tr:hover {
+  background: #F5F7FA;
+}
+.app-content :where(h1, h2, h3) {
+  letter-spacing: -0.02em;
+}
+
+/* DRS & NDR workspace helpers (clean white + navy) */
+.drs-pro,
+.ndr-pro {
+  isolation: isolate;
+}
 .drs-hero {
   display: block;
   width: 100%;
   height: auto !important;
   min-height: 0 !important;
-  contain: layout paint;
 }
-
 .drs-hero-glow {
-  position: absolute !important;
-  z-index: 0;
-  display: block;
+  display: none;
 }
-
-.drs-hero-glow-right {
-  top: -6rem;
-  right: -5rem;
-  width: 18rem;
-  height: 18rem;
-}
-
-.drs-hero-glow-bottom {
-  bottom: -7rem;
-  left: 33.333%;
-  width: 14rem;
-  height: 14rem;
-}
-
-.drs-hero > :not(.drs-hero-glow) {
-  position: relative;
-  z-index: 1;
-}
-
-.drs-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(115deg, rgb(255 255 255 / .08), transparent 28%, transparent 72%, rgb(34 211 238 / .06)),
-    repeating-linear-gradient(90deg, transparent 0 79px, rgb(255 255 255 / .018) 80px);
-  mask-image: linear-gradient(to bottom, black, transparent 92%);
-}
-
-.drs-command-bar button,
-.drs-command-bar label {
-  min-height: 2.5rem;
-  border-radius: .875rem;
-  box-shadow: 0 8px 20px -14px rgb(0 0 0 / .8);
-}
-
 .drs-tabs {
   position: sticky;
-  top: .5rem;
+  top: 0.5rem;
   z-index: 15;
-  box-shadow: 0 10px 35px -28px rgb(15 23 42 / .7);
 }
-
 .drs-tabs button {
   flex: 1 1 auto;
-  min-height: 2.5rem;
+  min-height: 2.25rem;
   white-space: nowrap;
 }
-
 .drs-surface {
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 24px 65px -48px rgb(var(--drs-blue) / .65);
+  background: #FFFFFF;
+  border: 1px solid #E5EAF1;
+  border-radius: 0.75rem;
 }
-
-.drs-surface::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(var(--brand-400-rgb) / .5), transparent);
-}
-
 .drs-kpi-grid > * {
   min-width: 0;
-  box-shadow: 0 12px 28px -22px rgb(15 23 42 / .5);
 }
-
-.drs-kpi-grid > *:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 20px 38px -24px rgb(var(--brand-500-rgb) / .42);
-}
-
-.drs-pro table {
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
 .drs-pro thead th {
-  border-bottom: 1px solid rgb(var(--neutral-200-rgb) / .75);
-  background: rgb(var(--neutral-50-rgb) / .94);
-  font-size: .66rem;
-  font-weight: 850;
-  letter-spacing: .075em;
+  border-bottom: 1px solid #E5EAF1;
+  background: #F5F7FA;
+  color: #64748B;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-
-.dark .drs-pro thead th {
-  border-color: rgb(255 255 255 / .07);
-  background: rgb(var(--neutral-950-rgb) / .82);
+.drs-pro tbody td {
+  border-bottom-color: #E5EAF1;
 }
-
-.drs-pro tbody td { border-bottom-color: rgb(var(--neutral-200-rgb) / .55); }
-.dark .drs-pro tbody td { border-bottom-color: rgb(255 255 255 / .055); }
-.drs-pro tbody tr:hover { background: rgb(var(--brand-50-rgb) / .62); }
-.dark .drs-pro tbody tr:hover { background: rgb(var(--brand-500-rgb) / .06); }
-
-.drs-pro :where(input, select) {
-  accent-color: var(--brand-600);
+.drs-pro tbody tr:hover {
+  background: #F5F7FA;
 }
-
-.drs-pro :where(button, label) svg {
-  stroke-width: 2.15;
+.ndr-nav a {
+  min-height: 2.5rem;
+}
+.ndr-workspace :where(thead th) {
+  height: 2.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: #F5F7FA;
+  color: #64748B;
+}
+.ndr-workspace :where(input, select, textarea) {
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
 }
 
 @media (max-width: 639px) {
-  .drs-hero { border-radius: 1.25rem; }
   .drs-command-bar { width: 100%; }
   .drs-command-bar > * { flex: 1 1 9rem; justify-content: center; }
-  .drs-tabs { position: static; border-radius: 1rem; }
-  .drs-tabs button { flex-basis: calc(50% - .25rem); padding-inline: .5rem; white-space: normal; }
-  .drs-surface { border-radius: 1.25rem; padding: .875rem; }
-  .drs-kpi-grid > * { min-height: 8.25rem; padding: .875rem; }
+  .drs-tabs { position: static; }
+  .drs-tabs button { flex-basis: calc(50% - 0.25rem); padding-inline: 0.5rem; white-space: normal; }
+  .ndr-nav { position: static; }
 }
 
-/* NDR Operations — shared premium workspace */
-.ndr-pro {
-  --ndr-accent: 99 102 241;
-  isolation: isolate;
-}
-
-.ndr-masthead::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(115deg, rgb(255 255 255 / .07), transparent 30%, transparent 72%, rgb(34 211 238 / .055)),
-    repeating-linear-gradient(90deg, transparent 0 79px, rgb(255 255 255 / .018) 80px);
-  mask-image: linear-gradient(to bottom, black, transparent 94%);
-}
-
-.ndr-nav a {
-  min-height: 2.65rem;
-}
-
-.ndr-workspace > * {
-  animation: ndr-enter .28s ease-out both;
-}
-
-.ndr-workspace :where(table) {
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-.ndr-workspace :where(thead th) {
-  height: 3rem;
-  font-size: .66rem;
-  font-weight: 850;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-}
-
-.ndr-workspace :where(tbody tr) {
-  transition: background-color .16s ease, transform .16s ease;
-}
-
-.ndr-workspace :where(input, select, textarea) {
-  min-height: 2.65rem;
-  border-radius: .8rem;
-}
-
-.ndr-workspace :where(button, a) svg {
-  stroke-width: 2.15;
-}
-
-@keyframes ndr-enter {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 639px) {
-  .ndr-masthead { border-radius: 1.25rem; padding: 1rem; }
-  .ndr-nav { position: static; border-radius: 1rem; }
-  .ndr-nav a { padding-inline: .75rem; }
-  .ndr-workspace > div { border-radius: 1.15rem; }
-  .ndr-workspace :where(button) { min-height: 2.5rem; }
-}
-
-.dark input,
-.dark select,
-.dark textarea {
-  color-scheme: dark;
-}
-
-.dark input:not([type='checkbox']):not([type='radio']):not([type='range']),
-.dark select,
-.dark textarea {
-  color: var(--input-text);
-}
-
-.dark input::placeholder,
-.dark textarea::placeholder {
-  color: #94A3B8;
-}
-
-@layer components {
-  .card {
-    border-radius: 1rem;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
-  }
-  .card-hover {
-    border-radius: 1rem;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
-    transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
-  }
-  .card-hover:hover {
-    border-color: var(--brand-300);
-    box-shadow: 0 4px 24px -4px rgb(var(--glow-rgb) / 0.12), 0 2px 8px -2px rgb(0 0 0 / 0.05);
-  }
-  .input-base {
-    width: 100%;
-    border-radius: 0.75rem;
-    border: 1px solid var(--input-border);
-    background: var(--input-bg);
-    padding: 0.625rem 0.875rem;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    color: var(--input-text);
-    outline: none;
-    transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
-  }
-  .input-base::placeholder {
-    color: var(--input-placeholder);
-  }
-  .input-base:hover {
-    border-color: var(--brand-400);
-  }
-  .input-base:focus {
-    border-color: var(--brand-600);
-    box-shadow: 0 0 0 3px rgb(var(--glow-rgb) / 0.15);
-  }
-  .input-base:disabled {
-    background: var(--neutral-100);
-    color: var(--input-placeholder);
-  }
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold
-      transition-all duration-200 active:scale-[0.97] focus:outline-none focus:ring-2 focus:ring-offset-2
-      disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 whitespace-nowrap;
-    --tw-ring-offset-color: var(--page-bg);
-  }
-  .table-header {
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--neutral-500);
-    background: color-mix(in srgb, var(--card-bg) 60%, transparent);
-  }
-  .gradient-text {
-    background: linear-gradient(to right, var(--brand-600), var(--brand-400));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
-}
-
-/* Premium scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: var(--neutral-400);
+  background: #CDD6E2;
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-500);
+  background: #64748B;
   background-clip: content-box;
 }
 
-/* Hide number input spinners */
+/* Form helpers */
 input[type='number']::-webkit-inner-spin-button,
 input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 input[type='number'] { -moz-appearance: textfield; }
+input[type='date']::-webkit-calendar-picker-indicator { opacity: 0.5; cursor: pointer; }
 
-/* Date input styling */
-input[type='date']::-webkit-calendar-picker-indicator { opacity: 0; cursor: pointer; }
-
-/* Smooth focus transitions globally (200–300ms) */
-button, a, input, select, textarea {
-  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
-  transition-duration: 200ms;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Skeleton shimmer */
 .skeleton {
   background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-hi) 37%, var(--skeleton-base) 63%);
   background-size: 1000px 100%;
-  @apply animate-shimmer rounded-lg;
+  @apply animate-shimmer rounded-md;
 }
 
-/* HubVault 2026 workspace design system */
-body {
-  background:
-    radial-gradient(circle at 12% 8%, rgb(var(--brand-500-rgb) / .08), transparent 28rem),
-    radial-gradient(circle at 92% 92%, rgb(14 165 233 / .06), transparent 32rem),
-    var(--page-bg);
-}
-
-.app-content {
-  background:
-    linear-gradient(rgb(255 255 255 / .18), rgb(255 255 255 / 0)),
-    radial-gradient(circle at 78% 0%, rgb(var(--brand-400-rgb) / .07), transparent 34rem);
-}
-
-.dark .app-content {
-  background:
-    linear-gradient(rgb(255 255 255 / .01), rgb(255 255 255 / 0)),
-    radial-gradient(circle at 78% 0%, rgb(var(--brand-500-rgb) / .09), transparent 38rem);
-}
-
-.card,
-.card-hover {
-  border-color: rgb(var(--neutral-200-rgb) / .75);
-  border-radius: 1.25rem;
-  background: color-mix(in srgb, var(--card-bg) 94%, transparent);
-  box-shadow: 0 1px 2px rgb(15 23 42 / .035), 0 14px 35px -30px rgb(15 23 42 / .45);
-  backdrop-filter: blur(18px);
-}
-
-.dark .card,
-.dark .card-hover {
-  border-color: rgb(255 255 255 / .065);
-  box-shadow: 0 1px 0 rgb(255 255 255 / .025) inset, 0 18px 42px -32px rgb(0 0 0 / .9);
-}
-
-.card-hover:hover {
-  transform: translateY(-2px);
-  border-color: rgb(var(--brand-300-rgb) / .65);
-  box-shadow: 0 18px 42px -24px rgb(var(--brand-500-rgb) / .28);
-}
-
-.input-base {
-  min-height: 2.75rem;
-  border-color: rgb(var(--neutral-200-rgb) / .85);
-  border-radius: .875rem;
-  background: color-mix(in srgb, var(--input-bg) 92%, transparent);
-  box-shadow: 0 1px 2px rgb(15 23 42 / .025) inset;
-}
-
-.input-base:hover { border-color: rgb(var(--brand-300-rgb) / .8); }
-.input-base:focus {
-  border-color: var(--brand-500);
-  box-shadow: 0 0 0 4px rgb(var(--brand-500-rgb) / .12), 0 4px 14px -8px rgb(var(--brand-500-rgb) / .45);
-}
-
-.btn {
-  min-height: 2.5rem;
-  border-radius: .875rem;
-  font-weight: 750;
-  letter-spacing: -.01em;
-  box-shadow: 0 1px 2px rgb(15 23 42 / .08);
-}
-
-.app-content table {
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-.app-content thead {
-  background: rgb(var(--neutral-50-rgb) / .82);
-}
-
-.dark .app-content thead {
-  background: rgb(var(--neutral-950-rgb) / .5);
-}
-
-.app-content tbody tr {
-  transition: background-color .18s ease, transform .18s ease;
-}
-
-.app-content tbody tr:hover {
-  background: rgb(var(--brand-50-rgb) / .55);
-}
-
-.dark .app-content tbody tr:hover {
-  background: rgb(var(--brand-500-rgb) / .055);
-}
-
-.app-content :where(h1, h2, h3) {
-  letter-spacing: -.025em;
-}
-
-.app-content :where(button, a)[title] svg,
-.app-content button[aria-label] svg {
-  stroke-width: 2.1;
-}
-
-@media (max-width: 639px) {
-  .card,
-  .card-hover { border-radius: 1rem; }
-  .app-content { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+@media print {
+  header, footer, button, nav { display: none !important; }
+  body, .app-shell, .app-content { background: #FFFFFF !important; }
 }

@@ -73,16 +73,16 @@ export default function SettingsPage() {
   if (profile?.role !== 'super_admin') {
     return (
       <div className="max-w-xl mx-auto space-y-5 p-6">
-        <Card className="p-6 border-red-200 dark:border-red-900/30 bg-red-50/30 dark:bg-red-900/10">
+        <Card className="p-6 border-red-200 bg-red-50/30">
           <div className="flex items-center gap-2.5 mb-2">
-            <Smartphone className="h-5 w-5 text-red-600 dark:text-red-500" />
-            <h2 className="text-base font-bold text-red-900 dark:text-red-400">Offline Data</h2>
+            <Smartphone className="h-5 w-5 text-red-600" />
+            <h2 className="text-base font-bold text-red-900">Offline Data</h2>
           </div>
-          <p className="text-sm text-red-700/80 dark:text-red-400/80 mb-4 leading-relaxed">
+          <p className="text-sm text-red-700/80 mb-4 leading-relaxed">
             If you are experiencing issues with the app, you can clear the locally cached offline data from this device.
             <strong> Warning: Any unsynced offline changes will be lost.</strong>
           </p>
-          <Button variant="outline" className="text-red-600 border-red-200 hover:bg-red-50 dark:border-red-900/50 dark:hover:bg-red-900/30 dark:text-red-400" onClick={handleClearOfflineData} icon={<Trash2 className="h-4 w-4" />}>
+          <Button variant="outline" className="text-red-600 border-red-200 hover:bg-red-50" onClick={handleClearOfflineData} icon={<Trash2 className="h-4 w-4" />}>
             Clear Offline Data
           </Button>
         </Card>
@@ -97,15 +97,15 @@ export default function SettingsPage() {
           <SettingsIcon className="h-5 w-5" />
         </div>
         <div>
-          <h1 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">Application Settings</h1>
+          <h1 className="text-lg font-bold text-neutral-900">Application Settings</h1>
           <p className="text-sm text-neutral-500">HubVault is 100% free — no subscription or payment settings are required.</p>
         </div>
       </div>
 
       <Card className="p-5 bg-emerald-500/10 border-emerald-500/30">
         <div className="flex items-center gap-2.5">
-          <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-          <p className="text-sm font-medium text-emerald-800 dark:text-emerald-300">
+          <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
+          <p className="text-sm font-medium text-emerald-800">
             Free Platform Mode Active: All subscription plans, license keys, and hub-add charges are disabled.
           </p>
         </div>
@@ -114,7 +114,7 @@ export default function SettingsPage() {
       <Card className="p-6">
         <div className="flex items-center gap-2.5 mb-5">
           <Megaphone className="h-5 w-5 text-brand-600" />
-          <h2 className="text-base font-bold text-neutral-800 dark:text-neutral-200">Google AdSense</h2>
+          <h2 className="text-base font-bold text-neutral-800">Google AdSense</h2>
         </div>
         <div className="space-y-4">
           <label className="flex items-center gap-3 cursor-pointer select-none">
@@ -124,7 +124,7 @@ export default function SettingsPage() {
               onChange={(e) => setAdsenseEnabled(e.target.checked)}
               className="h-4 w-4 rounded border-neutral-300 text-brand-600 focus:ring-brand-600/30"
             />
-            <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">Enable Google AdSense ads</span>
+            <span className="text-sm font-medium text-neutral-700">Enable Google AdSense ads</span>
           </label>
           <Input
             label="AdSense Publisher ID (ca-pub-XXXX)"
@@ -145,16 +145,16 @@ export default function SettingsPage() {
         </div>
       </Card>
 
-      <Card className="p-6 border-red-200 dark:border-red-900/30 bg-red-50/30 dark:bg-red-900/10">
+      <Card className="p-6 border-red-200 bg-red-50/30">
         <div className="flex items-center gap-2.5 mb-2">
-          <Smartphone className="h-5 w-5 text-red-600 dark:text-red-500" />
-          <h2 className="text-base font-bold text-red-900 dark:text-red-400">Offline Data</h2>
+          <Smartphone className="h-5 w-5 text-red-600" />
+          <h2 className="text-base font-bold text-red-900">Offline Data</h2>
         </div>
-        <p className="text-sm text-red-700/80 dark:text-red-400/80 mb-4 leading-relaxed max-w-3xl">
+        <p className="text-sm text-red-700/80 mb-4 leading-relaxed max-w-3xl">
           If you are experiencing issues with the app, you can clear the locally cached offline data from this device.
           <strong> Warning: Any unsynced offline changes will be lost.</strong>
         </p>
-        <Button variant="outline" className="text-red-600 border-red-200 hover:bg-red-50 dark:border-red-900/50 dark:hover:bg-red-900/30 dark:text-red-400" onClick={handleClearOfflineData} icon={<Trash2 className="h-4 w-4" />}>
+        <Button variant="outline" className="text-red-600 border-red-200 hover:bg-red-50" onClick={handleClearOfflineData} icon={<Trash2 className="h-4 w-4" />}>
           Clear Offline Data
         </Button>
       </Card>

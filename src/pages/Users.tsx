@@ -258,7 +258,7 @@ export default function Users() {
     <div className="space-y-5">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">User & Access Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-neutral-900">User & Access Management</h1>
           <p className="mt-1 text-sm text-neutral-500">
             {isSuperAdmin
               ? 'Manage dashboard access, roles, and hub assignments.'
@@ -294,7 +294,7 @@ export default function Users() {
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-neutral-50 dark:bg-neutral-900/60 text-neutral-500 text-xs uppercase tracking-wide">
+              <thead className="bg-neutral-50 text-neutral-500 text-xs uppercase tracking-wide">
                 <tr>
                   <th className="text-left px-5 py-3 font-semibold">User</th>
                   <th className="text-left px-4 py-3 font-semibold hidden sm:table-cell">Role</th>
@@ -303,7 +303,7 @@ export default function Users() {
                   <th className="text-right px-5 py-3 font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              <tbody className="divide-y divide-neutral-200">
                 {filtered.map((u) => {
                   const userHubs = userAccessMap[u.id] ?? [];
                   const allHubs = [...userHubs];
@@ -315,14 +315,14 @@ export default function Users() {
                     allHubs.some((h) => isSuperAdmin || (userAccessMap[currentUser?.id ?? ''] ?? []).some((ah) => ah.id === h.id))
                   ));
                   return (
-                    <tr key={u.id} className="group hover:bg-neutral-50 dark:hover:bg-neutral-950/70 transition-colors">
+                    <tr key={u.id} className="group hover:bg-neutral-50 transition-colors">
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
                           <div className="h-9 w-9 rounded-full bg-gradient-to-br from-brand-600 to-brand-400 text-white flex items-center justify-center font-bold text-sm shadow-soft shrink-0">
                             {u.name.charAt(0).toUpperCase()}
                           </div>
                           <div className="min-w-0">
-                            <p className="font-semibold text-neutral-800 dark:text-neutral-200 flex items-center gap-1.5">
+                            <p className="font-semibold text-neutral-800 flex items-center gap-1.5">
                               {u.name}
                               {u.id === currentUser?.id && <ShieldCheck className="h-3.5 w-3.5 text-brand-600" />}
                               {u.can_create_hub && u.role === 'hub_admin' && (
@@ -343,7 +343,7 @@ export default function Users() {
                           ) : allHubs.length === 0 ? (
                             <span className="text-xs text-neutral-400">No hubs</span>
                           ) : allHubs.slice(0, 3).map((h) => (
-                            <span key={h.id} className="inline-flex items-center gap-1 rounded-lg bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 px-2 py-0.5 text-xs font-medium">
+                            <span key={h.id} className="inline-flex items-center gap-1 rounded-lg bg-neutral-100 text-neutral-600 px-2 py-0.5 text-xs font-medium">
                               <Building2 className="h-3 w-3 text-neutral-400" />
                               {h.name}
                             </span>
@@ -401,24 +401,24 @@ export default function Users() {
           <Select label="Role" name="role" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as UserRole })}>
             {assignableRoles.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
           </Select>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 -mt-2">{ROLE_DESCRIPTIONS[form.role]}</p>
+          <p className="text-xs text-neutral-500 -mt-2">{ROLE_DESCRIPTIONS[form.role]}</p>
 
           {form.role === 'hub_admin' && (
-            <div className="rounded-xl border border-neutral-200 dark:border-neutral-800/70 p-3.5 bg-neutral-50 dark:bg-neutral-900/40">
+            <div className="rounded-xl border border-neutral-200 p-3.5 bg-neutral-50">
               <label className="flex items-center justify-between cursor-pointer">
                 <div>
-                  <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">Can Create Hubs</p>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Allow this Hub Admin to create new hubs</p>
+                  <p className="text-sm font-semibold text-neutral-700">Can Create Hubs</p>
+                  <p className="text-xs text-neutral-500 mt-0.5">Allow this Hub Admin to create new hubs</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setForm({ ...form, can_create_hub: !form.can_create_hub })}
                   className={clsx(
                     'relative h-6 w-11 rounded-full transition-colors',
-                    form.can_create_hub ? 'bg-brand-500' : 'bg-neutral-300 dark:bg-neutral-700'
+                    form.can_create_hub ? 'bg-brand-500' : 'bg-neutral-300'
                   )}
                 >
-                  <span className={clsx('absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white dark:bg-neutral-900 shadow-sm transition-transform', form.can_create_hub && 'translate-x-5')} />
+                  <span className={clsx('absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform', form.can_create_hub && 'translate-x-5')} />
                 </button>
               </label>
             </div>
@@ -426,22 +426,22 @@ export default function Users() {
 
           {form.role !== 'super_admin' && (
             <div>
-              <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
-                Assigned Hubs {form.role === 'supervisor' && <span className="text-xs text-neutral-500 dark:text-neutral-400">(select one only)</span>}
-                {!isSuperAdmin && <span className="text-xs text-neutral-500 dark:text-neutral-400 ml-1">(your hubs only)</span>}
+              <label className="block text-sm font-medium text-neutral-700 mb-1.5">
+                Assigned Hubs {form.role === 'supervisor' && <span className="text-xs text-neutral-500">(select one only)</span>}
+                {!isSuperAdmin && <span className="text-xs text-neutral-500 ml-1">(your hubs only)</span>}
               </label>
-              <div className="max-h-44 overflow-y-auto rounded-xl border border-neutral-200 dark:border-neutral-800/70 divide-y divide-neutral-200 dark:divide-neutral-800">
+              <div className="max-h-44 overflow-y-auto rounded-xl border border-neutral-200 divide-y divide-neutral-200">
                 {hubs.map((h) => (
                   <label
                     key={h.id}
                     className={clsx(
-                      'flex items-center gap-3 px-3.5 py-2.5 cursor-pointer transition hover:bg-neutral-100 dark:hover:bg-neutral-950',
-                      selectedHubIds.includes(h.id) && 'bg-brand-50 dark:bg-brand-600/15/40'
+                      'flex items-center gap-3 px-3.5 py-2.5 cursor-pointer transition hover:bg-neutral-100',
+                      selectedHubIds.includes(h.id) && 'bg-brand-50'
                     )}
                   >
                     <div className={clsx(
                       'flex h-5 w-5 items-center justify-center rounded-md border-2 transition',
-                      selectedHubIds.includes(h.id) ? 'bg-brand-500 border-brand-500' : 'border-neutral-300 dark:border-neutral-700'
+                      selectedHubIds.includes(h.id) ? 'bg-brand-500 border-brand-500' : 'border-neutral-300'
                     )}>
                       {selectedHubIds.includes(h.id) && <Check className="h-3.5 w-3.5 text-white" />}
                     </div>
@@ -452,8 +452,8 @@ export default function Users() {
                       className="sr-only"
                     />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300 truncate">{h.name}</p>
-                      <p className="text-xs text-neutral-500 dark:text-neutral-400 font-mono">{h.code}</p>
+                      <p className="text-sm font-medium text-neutral-700 truncate">{h.name}</p>
+                      <p className="text-xs text-neutral-500 font-mono">{h.code}</p>
                     </div>
                   </label>
                 ))}

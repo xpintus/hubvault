@@ -181,7 +181,7 @@ export default function Privacy() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-neutral-50 dark:from-neutral-950">
+      <section className="relative overflow-hidden bg-gradient-to-br from-neutral-50">
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <div className="flex items-center gap-3 mb-6">
             <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600/15 text-brand-600 ring-1 ring-brand-600/30">
@@ -189,7 +189,7 @@ export default function Privacy() {
             </div>
             <span className="text-sm font-semibold text-brand-600 uppercase tracking-wide">Legal</span>
           </div>
-          <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 leading-[1.15]">
+          <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-neutral-900 leading-[1.15]">
             Privacy Policy
           </h1>
           <p className="mt-4 text-sm text-neutral-500 font-medium">Last Updated: {lastUpdated}</p>
@@ -197,11 +197,11 @@ export default function Privacy() {
       </section>
 
       {/* Content */}
-      <section className="py-16 lg:py-20 bg-neutral-50 dark:bg-neutral-900">
+      <section className="py-16 lg:py-20 bg-neutral-50">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           {/* Table of contents */}
-          <div className="card p-6 mb-10 bg-neutral-50 dark:bg-neutral-900/60">
-            <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-4">Table of Contents</h2>
+          <div className="card p-6 mb-10 bg-neutral-50">
+            <h2 className="text-sm font-semibold text-neutral-900 mb-4">Table of Contents</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
               {SECTIONS.map((section, idx) => (
                 <a
@@ -219,13 +219,13 @@ export default function Privacy() {
           <div className="space-y-10">
             {SECTIONS.map((section, idx) => (
               <section key={section.id} id={section.id} className="scroll-mt-24">
-                <h2 className="text-xl font-bold text-neutral-900 dark:text-neutral-100 flex items-start gap-3">
+                <h2 className="text-xl font-bold text-neutral-900 flex items-start gap-3">
                   <span className="text-brand-600 text-sm font-bold mt-1.5 tabular-nums shrink-0">{String(idx + 1).padStart(2, '0')}</span>
                   {section.title}
                 </h2>
                 <div className="mt-3 pl-8 space-y-3">
                   {section.body.map((para, i) => (
-                    <p key={i} className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">{para}</p>
+                    <p key={i} className="text-sm text-neutral-500 leading-relaxed">{para}</p>
                   ))}
                 </div>
               </section>
@@ -233,14 +233,14 @@ export default function Privacy() {
           </div>
 
           {/* Contact CTA */}
-          <div className="mt-12 card p-6 bg-brand-50 dark:bg-brand-600/15/30 border-brand-600/30">
+          <div className="mt-12 card p-6 bg-brand-50 border-brand-600/30">
             <div className="flex items-start gap-4">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white shrink-0">
                 <Mail className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Questions about your privacy?</p>
-                <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+                <p className="text-sm font-semibold text-neutral-900">Questions about your privacy?</p>
+                <p className="mt-1 text-sm text-neutral-500">
                   Email us at{' '}
                   <a href="mailto:privacy@hubvault.in" className="font-semibold text-brand-600 hover:text-brand-600">
                     privacy@hubvault.in

@@ -146,7 +146,7 @@ export default function ManualDuesModal({
         <div className="mt-5 space-y-4">
           {/* Rider Selection & Search */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
               Rider Name / Employee <span className="text-rose-500">*</span>
             </label>
             <div className="space-y-2">
@@ -155,12 +155,12 @@ export default function ManualDuesModal({
                 placeholder="Search by rider name, FE ID or phone..."
                 value={riderSearch}
                 onChange={(e) => setRiderSearch(e.target.value)}
-                className="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 px-3 py-2 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full text-xs rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               <select
                 value={selectedRiderId}
                 onChange={(e) => setSelectedRiderId(e.target.value)}
-                className="w-full text-sm font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full text-sm font-medium rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
                 <option value="">-- Select Rider --</option>
                 {filteredRiders.map((c) => (
@@ -174,24 +174,24 @@ export default function ManualDuesModal({
 
           {/* Auto-Fetched Details Card */}
           {selectedRider && (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
               <div>
-                <span className="text-slate-500 dark:text-slate-400 block">Rider / FE ID</span>
-                <span className="font-semibold text-slate-900 dark:text-white flex items-center gap-1 mt-0.5">
+                <span className="text-slate-500 block">Rider / FE ID</span>
+                <span className="font-semibold text-slate-900 flex items-center gap-1 mt-0.5">
                   <Hash className="h-3 w-3 text-indigo-500" />
                   {selectedRider.employee_id}
                 </span>
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400 block">Mobile Number</span>
-                <span className="font-semibold text-slate-900 dark:text-white flex items-center gap-1 mt-0.5">
+                <span className="text-slate-500 block">Mobile Number</span>
+                <span className="font-semibold text-slate-900 flex items-center gap-1 mt-0.5">
                   <Phone className="h-3 w-3 text-emerald-500" />
                   {selectedRider.phone || 'N/A'}
                 </span>
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400 block">Assigned Hub</span>
-                <span className="font-semibold text-slate-900 dark:text-white flex items-center gap-1 mt-0.5">
+                <span className="text-slate-500 block">Assigned Hub</span>
+                <span className="font-semibold text-slate-900 flex items-center gap-1 mt-0.5">
                   <Building2 className="h-3 w-3 text-amber-500" />
                   {selectedHub?.name || 'Main Hub'}
                 </span>
@@ -202,7 +202,7 @@ export default function ManualDuesModal({
           {/* Row 2: Dues Date, Category, Amount */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Dues Date <span className="text-rose-500">*</span>
               </label>
               <div className="relative">
@@ -210,19 +210,19 @@ export default function ManualDuesModal({
                   type="date"
                   value={duesDate}
                   onChange={(e) => setDuesDate(e.target.value)}
-                  className="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full text-xs rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Dues Category <span className="text-rose-500">*</span>
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as RiderDueCategory)}
-                className="w-full text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full text-xs font-medium rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               >
                 {DUES_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -233,7 +233,7 @@ export default function ManualDuesModal({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Dues Amount (₹) <span className="text-rose-500">*</span>
               </label>
               <input
@@ -243,14 +243,14 @@ export default function ManualDuesModal({
                 step="any"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full text-sm font-bold rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-rose-600 dark:text-rose-400 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                className="w-full text-sm font-bold rounded-xl border border-slate-200 bg-white px-3 py-2 text-rose-600 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500"
               />
             </div>
           </div>
 
           {/* Row 3: Description / Reason */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
               Description / Reason <span className="text-rose-500">*</span>
             </label>
             <input
@@ -258,14 +258,14 @@ export default function ManualDuesModal({
               placeholder="e.g. COD cash short during evening closing, customer change not handed over"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full text-xs rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
           {/* Row 4: Reference ID / AWB & Remarks */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Reference ID / AWB (Optional)
               </label>
               <input
@@ -273,12 +273,12 @@ export default function ManualDuesModal({
                 placeholder="e.g. AWB-12883492 or DRS-8821"
                 value={referenceId}
                 onChange={(e) => setReferenceId(e.target.value)}
-                className="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
+                className="w-full text-xs rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Remarks (Optional)
               </label>
               <input
@@ -286,14 +286,14 @@ export default function ManualDuesModal({
                 placeholder="Supervisor notes or settlement commitment"
                 value={remarks}
                 onChange={(e) => setRemarks(e.target.value)}
-                className="w-full text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full text-xs rounded-xl border border-slate-200 bg-white px-3 py-2 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
             </div>
           </div>
         </div>
 
         {/* Modal Actions */}
-        <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-end gap-2.5">
+        <div className="mt-6 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-end gap-2.5">
           <Button variant="ghost" onClick={onClose} disabled={saving} className="w-full sm:w-auto">
             Cancel
           </Button>

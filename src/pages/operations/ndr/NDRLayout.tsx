@@ -67,7 +67,7 @@ export default function NDRLayout() {
       </div>
 
       {/* Operations Sub-Navigation Bar */}
-      <div className="ndr-nav no-scrollbar sticky top-1 z-10 overflow-x-auto rounded-2xl border border-neutral-200/80 bg-white/90 p-1.5 shadow-[0_16px_45px_-32px_rgba(15,23,42,.65)] backdrop-blur-xl dark:border-white/10 dark:bg-neutral-900/90">
+      <div className="ndr-nav no-scrollbar sticky top-1 z-10 overflow-x-auto rounded-2xl border border-neutral-200/80 bg-white/90 p-1.5 shadow-[0_16px_45px_-32px_rgba(15,23,42,.65)] backdrop-blur-xl">
         <nav className="flex min-w-max gap-1">
           {NAV_TABS.map((tab) => {
             const Icon = tab.icon;
@@ -80,7 +80,7 @@ export default function NDRLayout() {
                     'group flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all duration-200',
                     isActive
                       ? 'bg-gradient-to-r from-brand-600 to-indigo-600 text-white font-bold shadow-md shadow-indigo-500/20'
-                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800/50'
+                      : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
                   )
                 }
               >

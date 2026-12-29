@@ -121,13 +121,13 @@ export default function TrialSignup() {
             <div className="mx-auto mb-5 rounded-2xl bg-brand-600/15 p-5 text-brand-600 ring-1 ring-brand-600/20 animate-scale-in">
               <CheckCircle2 className="h-12 w-12" />
             </div>
-            <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">Your Free HubVault Account Is Ready!</h1>
-            <p className="mt-3 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
+            <h1 className="text-2xl font-bold text-neutral-900">Your Free HubVault Account Is Ready!</h1>
+            <p className="mt-3 text-sm text-neutral-500 leading-relaxed">
               Your HubVault workspace is active with full free access. No subscription, license key, or payment is required. Redirecting you to the dashboard…
             </p>
-            <div className="mt-4 rounded-xl bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 p-4 text-left">
+            <div className="mt-4 rounded-xl bg-[var(--card-bg)] border border-neutral-200 p-4 text-left">
               <p className="text-xs text-neutral-500 mb-1">Your login email</p>
-              <p className="text-sm font-semibold text-neutral-800 dark:text-neutral-200">{form.email}</p>
+              <p className="text-sm font-semibold text-neutral-800">{form.email}</p>
             </div>
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <Link to="/login" className="flex-1">
@@ -157,14 +157,14 @@ export default function TrialSignup() {
             <UserPlus className="h-7 w-7" />
           </div>
           <span className="inline-flex rounded-full bg-emerald-500/10 px-4 py-1.5 text-xs font-black uppercase tracking-wider text-emerald-600">100% Free Forever</span>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">Create Your Free HubVault Account</h1>
-          <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed max-w-md mx-auto">
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900">Create Your Free HubVault Account</h1>
+          <p className="mt-2 text-sm text-neutral-500 leading-relaxed max-w-md mx-auto">
             Create your Hub Admin account and use every HubVault feature completely free. No payment, license key, or credit card required.
           </p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
-        <Card className="bg-gradient-to-br from-brand-700 to-violet-700 p-7 text-white">
+        <Card className="bg-[#101D36] p-7 text-white">
           <p className="text-xs font-black uppercase tracking-[.18em] text-cyan-200">Free forever</p>
           <p className="mt-4 text-5xl font-black">₹0</p>
           <p className="mt-2 text-sm text-white/70">No card · No expiry · No subscriptions</p>
@@ -174,7 +174,7 @@ export default function TrialSignup() {
           {/* Free badge */}
           <div className="mb-6 flex items-center gap-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-4 py-3">
             <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-            <p className="text-xs text-emerald-700 dark:text-emerald-400 font-medium">
+            <p className="text-xs text-emerald-700 font-medium">
               HubVault is 100% free forever — your account will never expire and no payment is required.
             </p>
           </div>

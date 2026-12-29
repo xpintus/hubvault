@@ -44,7 +44,7 @@ import * as XLSX from 'xlsx';
 const _modeConfig: Record<RecoveryPaymentMode, { icon: typeof Banknote; color: string; badge: string }> = {
   cash: { icon: Banknote, color: 'text-brand-600', badge: 'bg-brand-600/15 text-brand-600 ring-brand-600/30' },
   online: { icon: Smartphone, color: 'text-blue-400', badge: 'bg-blue-500/10 text-blue-400 ring-blue-200/60' },
-  other: { icon: Wallet, color: 'text-neutral-500 dark:text-neutral-400', badge: 'bg-neutral-100 dark:bg-neutral-900 text-neutral-500 dark:text-neutral-400 ring-neutral-200 dark:ring-neutral-700/60' },
+  other: { icon: Wallet, color: 'text-neutral-500', badge: 'bg-neutral-100 text-neutral-500 ring-neutral-200' },
 };
 
 export interface EmployeeRecoveryGroup {
@@ -454,19 +454,19 @@ export default function RecoveryPage() {
 
   const accentMap: Record<string, string> = {
     blue: 'bg-blue-500/10 text-blue-400 ring-blue-100',
-    brand: 'bg-brand-50 dark:bg-brand-600/15 text-brand-600 ring-brand-600/30',
+    brand: 'bg-brand-50 text-brand-600 ring-brand-600/30',
     emerald: 'bg-emerald-50 text-emerald-600 ring-emerald-100',
-    slate: 'bg-neutral-100 dark:bg-neutral-900 text-neutral-500 ring-neutral-200 dark:ring-neutral-800',
+    slate: 'bg-neutral-100 text-neutral-500 ring-neutral-200',
   };
 
   return (
     <div className="space-y-6 max-w-full overflow-x-hidden">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">Recovery Management</h1>
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900">Recovery Management</h1>
           <p className="mt-1 text-xs sm:text-sm text-neutral-500">Record and track employee-level payments collected against outstanding dues.</p>
           <div className="mt-2 flex items-center gap-2 text-xs text-neutral-500">
-            <Calendar className="h-4 w-4 text-neutral-500 dark:text-neutral-400" />
+            <Calendar className="h-4 w-4 text-neutral-500" />
             {formatDate(from)} — {formatDate(to)}
           </div>
         </div>
@@ -496,7 +496,7 @@ export default function RecoveryPage() {
                 <c.icon className="h-4 w-4" />
               </div>
               <p className="mt-2 text-xs font-medium text-neutral-500">{c.label}</p>
-              <p className="mt-1 text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">{formatINR(c.value)}</p>
+              <p className="mt-1 text-xl sm:text-2xl font-bold text-neutral-900 tabular-nums">{formatINR(c.value)}</p>
               <p className="mt-1 text-[11px] text-neutral-400">{c.sub}</p>
             </Card>
           ))}
@@ -546,7 +546,7 @@ export default function RecoveryPage() {
       {/* Employee-Level Recovery Summary Table & Cards */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+          <h2 className="text-sm font-bold text-neutral-900 flex items-center gap-2">
             <Users className="h-4 w-4 text-brand-600" />
             Employee Recovery Overview ({employeeGroups.length} Employees)
           </h2>
@@ -570,7 +570,7 @@ export default function RecoveryPage() {
             <Card className="hidden md:block overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="bg-neutral-50 dark:bg-neutral-950/80 text-neutral-500 text-xs uppercase tracking-wide">
+                  <thead className="bg-neutral-50 text-neutral-500 text-xs uppercase tracking-wide">
                     <tr>
                       <th className="text-left px-5 py-3 font-semibold">Employee</th>
                       <th className="text-right px-4 py-3 font-semibold">Active Dues</th>
@@ -583,15 +583,15 @@ export default function RecoveryPage() {
                       <th className="text-right px-5 py-3 font-semibold">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                  <tbody className="divide-y divide-neutral-200">
                     {employeeGroups.map((emp) => (
-                      <tr key={emp.collectorId} className="group hover:bg-neutral-50 dark:hover:bg-neutral-950/70 transition-colors">
+                      <tr key={emp.collectorId} className="group hover:bg-neutral-50 transition-colors">
                         <td className="px-5 py-3.5">
-                          <p className="font-bold text-neutral-900 dark:text-neutral-100">{emp.collectorName}</p>
+                          <p className="font-bold text-neutral-900">{emp.collectorName}</p>
                           <p className="text-xs text-neutral-400 font-mono">{emp.employeeId} · {emp.phone}</p>
                         </td>
                         <td className="px-4 py-3.5 text-right font-medium tabular-nums">{emp.activeDueCount}</td>
-                        <td className="px-4 py-3.5 text-right font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">{formatINR(emp.totalOriginal)}</td>
+                        <td className="px-4 py-3.5 text-right font-bold text-neutral-900 tabular-nums">{formatINR(emp.totalOriginal)}</td>
                         <td className="px-4 py-3.5 text-right font-medium text-emerald-600 tabular-nums">{formatINR(emp.totalRecovered)}</td>
                         <td className={clsx('px-4 py-3.5 text-right font-bold tabular-nums', emp.currentOutstanding > 0 ? 'text-red-500' : 'text-neutral-400')}>
                           {formatINR(emp.currentOutstanding)}
@@ -643,11 +643,11 @@ export default function RecoveryPage() {
             {/* Mobile View: Gallery Cards (< 768px / md:hidden) */}
             <div className="grid grid-cols-1 gap-3 md:hidden w-full max-w-full">
               {employeeGroups.map((emp) => (
-                <Card key={emp.collectorId} className="p-4 space-y-3 border border-neutral-200 dark:border-neutral-800 w-full min-w-0 shadow-sm">
+                <Card key={emp.collectorId} className="p-4 space-y-3 border border-neutral-200 w-full min-w-0 shadow-sm">
                   {/* Header */}
-                  <div className="flex items-start justify-between gap-2 border-b border-neutral-200 dark:border-neutral-800 pb-2.5">
+                  <div className="flex items-start justify-between gap-2 border-b border-neutral-200 pb-2.5">
                     <div className="min-w-0">
-                      <p className="font-bold text-base text-neutral-900 dark:text-neutral-100 truncate">{emp.collectorName}</p>
+                      <p className="font-bold text-base text-neutral-900 truncate">{emp.collectorName}</p>
                       <p className="text-xs text-neutral-400 font-mono mt-0.5">{emp.employeeId}</p>
                       <p className="text-xs text-neutral-500 font-mono mt-0.5">Phone: {emp.phone}</p>
                     </div>
@@ -662,10 +662,10 @@ export default function RecoveryPage() {
                   </div>
 
                   {/* Summary Metric Grid */}
-                  <div className="grid grid-cols-3 gap-1.5 p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-center text-xs border border-neutral-200/60 dark:border-neutral-800/60">
+                  <div className="grid grid-cols-3 gap-1.5 p-2.5 rounded-lg bg-neutral-50 text-center text-xs border border-neutral-200/60">
                     <div>
                       <p className="text-neutral-500 text-[11px]">Original</p>
-                      <p className="font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">{formatINR(emp.totalOriginal)}</p>
+                      <p className="font-bold text-neutral-900 tabular-nums">{formatINR(emp.totalOriginal)}</p>
                     </div>
                     <div>
                       <p className="text-emerald-600 text-[11px]">Recovered</p>
@@ -680,19 +680,19 @@ export default function RecoveryPage() {
                   </div>
 
                   {/* Dates & Dues Details */}
-                  <div className="grid grid-cols-2 gap-2 text-xs text-neutral-600 dark:text-neutral-400 px-1">
+                  <div className="grid grid-cols-2 gap-2 text-xs text-neutral-600 px-1">
                     <div>
                       <span className="text-neutral-500">Active Dues: </span>
-                      <span className="font-bold text-neutral-900 dark:text-neutral-100">{emp.activeDueCount} entries</span>
+                      <span className="font-bold text-neutral-900">{emp.activeDueCount} entries</span>
                     </div>
                     <div>
                       <span className="text-neutral-500">Oldest Due: </span>
-                      <span className="font-semibold text-neutral-800 dark:text-neutral-200">{formatDate(emp.oldestDueDate)}</span>
+                      <span className="font-semibold text-neutral-800">{formatDate(emp.oldestDueDate)}</span>
                     </div>
                   </div>
 
                   {/* Actions */}
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-neutral-200">
                     {canManage && emp.currentOutstanding > 0 && (
                       <Button
                         size="sm"
@@ -759,15 +759,15 @@ export default function RecoveryPage() {
             </Select>
 
             {selectedCollector && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-neutral-50 dark:bg-neutral-950 p-3 rounded-xl border border-neutral-200 dark:border-neutral-800">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-neutral-50 p-3 rounded-xl border border-neutral-200">
                 <div>
                   <p className="text-xs text-neutral-500">Employee Name</p>
-                  <p className="font-bold text-neutral-900 dark:text-neutral-100">{selectedCollector.name}</p>
+                  <p className="font-bold text-neutral-900">{selectedCollector.name}</p>
                   <p className="text-xs text-neutral-400 font-mono">{selectedCollector.employee_id}</p>
                 </div>
                 <div>
                   <p className="text-xs text-neutral-500">Active Dues Count</p>
-                  <p className="font-bold text-neutral-900 dark:text-neutral-100">{modalActiveDues.length} entries</p>
+                  <p className="font-bold text-neutral-900">{modalActiveDues.length} entries</p>
                 </div>
                 <div>
                   <p className="text-xs text-red-500 font-semibold">Total Outstanding</p>
@@ -825,23 +825,23 @@ export default function RecoveryPage() {
 
             {/* FIFO Allocation Preview */}
             {safeAmount(recoveryAmount) > 0 && selectedCollectorId && (
-              <div className="space-y-2 border-t border-neutral-200 dark:border-neutral-800 pt-3">
-                <div className="flex items-center justify-between text-xs font-bold text-neutral-800 dark:text-neutral-200">
+              <div className="space-y-2 border-t border-neutral-200 pt-3">
+                <div className="flex items-center justify-between text-xs font-bold text-neutral-800">
                   <span>Live Outstanding Impact:</span>
                   <span className="tabular-nums">
                     ₹{modalEmployeeOutstanding.toLocaleString('en-IN')} $\rightarrow$ ₹{Math.max(0, modalEmployeeOutstanding - safeAmount(recoveryAmount)).toLocaleString('en-IN')}
                   </span>
                 </div>
 
-                <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden text-xs">
-                  <div className="bg-neutral-100 dark:bg-neutral-900 px-3 py-2 font-bold text-neutral-600 dark:text-neutral-400">
+                <div className="rounded-xl border border-neutral-200 overflow-hidden text-xs">
+                  <div className="bg-neutral-100 px-3 py-2 font-bold text-neutral-600">
                     FIFO Allocation Preview (Oldest Dues First):
                   </div>
-                  <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                  <div className="divide-y divide-neutral-200">
                     {modalFIFOPreview.map((item) => (
-                      <div key={item.due.id} className="p-3 flex justify-between items-center bg-neutral-50/50 dark:bg-neutral-950/50">
+                      <div key={item.due.id} className="p-3 flex justify-between items-center bg-neutral-50/50">
                         <div>
-                          <p className="font-semibold text-neutral-900 dark:text-neutral-100">
+                          <p className="font-semibold text-neutral-900">
                             {item.due.source === 'manual_old_due' || item.due.collection_entry_id === null ? 'Manual Old Due' : 'Collection Shortage'} ({formatDate(item.due.due_date)})
                           </p>
                           <p className="text-[11px] text-neutral-500">
@@ -873,9 +873,9 @@ export default function RecoveryPage() {
           footer={<Button variant="outline" onClick={() => setHistoryCollector(null)} className="min-h-[44px]">Close History</Button>}
         >
           <div className="space-y-4">
-            <div className="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-xl">
+            <div className="overflow-x-auto border border-neutral-200 rounded-xl">
               <table className="w-full text-sm">
-                <thead className="bg-neutral-100 dark:bg-neutral-900 text-neutral-500 text-xs uppercase tracking-wide">
+                <thead className="bg-neutral-100 text-neutral-500 text-xs uppercase tracking-wide">
                   <tr>
                     <th className="text-left px-4 py-3 font-semibold">Date</th>
                     <th className="text-right px-4 py-3 font-semibold text-emerald-600">Recovery Amount</th>
@@ -885,7 +885,7 @@ export default function RecoveryPage() {
                     <th className="text-right px-4 py-3 font-semibold">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                <tbody className="divide-y divide-neutral-200">
                   {recoveries.filter(r => (r.collector_id === historyCollector.id || r.collector?.id === historyCollector.id)).length === 0 ? (
                     <tr>
                       <td colSpan={6} className="text-center py-6 text-neutral-500">No recovery history transactions found.</td>
@@ -894,12 +894,12 @@ export default function RecoveryPage() {
                     recoveries
                       .filter(r => (r.collector_id === historyCollector.id || r.collector?.id === historyCollector.id))
                       .map((r) => (
-                        <tr key={r.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-950/70 transition-colors">
+                        <tr key={r.id} className="hover:bg-neutral-50 transition-colors">
                           <td className="px-4 py-3 font-medium tabular-nums">{formatDate(r.recovery_date)}</td>
                           <td className="px-4 py-3 text-right font-bold text-emerald-600 tabular-nums">{formatINR(r.amount)}</td>
                           <td className="px-4 py-3 font-mono text-xs">{(r.payment_mode || 'cash').toUpperCase()}</td>
                           <td className="px-4 py-3 font-mono text-xs">{r.reference_number || '—'}</td>
-                          <td className="px-4 py-3 text-xs text-neutral-600 dark:text-neutral-400 italic">{r.notes || '—'}</td>
+                          <td className="px-4 py-3 text-xs text-neutral-600 italic">{r.notes || '—'}</td>
                           <td className="px-4 py-3 text-right">
                             {canManage && (
                               <button

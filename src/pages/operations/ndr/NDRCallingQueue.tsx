@@ -103,20 +103,20 @@ export default function NDRCallingQueue() {
   const getAttemptBadge = (attempts: number = 1) => {
     if (attempts <= 1) {
       return (
-        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 inline-flex items-center gap-1">
+        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 border border-emerald-500/30 inline-flex items-center gap-1">
           <Sparkles className="h-3 w-3" /> Fresh (Attempt 1)
         </span>
       );
     }
     if (attempts === 2) {
       return (
-        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/30 inline-flex items-center gap-1">
+        <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-500/10 text-orange-600 border border-orange-500/30 inline-flex items-center gap-1">
           <Truck className="h-3 w-3" /> Reattempt (Attempt 2)
         </span>
       );
     }
     return (
-      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30 inline-flex items-center gap-1">
+      <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-red-500/10 text-red-600 border border-red-500/30 inline-flex items-center gap-1">
         <Truck className="h-3 w-3" /> Reattempt (Attempt {attempts})
       </span>
     );
@@ -124,9 +124,9 @@ export default function NDRCallingQueue() {
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 shadow-soft flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="p-4 rounded-2xl bg-[var(--card-bg)] border border-neutral-200 shadow-soft flex flex-col sm:flex-row items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+          <h2 className="text-base font-bold text-neutral-900 flex items-center gap-2">
             <PhoneCall className="h-5 w-5 text-purple-600" /> Calling Queue
           </h2>
           <p className="text-xs text-neutral-500">
@@ -135,12 +135,12 @@ export default function NDRCallingQueue() {
         </div>
 
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
-          <div className="flex items-center gap-1.5 bg-neutral-50 dark:bg-neutral-900 px-3 py-1.5 rounded-xl border border-neutral-200 dark:border-neutral-800 text-xs">
+          <div className="flex items-center gap-1.5 bg-neutral-50 px-3 py-1.5 rounded-xl border border-neutral-200 text-xs">
             <Filter className="h-3.5 w-3.5 text-neutral-400" />
             <select
               value={attemptsFilter}
               onChange={(e) => setAttemptsFilter(e.target.value)}
-              className="bg-transparent font-semibold text-neutral-800 dark:text-neutral-200 focus:outline-none"
+              className="bg-transparent font-semibold text-neutral-800 focus:outline-none"
             >
               <option value="ALL">All Pending Calls</option>
               <option value="fresh">Fresh Shipments (Attempt 1)</option>
@@ -148,37 +148,37 @@ export default function NDRCallingQueue() {
             </select>
           </div>
 
-          <div className="flex min-w-[170px] flex-1 items-center gap-1.5 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-xs dark:border-neutral-800 dark:bg-neutral-900 sm:flex-none">
+          <div className="flex min-w-[170px] flex-1 items-center gap-1.5 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-xs sm:flex-none">
             <select
               aria-label="Filter by executive"
               value={executiveFilter}
               onChange={(e) => setExecutiveFilter(e.target.value)}
-              className="w-full bg-transparent font-semibold text-neutral-800 focus:outline-none dark:text-neutral-200"
+              className="w-full bg-transparent font-semibold text-neutral-800 focus:outline-none"
             >
               <option value="ALL">All Executives</option>
               {executiveOptions.map((executive) => <option key={executive} value={executive}>{executive}</option>)}
             </select>
           </div>
 
-          <div className="flex min-w-[180px] flex-1 items-center gap-1.5 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-xs dark:border-neutral-800 dark:bg-neutral-900 sm:flex-none">
+          <div className="flex min-w-[180px] flex-1 items-center gap-1.5 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-xs sm:flex-none">
             <select
               aria-label="Filter by NDR reason"
               value={reasonFilter}
               onChange={(e) => setReasonFilter(e.target.value)}
-              className="w-full bg-transparent font-semibold text-neutral-800 focus:outline-none dark:text-neutral-200"
+              className="w-full bg-transparent font-semibold text-neutral-800 focus:outline-none"
             >
               <option value="ALL">All Reasons</option>
               {reasonOptions.map((reason) => <option key={reason} value={reason}>{reason}</option>)}
             </select>
           </div>
 
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-purple-500/10 text-purple-600 border border-purple-500/20">
             {filteredShipments.length}{filteredShipments.length !== shipments.length ? ` / ${shipments.length}` : ''} Pending Calls
           </span>
         </div>
       </div>
 
-      <div className="rounded-2xl bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 shadow-soft overflow-hidden">
+      <div className="rounded-2xl bg-[var(--card-bg)] border border-neutral-200 shadow-soft overflow-hidden">
         {loading ? (
           <div className="py-16 text-center text-neutral-500 flex flex-col items-center gap-2">
             <RefreshCw className="h-6 w-6 animate-spin text-purple-600" />
@@ -189,7 +189,7 @@ export default function NDRCallingQueue() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-neutral-50 dark:bg-neutral-900/60 text-neutral-500 font-semibold border-b border-neutral-200 dark:border-neutral-800">
+              <thead className="bg-neutral-50 text-neutral-500 font-semibold border-b border-neutral-200">
                 <tr>
                   <th className="px-4 py-3">AWB</th>
                   <th className="px-4 py-3">Type & Attempt</th>
@@ -201,17 +201,17 @@ export default function NDRCallingQueue() {
                   <th className="px-4 py-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              <tbody className="divide-y divide-neutral-200">
                 {filteredShipments.map((s) => (
-                  <tr key={s.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/30">
+                  <tr key={s.id} className="hover:bg-neutral-50">
                     <td className="px-4 py-3"><AWBCopyButton awb={s.awb_number} /></td>
                     <td className="px-4 py-3">{getAttemptBadge(s.total_attempts)}</td>
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-neutral-900 dark:text-neutral-100">{s.consignee_name || '-'}</p>
+                      <p className="font-semibold text-neutral-900">{s.consignee_name || '-'}</p>
                       <p className="text-[11px] text-neutral-500">{s.client_name || '-'}</p>
                     </td>
                     <td className="px-4 py-3 font-medium">{s.delivery_executive || '-'}</td>
-                    <td className="px-4 py-3 text-amber-600 dark:text-amber-400 font-medium">{s.original_ndr_reason || '-'}</td>
+                    <td className="px-4 py-3 text-amber-600 font-medium">{s.original_ndr_reason || '-'}</td>
                     <td className="px-4 py-3">
                       <NDRStatusBadge status={s.ndr_workflow_status} size="sm" />
                     </td>

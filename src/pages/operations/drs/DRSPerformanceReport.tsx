@@ -562,11 +562,11 @@ export default function DRSPerformanceReport() {
   };
 
   return (
-    <div className="drs-pro mx-auto max-w-[1700px] space-y-6 font-sans text-neutral-900 antialiased transition-colors dark:text-neutral-100">
+    <div className="drs-pro mx-auto max-w-[1700px] space-y-6 font-sans text-neutral-900 antialiased transition-colors">
       {/* ========================================================= */}
       {/* HEADER: REPORT METADATA & ACTION CONTROLS                */}
       {/* ========================================================= */}
-      <header className="drs-hero relative overflow-hidden rounded-[30px] border border-indigo-700/50 bg-gradient-to-br from-slate-950 via-indigo-950 to-brand-900 p-5 text-white shadow-[0_28px_70px_-36px_rgba(49,46,129,.9)] sm:p-7">
+      <header className="drs-hero relative overflow-hidden rounded-[30px] border border-indigo-700/50 bg-[#101D36] p-5 text-white shadow-[0_28px_70px_-36px_rgba(49,46,129,.9)] sm:p-7">
         <div aria-hidden="true" className="drs-hero-glow drs-hero-glow-right pointer-events-none rounded-full bg-violet-400/20 blur-3xl" />
         <div aria-hidden="true" className="drs-hero-glow drs-hero-glow-bottom pointer-events-none rounded-full bg-cyan-400/10 blur-3xl" />
         <div className="relative grid gap-7 xl:grid-cols-[minmax(0,1fr)_minmax(420px,auto)] xl:items-start">
@@ -703,10 +703,10 @@ export default function DRSPerformanceReport() {
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-neutral-900 uppercase tracking-wider">
                 DRS â†’ NDR Auto-Sync Complete
               </h4>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-600 dark:text-neutral-300 font-mono mt-0.5">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-600 font-mono mt-0.5">
                 <span>UNDEL Sent to NDR: <strong className="text-brand-600 font-bold">{ndrSyncResult.undelSentToNdr}</strong></span>
                 <span>â€¢</span>
                 <span>New NDR Created: <strong className="text-emerald-600 font-bold">{ndrSyncResult.newNdrCreated}</strong></span>
@@ -730,7 +730,7 @@ export default function DRSPerformanceReport() {
       {/* ========================================================= */}
       {/* NAVIGATION TABS (ROUNDED PILL TABS)                        */}
       {/* ========================================================= */}
-      <div className="drs-tabs rounded-2xl border border-neutral-200/80 bg-white/90 p-1.5 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-neutral-900/90">
+      <div className="drs-tabs rounded-2xl border border-neutral-200/80 bg-white/90 p-1.5 shadow-sm backdrop-blur-xl">
         <nav className="flex flex-wrap gap-1">
           {[
             { id: 'OVERVIEW', label: 'Overview', icon: LayoutDashboard },
@@ -750,7 +750,7 @@ export default function DRSPerformanceReport() {
               className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-all duration-200 ${
                 activeTab === t.id
                   ? 'bg-gradient-to-r from-brand-600 to-indigo-600 text-white shadow-md shadow-indigo-500/20'
-                  : 'text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800'
+                  : 'text-neutral-600 hover:bg-neutral-100'
               }`}
             >
               <t.icon className="h-3.5 w-3.5" />
@@ -764,19 +764,19 @@ export default function DRSPerformanceReport() {
       {/* INITIAL EMPTY / LOADING STATE                             */}
       {/* ========================================================= */}
       {isLoading ? (
-        <div className="p-16 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-center space-y-3">
+        <div className="p-16 rounded-2xl bg-white border border-neutral-200 text-center space-y-3">
           <RefreshCw className="h-8 w-8 animate-spin text-brand-600 mx-auto" />
           <p className="text-xs font-bold text-neutral-500">Restoring report snapshot...</p>
         </div>
       ) : !summary ? (
-        <div className="relative overflow-hidden rounded-[28px] border border-brand-200/70 bg-gradient-to-br from-white via-indigo-50/60 to-cyan-50/50 p-6 text-center shadow-[0_28px_70px_-52px_rgba(79,70,229,.8)] dark:border-brand-500/20 dark:from-neutral-900 dark:via-indigo-950/30 dark:to-cyan-950/20 sm:p-12">
+        <div className="relative overflow-hidden rounded-[28px] border border-brand-200/70 bg-gradient-to-br from-white via-indigo-50/60 to-cyan-50/50 p-6 text-center shadow-[0_28px_70px_-52px_rgba(79,70,229,.8)] sm:p-12">
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand-400/10 blur-3xl" />
           <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-[24px] bg-gradient-to-br from-brand-600 to-violet-500 text-white shadow-xl shadow-brand-500/25">
             <Upload className="h-9 w-9" />
           </div>
           <div className="relative mt-6">
             <p className="text-[10px] font-black uppercase tracking-[.2em] text-brand-600">Start your analysis</p>
-            <h3 className="mt-2 text-2xl font-black tracking-tight text-neutral-950 dark:text-white sm:text-3xl">Upload DRS Performance Report</h3>
+            <h3 className="mt-2 text-2xl font-black tracking-tight text-neutral-950 sm:text-3xl">Upload DRS Performance Report</h3>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-neutral-500">
               Select a daily DRS Excel or CSV file to calculate executive analytics and save permanent snapshots.
             </p>
@@ -784,7 +784,7 @@ export default function DRSPerformanceReport() {
           <div className="relative mx-auto mt-6 grid max-w-2xl gap-2 sm:grid-cols-3">
             {[['Instant parsing', FileSpreadsheet], ['Employee insights', User], ['Saved snapshots', Save]].map(([label, Icon]) => {
               const FeatureIcon = Icon as typeof FileSpreadsheet;
-              return <div key={label as string} className="flex items-center justify-center gap-2 rounded-xl border border-white/80 bg-white/70 px-3 py-2.5 text-xs font-bold text-neutral-600 shadow-sm dark:border-white/5 dark:bg-white/5 dark:text-neutral-300"><FeatureIcon className="h-4 w-4 text-brand-600" />{label as string}</div>;
+              return <div key={label as string} className="flex items-center justify-center gap-2 rounded-xl border border-white/80 bg-white/70 px-3 py-2.5 text-xs font-bold text-neutral-600 shadow-sm"><FeatureIcon className="h-4 w-4 text-brand-600" />{label as string}</div>;
             })}
           </div>
           {parsingProgress ? (
@@ -814,14 +814,14 @@ export default function DRSPerformanceReport() {
           {/* TAB 1: OVERVIEW PAGE                                      */}
           {/* ========================================================= */}
           {activeTab === 'OVERVIEW' && filteredSummary && (
-            <div className="drs-surface space-y-5 rounded-[28px] border border-neutral-200/70 bg-gradient-to-br from-slate-50 via-white to-indigo-50/50 p-4 shadow-sm dark:border-neutral-800 dark:from-neutral-950 dark:via-neutral-950 dark:to-indigo-950/20 sm:p-6">
+            <div className="drs-surface space-y-5 rounded-[28px] border border-neutral-200/70 bg-gradient-to-br from-slate-50 via-white to-indigo-50/50 p-4 shadow-sm sm:p-6">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-600">Performance snapshot</p>
-                  <h2 className="mt-1 text-xl font-black tracking-tight text-neutral-950 dark:text-white sm:text-2xl">Delivery Overview</h2>
-                  <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">Live operational health across OFD, attempts and payment modes.</p>
+                  <h2 className="mt-1 text-xl font-black tracking-tight text-neutral-950 sm:text-2xl">Delivery Overview</h2>
+                  <p className="mt-1 text-xs text-neutral-500">Live operational health across OFD, attempts and payment modes.</p>
                 </div>
-                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300">
+                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-bold text-emerald-700">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
                   {filteredSummary.overallDeliveryPct >= 80 ? 'On track' : 'Needs attention'}
                 </div>
@@ -831,14 +831,14 @@ export default function DRSPerformanceReport() {
               {/* ----------------------------------------------------- */}
               <div className="drs-kpi-grid grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
                 {/* 1. Total Shipments */}
-                <button type="button" onClick={() => openShipmentRegister('ALL')} className="group relative min-h-[142px] snap-start overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg dark:border-neutral-800 dark:bg-neutral-900 sm:p-5">
+                <button type="button" onClick={() => openShipmentRegister('ALL')} className="group relative min-h-[142px] snap-start overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg sm:p-5">
                   <div className="absolute inset-x-0 top-0 h-1 bg-slate-400" />
                   <div className="flex h-full flex-col justify-between gap-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 flex items-center justify-between">
                     <span>Total Shipments</span>
-                    <span className="rounded-xl bg-slate-100 p-2 dark:bg-neutral-800"><Package className="h-4 w-4 text-slate-500" /></span>
+                    <span className="rounded-xl bg-slate-100 p-2"><Package className="h-4 w-4 text-slate-500" /></span>
                   </div>
-                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-4xl">
+                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-neutral-900 sm:text-4xl">
                     {filteredSummary.totalOfd}
                   </span>
                   <span className="flex items-center justify-between text-[10px] font-semibold text-neutral-400"><span>Unique AWBs</span><span className="text-brand-600 transition-transform group-hover:translate-x-1">View shipments â†’</span></span>
@@ -846,78 +846,78 @@ export default function DRSPerformanceReport() {
                 </button>
 
                 {/* 2. Pending OFD */}
-                <button type="button" onClick={() => setActiveTab('OFD')} className="group relative min-h-[142px] snap-start overflow-hidden rounded-2xl border border-amber-200/80 bg-gradient-to-br from-white to-amber-50 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg dark:border-amber-900/60 dark:from-neutral-900 dark:to-amber-950/30 sm:p-5">
+                <button type="button" onClick={() => setActiveTab('OFD')} className="group relative min-h-[142px] snap-start overflow-hidden rounded-2xl border border-amber-200/80 bg-gradient-to-br from-white to-amber-50 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg sm:p-5">
                   <div className="absolute inset-x-0 top-0 h-1 bg-amber-500" />
                   <div className="flex h-full flex-col justify-between gap-4">
-                    <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                    <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                       <span>Out on Road</span>
-                      <span className="rounded-xl bg-amber-100 p-2 dark:bg-amber-950"><Truck className="h-4 w-4 text-amber-600" /></span>
+                      <span className="rounded-xl bg-amber-100 p-2"><Truck className="h-4 w-4 text-amber-600" /></span>
                     </div>
-                    <span className="font-mono text-3xl font-black leading-none tracking-tight text-amber-600 dark:text-amber-400 sm:text-4xl">{pendingOfdRows.length}</span>
+                    <span className="font-mono text-3xl font-black leading-none tracking-tight text-amber-600 sm:text-4xl">{pendingOfdRows.length}</span>
                     <span className="text-[10px] font-bold text-amber-600">Neither DEL nor UNDEL â€” view â†’</span>
                   </div>
                 </button>
 
                 {/* 3. Delivered */}
-                <button type="button" onClick={() => openShipmentRegister('DELIVERED')} className="group relative min-h-[142px] overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-white to-emerald-50 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-emerald-900/60 dark:from-neutral-900 dark:to-emerald-950/30 sm:p-5">
+                <button type="button" onClick={() => openShipmentRegister('DELIVERED')} className="group relative min-h-[142px] overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-white to-emerald-50 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-5">
                   <div className="absolute inset-x-0 top-0 h-1 bg-emerald-500" /><div className="flex h-full flex-col justify-between gap-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 flex items-center justify-between">
                     <span>Delivered</span>
-                    <span className="rounded-xl bg-emerald-100 p-2 dark:bg-emerald-950"><CheckCircle2 className="h-4 w-4 text-emerald-600" /></span>
+                    <span className="rounded-xl bg-emerald-100 p-2"><CheckCircle2 className="h-4 w-4 text-emerald-600" /></span>
                   </div>
-                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-emerald-600 dark:text-emerald-400 sm:text-4xl">
+                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-emerald-600 sm:text-4xl">
                     {filteredSummary.totalDelivered}
                   </span>
                   <span className="flex items-center justify-between text-[10px] font-bold text-emerald-600"><span>{filteredSummary.overallDeliveryPct}% success rate</span><span className="transition-transform group-hover:translate-x-1">View â†’</span></span></div>
                 </button>
 
                 {/* 3. Pending */}
-                <button type="button" onClick={() => openShipmentRegister('UNDELIVERED')} className="group relative min-h-[142px] overflow-hidden rounded-2xl border border-rose-200/70 bg-gradient-to-br from-white to-rose-50 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-rose-900/60 dark:from-neutral-900 dark:to-rose-950/30 sm:p-5">
+                <button type="button" onClick={() => openShipmentRegister('UNDELIVERED')} className="group relative min-h-[142px] overflow-hidden rounded-2xl border border-rose-200/70 bg-gradient-to-br from-white to-rose-50 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-5">
                   <div className="absolute inset-x-0 top-0 h-1 bg-rose-500" /><div className="flex h-full flex-col justify-between gap-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 flex items-center justify-between">
                     <span>Undelivered</span>
-                    <span className="rounded-xl bg-rose-100 p-2 dark:bg-rose-950"><Clock className="h-4 w-4 text-rose-600" /></span>
+                    <span className="rounded-xl bg-rose-100 p-2"><Clock className="h-4 w-4 text-rose-600" /></span>
                   </div>
-                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-rose-600 dark:text-rose-400 sm:text-4xl">
+                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-rose-600 sm:text-4xl">
                     {filteredSummary.totalUndel}
                   </span>
                   <span className="flex items-center justify-between text-[10px] font-bold text-rose-600"><span>Active undelivered</span><span className="transition-transform group-hover:translate-x-1">View remarks â†’</span></span></div>
                 </button>
 
                 {/* 4. Overall Delivery % */}
-                <div className="relative min-h-[142px] overflow-hidden rounded-2xl border border-indigo-200/70 bg-gradient-to-br from-white to-indigo-50 p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-indigo-900/60 dark:from-neutral-900 dark:to-indigo-950/30 sm:p-5">
+                <div className="relative min-h-[142px] overflow-hidden rounded-2xl border border-indigo-200/70 bg-gradient-to-br from-white to-indigo-50 p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-5">
                   <div className="absolute inset-x-0 top-0 h-1 bg-indigo-500" /><div className="flex h-full flex-col justify-between gap-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 flex items-center justify-between">
                     <span>Overall %</span>
-                    <span className="rounded-xl bg-indigo-100 p-2 dark:bg-indigo-950"><TrendingUp className="h-4 w-4 text-indigo-600" /></span>
+                    <span className="rounded-xl bg-indigo-100 p-2"><TrendingUp className="h-4 w-4 text-indigo-600" /></span>
                   </div>
-                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-indigo-600 dark:text-indigo-400 sm:text-4xl">
+                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-indigo-600 sm:text-4xl">
                     {filteredSummary.overallDeliveryPct}%
                   </span>
                   <span className="text-[10px] font-semibold text-neutral-400">Overall efficiency</span></div>
                 </div>
 
                 {/* 5. First Attempt % */}
-                <div className="relative min-h-[142px] overflow-hidden rounded-2xl border border-blue-200/70 bg-gradient-to-br from-white to-blue-50 p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-blue-900/60 dark:from-neutral-900 dark:to-blue-950/30 sm:p-5">
+                <div className="relative min-h-[142px] overflow-hidden rounded-2xl border border-blue-200/70 bg-gradient-to-br from-white to-blue-50 p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-5">
                   <div className="absolute inset-x-0 top-0 h-1 bg-blue-500" /><div className="flex h-full flex-col justify-between gap-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 flex items-center justify-between">
                     <span>1st Attempt %</span>
-                    <span className="rounded-xl bg-blue-100 p-2 dark:bg-blue-950"><Target className="h-4 w-4 text-blue-600" /></span>
+                    <span className="rounded-xl bg-blue-100 p-2"><Target className="h-4 w-4 text-blue-600" /></span>
                   </div>
-                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-blue-600 dark:text-blue-400 sm:text-4xl">
+                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-blue-600 sm:text-4xl">
                     {filteredSummary.firstAttemptDeliveryPct}%
                   </span>
                   <span className="text-[10px] font-bold text-blue-600">{filteredSummary.firstAttemptDelivered} / {filteredSummary.firstAttemptOfd} delivered</span></div>
                 </div>
 
                 {/* 6. Reattempt % */}
-                <div className="relative min-h-[142px] overflow-hidden rounded-2xl border border-violet-200/70 bg-gradient-to-br from-white to-violet-50 p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-violet-900/60 dark:from-neutral-900 dark:to-violet-950/30 sm:p-5">
+                <div className="relative min-h-[142px] overflow-hidden rounded-2xl border border-violet-200/70 bg-gradient-to-br from-white to-violet-50 p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-lg sm:p-5">
                   <div className="absolute inset-x-0 top-0 h-1 bg-violet-500" /><div className="flex h-full flex-col justify-between gap-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center justify-between">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 flex items-center justify-between">
                     <span>Reattempt %</span>
-                    <span className="rounded-xl bg-violet-100 p-2 dark:bg-violet-950"><RotateCcw className="h-4 w-4 text-violet-600" /></span>
+                    <span className="rounded-xl bg-violet-100 p-2"><RotateCcw className="h-4 w-4 text-violet-600" /></span>
                   </div>
-                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-violet-600 dark:text-violet-400 sm:text-4xl">
+                  <span className="font-mono text-3xl font-black leading-none tracking-tight text-violet-600 sm:text-4xl">
                     {filteredSummary.reattemptDeliveryPct}%
                   </span>
                   <span className="text-[10px] font-bold text-violet-600">{filteredSummary.reattemptDelivered} / {filteredSummary.reattemptOfd} delivered</span></div>
@@ -929,17 +929,17 @@ export default function DRSPerformanceReport() {
               {/* ----------------------------------------------------- */}
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {/* 1. Total COD Value */}
-                <button type="button" onClick={() => setActiveTab('COD')} className="group relative min-h-[120px] overflow-hidden rounded-2xl border border-purple-200/80 bg-gradient-to-br from-white to-purple-50/40 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-300 hover:shadow-md dark:border-purple-900/60 dark:from-neutral-900 dark:to-purple-950/20 sm:p-5">
+                <button type="button" onClick={() => setActiveTab('COD')} className="group relative min-h-[120px] overflow-hidden rounded-2xl border border-purple-200/80 bg-gradient-to-br from-white to-purple-50/40 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-300 hover:shadow-md sm:p-5">
                   <div className="absolute inset-x-0 top-0 h-1 bg-purple-500" />
                   <div className="flex h-full flex-col justify-between gap-3">
-                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
+                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-purple-700">
                       <span>Total COD Value</span>
-                      <span className="rounded-xl bg-purple-100 p-1.5 dark:bg-purple-950"><Banknote className="h-4 w-4 text-purple-600" /></span>
+                      <span className="rounded-xl bg-purple-100 p-1.5"><Banknote className="h-4 w-4 text-purple-600" /></span>
                     </div>
-                    <span className="font-mono text-2xl font-black leading-none tracking-tight text-purple-700 dark:text-purple-300 sm:text-3xl">
+                    <span className="font-mono text-2xl font-black leading-none tracking-tight text-purple-700 sm:text-3xl">
                       {formatINR(paymentMetrics.codTotalAmount)}
                     </span>
-                    <div className="flex items-center justify-between text-[10px] font-semibold text-purple-600/80 dark:text-purple-400">
+                    <div className="flex items-center justify-between text-[10px] font-semibold text-purple-600/80">
                       <span>{paymentMetrics.codOfd} COD shipments</span>
                       <span className="transition-transform group-hover:translate-x-0.5">Details →</span>
                     </div>
@@ -947,17 +947,17 @@ export default function DRSPerformanceReport() {
                 </button>
 
                 {/* 2. Delivered COD Collected */}
-                <button type="button" onClick={() => setActiveTab('COD')} className="group relative min-h-[120px] overflow-hidden rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-white to-emerald-50/40 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md dark:border-emerald-900/60 dark:from-neutral-900 dark:to-emerald-950/20 sm:p-5">
+                <button type="button" onClick={() => setActiveTab('COD')} className="group relative min-h-[120px] overflow-hidden rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-white to-emerald-50/40 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md sm:p-5">
                   <div className="absolute inset-x-0 top-0 h-1 bg-emerald-500" />
                   <div className="flex h-full flex-col justify-between gap-3">
-                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                       <span>Delivered COD Collected</span>
-                      <span className="rounded-xl bg-emerald-100 p-1.5 dark:bg-emerald-950"><CheckCircle2 className="h-4 w-4 text-emerald-600" /></span>
+                      <span className="rounded-xl bg-emerald-100 p-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-600" /></span>
                     </div>
-                    <span className="font-mono text-2xl font-black leading-none tracking-tight text-emerald-600 dark:text-emerald-400 sm:text-3xl">
+                    <span className="font-mono text-2xl font-black leading-none tracking-tight text-emerald-600 sm:text-3xl">
                       {formatINR(paymentMetrics.codDeliveredAmount)}
                     </span>
-                    <div className="flex items-center justify-between text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                    <div className="flex items-center justify-between text-[10px] font-bold text-emerald-600">
                       <span>{paymentMetrics.codDelivered} delivered</span>
                       <span>{paymentMetrics.codDeliveryPct}% collection</span>
                     </div>
@@ -965,17 +965,17 @@ export default function DRSPerformanceReport() {
                 </button>
 
                 {/* 3. Pending COD Amount */}
-                <button type="button" onClick={() => setActiveTab('COD')} className="group relative min-h-[120px] overflow-hidden rounded-2xl border border-amber-200/80 bg-gradient-to-br from-white to-amber-50/40 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md dark:border-amber-900/60 dark:from-neutral-900 dark:to-amber-950/20 sm:p-5">
+                <button type="button" onClick={() => setActiveTab('COD')} className="group relative min-h-[120px] overflow-hidden rounded-2xl border border-amber-200/80 bg-gradient-to-br from-white to-amber-50/40 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md sm:p-5">
                   <div className="absolute inset-x-0 top-0 h-1 bg-amber-500" />
                   <div className="flex h-full flex-col justify-between gap-3">
-                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-amber-700">
                       <span>Pending COD Amount</span>
-                      <span className="rounded-xl bg-amber-100 p-1.5 dark:bg-amber-950"><Clock className="h-4 w-4 text-amber-600" /></span>
+                      <span className="rounded-xl bg-amber-100 p-1.5"><Clock className="h-4 w-4 text-amber-600" /></span>
                     </div>
-                    <span className="font-mono text-2xl font-black leading-none tracking-tight text-amber-600 dark:text-amber-400 sm:text-3xl">
+                    <span className="font-mono text-2xl font-black leading-none tracking-tight text-amber-600 sm:text-3xl">
                       {formatINR(paymentMetrics.codPendingAmount)}
                     </span>
-                    <div className="flex items-center justify-between text-[10px] font-semibold text-amber-700 dark:text-amber-400">
+                    <div className="flex items-center justify-between text-[10px] font-semibold text-amber-700">
                       <span>{paymentMetrics.codPending} pending COD</span>
                       <span>Out on road / NDR</span>
                     </div>
@@ -983,17 +983,17 @@ export default function DRSPerformanceReport() {
                 </button>
 
                 {/* 4. Total Prepaid Value */}
-                <button type="button" onClick={() => setActiveTab('PREPAID')} className="group relative min-h-[120px] overflow-hidden rounded-2xl border border-blue-200/80 bg-gradient-to-br from-white to-blue-50/40 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md dark:border-blue-900/60 dark:from-neutral-900 dark:to-blue-950/20 sm:p-5">
+                <button type="button" onClick={() => setActiveTab('PREPAID')} className="group relative min-h-[120px] overflow-hidden rounded-2xl border border-blue-200/80 bg-gradient-to-br from-white to-blue-50/40 p-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md sm:p-5">
                   <div className="absolute inset-x-0 top-0 h-1 bg-blue-500" />
                   <div className="flex h-full flex-col justify-between gap-3">
-                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+                    <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-blue-700">
                       <span>Total Prepaid Value</span>
-                      <span className="rounded-xl bg-blue-100 p-1.5 dark:bg-blue-950"><CreditCard className="h-4 w-4 text-blue-600" /></span>
+                      <span className="rounded-xl bg-blue-100 p-1.5"><CreditCard className="h-4 w-4 text-blue-600" /></span>
                     </div>
-                    <span className="font-mono text-2xl font-black leading-none tracking-tight text-blue-600 dark:text-blue-400 sm:text-3xl">
+                    <span className="font-mono text-2xl font-black leading-none tracking-tight text-blue-600 sm:text-3xl">
                       {formatINR(paymentMetrics.prepaidTotalAmount)}
                     </span>
-                    <div className="flex items-center justify-between text-[10px] font-semibold text-blue-600 dark:text-blue-400">
+                    <div className="flex items-center justify-between text-[10px] font-semibold text-blue-600">
                       <span>{paymentMetrics.prepaidOfd} prepaid shipments</span>
                       <span>{formatINR(paymentMetrics.prepaidDeliveredAmount)} DEL</span>
                     </div>
@@ -1006,9 +1006,9 @@ export default function DRSPerformanceReport() {
               {/* ----------------------------------------------------- */}
               <div className="grid grid-cols-1 gap-4 text-xs md:grid-cols-2 xl:grid-cols-3">
                 {/* 1. Delivery Trend Chart */}
-                <div className="min-h-[220px] space-y-4 rounded-2xl border border-neutral-200/80 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900">
-                  <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
-                    <h3 className="font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wider text-xs flex items-center gap-2">
+                <div className="min-h-[220px] space-y-4 rounded-2xl border border-neutral-200/80 bg-white p-5 shadow-sm transition hover:shadow-md">
+                  <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
+                    <h3 className="font-bold text-neutral-900 uppercase tracking-wider text-xs flex items-center gap-2">
                       <TrendingUp className="h-4 w-4 text-emerald-600" /> Delivery Trend Efficiency
                     </h3>
                     <span className="font-mono font-bold text-emerald-600">{filteredSummary.overallDeliveryPct}%</span>
@@ -1016,9 +1016,9 @@ export default function DRSPerformanceReport() {
                   <div className="space-y-2 pt-1">
                     <div className="flex items-center justify-between">
                       <span className="text-neutral-500 font-medium">Target Efficiency</span>
-                      <span className="font-mono font-bold text-neutral-700 dark:text-neutral-300">80.00%</span>
+                      <span className="font-mono font-bold text-neutral-700">80.00%</span>
                     </div>
-                    <div className="h-3 w-full overflow-hidden rounded-full bg-neutral-100 p-0.5 dark:bg-neutral-800">
+                    <div className="h-3 w-full overflow-hidden rounded-full bg-neutral-100 p-0.5">
                       <div
                         className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-emerald-600 shadow-sm transition-all duration-500"
                         style={{ width: `${Math.min(filteredSummary.overallDeliveryPct, 100)}%` }}
@@ -1029,14 +1029,14 @@ export default function DRSPerformanceReport() {
                 </div>
 
                 {/* 2. Delivery Status Donut / Pie Breakdown */}
-                <div className="min-h-[220px] space-y-4 rounded-2xl border border-neutral-200/80 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900">
-                  <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
-                    <h3 className="font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wider text-xs flex items-center gap-2">
+                <div className="min-h-[220px] space-y-4 rounded-2xl border border-neutral-200/80 bg-white p-5 shadow-sm transition hover:shadow-md">
+                  <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
+                    <h3 className="font-bold text-neutral-900 uppercase tracking-wider text-xs flex items-center gap-2">
                       <PieIcon className="h-4 w-4 text-brand-600" /> Delivery Status Breakdown
                     </h3>
                   </div>
                   <div className="space-y-3 pt-1">
-                    <div className="flex h-3 w-full overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
+                    <div className="flex h-3 w-full overflow-hidden rounded-full bg-neutral-100">
                       <div className="bg-emerald-500" style={{ width: `${Math.min(filteredSummary.overallDeliveryPct, 100)}%` }} />
                       <div className="bg-rose-500" style={{ width: `${Math.min((filteredSummary.totalUndel / Math.max(filteredSummary.totalOfd, 1)) * 100, 100)}%` }} />
                       <div className="bg-violet-500" style={{ width: `${Math.min((filteredSummary.totalRto / Math.max(filteredSummary.totalOfd, 1)) * 100, 100)}%` }} />
@@ -1061,17 +1061,17 @@ export default function DRSPerformanceReport() {
                 </div>
 
                 {/* 3. Top 5 Employees */}
-                <div className="min-h-[220px] space-y-3 rounded-2xl border border-neutral-200/80 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900">
-                  <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
-                    <h3 className="font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wider text-xs flex items-center gap-1.5">
+                <div className="min-h-[220px] space-y-3 rounded-2xl border border-neutral-200/80 bg-white p-5 shadow-sm transition hover:shadow-md">
+                  <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
+                    <h3 className="font-bold text-neutral-900 uppercase tracking-wider text-xs flex items-center gap-1.5">
                       <User className="h-4 w-4 text-brand-600" /> Top 5 Employees
                     </h3>
                     <button onClick={() => setActiveTab('EMPLOYEE')} className="text-[11px] font-semibold text-brand-600 hover:underline">View All</button>
                   </div>
                   <div className="space-y-1.5">
                     {filteredEmployeeMetrics.slice(0, 5).map((e, idx) => (
-                      <div key={e.employee_name} className="flex items-center justify-between rounded-xl bg-neutral-50 px-2.5 py-2 dark:bg-neutral-800/50">
-                        <span className="flex min-w-0 items-center gap-2 font-bold text-neutral-900 dark:text-neutral-100"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white text-[10px] text-brand-600 shadow-sm dark:bg-neutral-900">{idx + 1}</span><span className="truncate">{e.employee_name}</span></span>
+                      <div key={e.employee_name} className="flex items-center justify-between rounded-xl bg-neutral-50 px-2.5 py-2">
+                        <span className="flex min-w-0 items-center gap-2 font-bold text-neutral-900"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-white text-[10px] text-brand-600 shadow-sm">{idx + 1}</span><span className="truncate">{e.employee_name}</span></span>
                         <span className="font-mono font-bold text-emerald-600">{e.overall_delivery_pct}%</span>
                       </div>
                     ))}
@@ -1079,16 +1079,16 @@ export default function DRSPerformanceReport() {
                 </div>
 
                 {/* 4. Top NDR Reasons */}
-                <div className="min-h-[190px] space-y-3 rounded-2xl border border-rose-200/70 bg-gradient-to-br from-white to-rose-50/60 p-5 shadow-sm transition hover:shadow-md dark:border-rose-900/50 dark:from-neutral-900 dark:to-rose-950/20">
-                  <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
+                <div className="min-h-[190px] space-y-3 rounded-2xl border border-rose-200/70 bg-gradient-to-br from-white to-rose-50/60 p-5 shadow-sm transition hover:shadow-md">
+                  <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
                     <h3 className="font-bold text-rose-600 uppercase tracking-wider text-xs flex items-center gap-1.5">
                       <ShieldAlert className="h-4 w-4" /> Top NDR Reasons
                     </h3>
                   </div>
                   <div className="space-y-1.5">
                     {reasonMetrics.slice(0, 5).map((r) => (
-                      <div key={r.reason} className="flex items-center justify-between rounded-xl border border-rose-100 bg-white/80 px-2.5 py-2 dark:border-rose-900/40 dark:bg-neutral-900/60">
-                        <span className="truncate max-w-[170px] font-semibold text-neutral-800 dark:text-neutral-200">{r.reason}</span>
+                      <div key={r.reason} className="flex items-center justify-between rounded-xl border border-rose-100 bg-white/80 px-2.5 py-2">
+                        <span className="truncate max-w-[170px] font-semibold text-neutral-800">{r.reason}</span>
                         <span className="font-bold font-mono text-rose-600">{r.count} AWBs</span>
                       </div>
                     ))}
@@ -1096,58 +1096,58 @@ export default function DRSPerformanceReport() {
                 </div>
 
                 {/* 5. COD Summary */}
-                <div className="min-h-[190px] space-y-4 rounded-2xl border border-violet-200/70 bg-gradient-to-br from-white to-violet-50 p-5 shadow-sm transition hover:shadow-md dark:border-violet-900/50 dark:from-neutral-900 dark:to-violet-950/30">
-                  <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
+                <div className="min-h-[190px] space-y-4 rounded-2xl border border-violet-200/70 bg-gradient-to-br from-white to-violet-50 p-5 shadow-sm transition hover:shadow-md">
+                  <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
                     <h3 className="font-bold text-purple-600 uppercase tracking-wider text-xs flex items-center gap-1.5">
                       <Banknote className="h-4 w-4" /> COD Summary
                     </h3>
                     <span className="font-mono font-bold text-purple-600">FAD: {paymentMetrics.codFadPercent}%</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
-                    <div><span className="text-neutral-400 block text-[10px] uppercase font-bold">COD OFD</span><span className="font-bold font-mono text-neutral-900 dark:text-neutral-100">{paymentMetrics.codOfd}</span></div>
+                    <div><span className="text-neutral-400 block text-[10px] uppercase font-bold">COD OFD</span><span className="font-bold font-mono text-neutral-900">{paymentMetrics.codOfd}</span></div>
                     <div><span className="text-neutral-400 block text-[10px] uppercase font-bold">Delivered</span><span className="font-bold font-mono text-emerald-600">{paymentMetrics.codDelivered}</span></div>
                     <div><span className="text-neutral-400 block text-[10px] uppercase font-bold">Pending</span><span className="font-bold font-mono text-amber-600">{paymentMetrics.codPending}</span></div>
                   </div>
-                  <div className="space-y-1.5 border-t border-purple-100 dark:border-purple-900/30 pt-2.5 font-mono text-xs">
+                  <div className="space-y-1.5 border-t border-purple-100 pt-2.5 font-mono text-xs">
                     <div className="flex items-center justify-between">
                       <span className="text-neutral-500 font-sans font-medium">Total COD:</span>
-                      <strong className="text-neutral-900 dark:text-neutral-100 font-bold">{formatINR(paymentMetrics.codTotalAmount)}</strong>
+                      <strong className="text-neutral-900 font-bold">{formatINR(paymentMetrics.codTotalAmount)}</strong>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-emerald-700 dark:text-emerald-400 font-sans font-semibold">Collected:</span>
+                      <span className="text-emerald-700 font-sans font-semibold">Collected:</span>
                       <strong className="text-emerald-600 font-bold">{formatINR(paymentMetrics.codDeliveredAmount)}</strong>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-amber-700 dark:text-amber-400 font-sans font-medium">Pending:</span>
+                      <span className="text-amber-700 font-sans font-medium">Pending:</span>
                       <strong className="text-amber-600 font-bold">{formatINR(paymentMetrics.codPendingAmount)}</strong>
                     </div>
                   </div>
                 </div>
 
                 {/* 6. Prepaid Summary */}
-                <div className="min-h-[190px] space-y-4 rounded-2xl border border-blue-200/70 bg-gradient-to-br from-white to-blue-50 p-5 shadow-sm transition hover:shadow-md dark:border-blue-900/50 dark:from-neutral-900 dark:to-blue-950/30">
-                  <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-2">
+                <div className="min-h-[190px] space-y-4 rounded-2xl border border-blue-200/70 bg-gradient-to-br from-white to-blue-50 p-5 shadow-sm transition hover:shadow-md">
+                  <div className="flex items-center justify-between border-b border-neutral-100 pb-2">
                     <h3 className="font-bold text-blue-600 uppercase tracking-wider text-xs flex items-center gap-1.5">
                       <CreditCard className="h-4 w-4" /> Prepaid Summary
                     </h3>
                     <span className="font-mono font-bold text-blue-600">FAD: {paymentMetrics.prepaidFadPercent}%</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
-                    <div><span className="text-neutral-400 block text-[10px] uppercase font-bold">Prepaid OFD</span><span className="font-bold font-mono text-neutral-900 dark:text-neutral-100">{paymentMetrics.prepaidOfd}</span></div>
+                    <div><span className="text-neutral-400 block text-[10px] uppercase font-bold">Prepaid OFD</span><span className="font-bold font-mono text-neutral-900">{paymentMetrics.prepaidOfd}</span></div>
                     <div><span className="text-neutral-400 block text-[10px] uppercase font-bold">Delivered</span><span className="font-bold font-mono text-emerald-600">{paymentMetrics.prepaidDelivered}</span></div>
                     <div><span className="text-neutral-400 block text-[10px] uppercase font-bold">Pending</span><span className="font-bold font-mono text-amber-600">{paymentMetrics.prepaidPending}</span></div>
                   </div>
-                  <div className="space-y-1.5 border-t border-blue-100 dark:border-blue-900/30 pt-2.5 font-mono text-xs">
+                  <div className="space-y-1.5 border-t border-blue-100 pt-2.5 font-mono text-xs">
                     <div className="flex items-center justify-between">
                       <span className="text-neutral-500 font-sans font-medium">Total Value:</span>
-                      <strong className="text-neutral-900 dark:text-neutral-100 font-bold">{formatINR(paymentMetrics.prepaidTotalAmount)}</strong>
+                      <strong className="text-neutral-900 font-bold">{formatINR(paymentMetrics.prepaidTotalAmount)}</strong>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-emerald-700 dark:text-emerald-400 font-sans font-semibold">Delivered:</span>
+                      <span className="text-emerald-700 font-sans font-semibold">Delivered:</span>
                       <strong className="text-emerald-600 font-bold">{formatINR(paymentMetrics.prepaidDeliveredAmount)}</strong>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-amber-700 dark:text-amber-400 font-sans font-medium">Pending:</span>
+                      <span className="text-amber-700 font-sans font-medium">Pending:</span>
                       <strong className="text-amber-600 font-bold">{formatINR(paymentMetrics.prepaidPendingAmount)}</strong>
                     </div>
                   </div>
@@ -1161,7 +1161,7 @@ export default function DRSPerformanceReport() {
           {/* ========================================================= */}
           {(activeTab === 'TOTAL_SHIPMENTS' || activeTab === 'OFD') && filteredSummary && (
             <div className="space-y-4">
-              <div className="flex flex-col gap-3 rounded-2xl border border-neutral-200/80 bg-gradient-to-r from-slate-950 via-indigo-950 to-brand-900 p-5 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-2xl border border-neutral-200/80 bg-[#101D36] p-5 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-200">Shipment register</p>
                   <h2 className="mt-1 text-xl font-black">{activeTab === 'OFD' ? 'Out on Road Shipments' : shipmentViewFilter === 'DELIVERED' ? 'Delivered Shipments' : shipmentViewFilter === 'UNDELIVERED' ? 'Undelivered Shipments & Remarks' : 'Total Shipments'}</h2>
@@ -1176,10 +1176,10 @@ export default function DRSPerformanceReport() {
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-neutral-200/80 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+              <div className="overflow-hidden rounded-2xl border border-neutral-200/80 bg-white shadow-sm">
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[1050px] text-left text-xs">
-                    <thead className="border-b border-neutral-200 bg-neutral-50 font-bold uppercase tracking-wider text-neutral-500 dark:border-neutral-800 dark:bg-neutral-950/60">
+                    <thead className="border-b border-neutral-200 bg-neutral-50 font-bold uppercase tracking-wider text-neutral-500">
                       <tr>
                         <th className="px-4 py-3">#</th>
                         <th className="px-4 py-3">AWB</th>
@@ -1192,33 +1192,33 @@ export default function DRSPerformanceReport() {
                         <th className="px-4 py-3">Reason</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                    <tbody className="divide-y divide-neutral-100">
                       {shipmentRegisterRows.map((row, index) => (
-                        <tr key={row.waybill_no} className="transition hover:bg-indigo-50/50 dark:hover:bg-indigo-950/20">
+                        <tr key={row.waybill_no} className="transition hover:bg-indigo-50/50">
                           <td className="px-4 py-3 font-mono text-neutral-400">{index + 1}</td>
                           <td className="px-4 py-3 font-mono font-black text-brand-600">{row.waybill_no}</td>
                           <td className="px-4 py-3">
                             <span className={`inline-flex rounded-full border px-2.5 py-1 text-[10px] font-black ${
                               row.shipment_status_normalized === 'Delivered'
-                                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300'
+                                ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                                 : row.shipment_status_normalized === 'Undelivered'
-                                  ? 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300'
-                                  : 'border-neutral-200 bg-neutral-50 text-neutral-600 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300'
+                                  ? 'border-rose-200 bg-rose-50 text-rose-700'
+                                  : 'border-neutral-200 bg-neutral-50 text-neutral-600'
                             }`}>{row.shipment_status_normalized}</span>
                           </td>
-                          <td className="px-4 py-3"><strong className="block text-neutral-900 dark:text-white">{row.employee_name || '-'}</strong><span className="text-[10px] text-neutral-400">{row.partner_name || '-'}</span></td>
-                          <td className="px-4 py-3"><strong className="block max-w-[180px] truncate text-neutral-800 dark:text-neutral-200">{row.consignee || '-'}</strong><span className="block max-w-[180px] truncate text-[10px] text-neutral-400">{row.customer_name || '-'}</span></td>
-                          <td className="px-4 py-3 font-bold text-neutral-700 dark:text-neutral-300">{row.payment_type || '-'}</td>
+                          <td className="px-4 py-3"><strong className="block text-neutral-900">{row.employee_name || '-'}</strong><span className="text-[10px] text-neutral-400">{row.partner_name || '-'}</span></td>
+                          <td className="px-4 py-3"><strong className="block max-w-[180px] truncate text-neutral-800">{row.consignee || '-'}</strong><span className="block max-w-[180px] truncate text-[10px] text-neutral-400">{row.customer_name || '-'}</span></td>
+                          <td className="px-4 py-3 font-bold text-neutral-700">{row.payment_type || '-'}</td>
                           <td className="px-4 py-3 text-right font-mono font-bold">{formatINR(row.amount_payable)}</td>
-                          <td className="px-4 py-3 text-center"><span className="rounded-lg bg-neutral-100 px-2 py-1 font-mono font-bold dark:bg-neutral-800">{row.total_attempts || 1}</span></td>
-                          <td className="min-w-[260px] max-w-[360px] whitespace-normal px-4 py-3 leading-relaxed text-neutral-600 dark:text-neutral-300">{row.reason || 'No remark available'}</td>
+                          <td className="px-4 py-3 text-center"><span className="rounded-lg bg-neutral-100 px-2 py-1 font-mono font-bold">{row.total_attempts || 1}</span></td>
+                          <td className="min-w-[260px] max-w-[360px] whitespace-normal px-4 py-3 leading-relaxed text-neutral-600">{row.reason || 'No remark available'}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-                <div className="border-t border-neutral-200 bg-neutral-50/70 px-4 py-3 text-xs text-neutral-500 dark:border-neutral-800 dark:bg-neutral-950/30">
-                  Showing <strong className="text-neutral-900 dark:text-white">{shipmentRegisterRows.length}</strong> filtered shipments
+                <div className="border-t border-neutral-200 bg-neutral-50/70 px-4 py-3 text-xs text-neutral-500">
+                  Showing <strong className="text-neutral-900">{shipmentRegisterRows.length}</strong> filtered shipments
                 </div>
               </div>
             </div>
@@ -1269,29 +1269,29 @@ export default function DRSPerformanceReport() {
             <div className="space-y-6">
               {/* Summary Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-1">
+                <div className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-1">
                   <span className="text-neutral-500 font-semibold block text-xs">First Attempt OFD</span>
-                  <span className="text-2xl font-black text-neutral-900 dark:text-neutral-100 font-mono">{filteredSummary.firstAttemptOfd}</span>
+                  <span className="text-2xl font-black text-neutral-900 font-mono">{filteredSummary.firstAttemptOfd}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 shadow-sm space-y-1">
-                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold block text-xs">Delivered</span>
+                  <span className="text-emerald-700 font-semibold block text-xs">Delivered</span>
                   <span className="text-2xl font-black text-emerald-600 font-mono">{filteredSummary.firstAttemptDelivered}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-rose-500/5 border border-rose-500/20 shadow-sm space-y-1">
-                  <span className="text-rose-700 dark:text-rose-400 font-semibold block text-xs">Pending</span>
+                  <span className="text-rose-700 font-semibold block text-xs">Pending</span>
                   <span className="text-2xl font-black text-rose-600 font-mono">{filteredSummary.firstAttemptUndel}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-blue-500/5 border border-blue-500/20 shadow-sm space-y-1">
-                  <span className="text-blue-700 dark:text-blue-400 font-semibold block text-xs">Delivery %</span>
+                  <span className="text-blue-700 font-semibold block text-xs">Delivery %</span>
                   <span className="text-2xl font-black text-blue-600 font-mono">{filteredSummary.firstAttemptDeliveryPct}%</span>
                 </div>
               </div>
 
               {/* Employee Table */}
-              <div className="rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm overflow-hidden text-xs">
+              <div className="rounded-2xl bg-white border border-neutral-200/80 shadow-sm overflow-hidden text-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left">
-                    <thead className="bg-neutral-50 dark:bg-neutral-800/50 text-neutral-500 font-semibold border-b border-neutral-200 dark:border-neutral-800">
+                    <thead className="bg-neutral-50 text-neutral-500 font-semibold border-b border-neutral-200">
                       <tr>
                         <th className="px-4 py-3">Rank</th>
                         <th className="px-4 py-3">Employee</th>
@@ -1301,11 +1301,11 @@ export default function DRSPerformanceReport() {
                         <th className="px-4 py-3 font-black text-blue-600">1st Delivery %</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                    <tbody className="divide-y divide-neutral-100">
                       {filteredEmployeeMetrics.map((e, idx) => (
-                        <tr key={e.employee_name} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
+                        <tr key={e.employee_name} className="hover:bg-neutral-50">
                           <td className="px-4 py-3 font-mono font-semibold text-neutral-400">#{idx + 1}</td>
-                          <td className="px-4 py-3 font-bold text-neutral-900 dark:text-neutral-100">{e.employee_name}</td>
+                          <td className="px-4 py-3 font-bold text-neutral-900">{e.employee_name}</td>
                           <td className="px-4 py-3 font-bold font-mono">{e.first_attempt_ofd}</td>
                           <td className="px-4 py-3 font-bold font-mono text-emerald-600">{e.first_attempt_delivered}</td>
                           <td className="px-4 py-3 font-semibold font-mono text-rose-600">{e.first_attempt_undel}</td>
@@ -1326,29 +1326,29 @@ export default function DRSPerformanceReport() {
             <div className="space-y-6">
               {/* Summary Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-1">
+                <div className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-1">
                   <span className="text-neutral-500 font-semibold block text-xs">Reattempt OFD</span>
-                  <span className="text-2xl font-black text-neutral-900 dark:text-neutral-100 font-mono">{filteredSummary.reattemptOfd}</span>
+                  <span className="text-2xl font-black text-neutral-900 font-mono">{filteredSummary.reattemptOfd}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 shadow-sm space-y-1">
-                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold block text-xs">Delivered</span>
+                  <span className="text-emerald-700 font-semibold block text-xs">Delivered</span>
                   <span className="text-2xl font-black text-emerald-600 font-mono">{filteredSummary.reattemptDelivered}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-rose-500/5 border border-rose-500/20 shadow-sm space-y-1">
-                  <span className="text-rose-700 dark:text-rose-400 font-semibold block text-xs">Pending</span>
+                  <span className="text-rose-700 font-semibold block text-xs">Pending</span>
                   <span className="text-2xl font-black text-rose-600 font-mono">{filteredSummary.reattemptUndel}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-purple-500/5 border border-purple-500/20 shadow-sm space-y-1">
-                  <span className="text-purple-700 dark:text-purple-400 font-semibold block text-xs">Delivery %</span>
+                  <span className="text-purple-700 font-semibold block text-xs">Delivery %</span>
                   <span className="text-2xl font-black text-purple-600 font-mono">{filteredSummary.reattemptDeliveryPct}%</span>
                 </div>
               </div>
 
               {/* Employee Table */}
-              <div className="rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm overflow-hidden text-xs">
+              <div className="rounded-2xl bg-white border border-neutral-200/80 shadow-sm overflow-hidden text-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left">
-                    <thead className="bg-neutral-50 dark:bg-neutral-800/50 text-neutral-500 font-semibold border-b border-neutral-200 dark:border-neutral-800">
+                    <thead className="bg-neutral-50 text-neutral-500 font-semibold border-b border-neutral-200">
                       <tr>
                         <th className="px-4 py-3">Rank</th>
                         <th className="px-4 py-3">Employee</th>
@@ -1358,11 +1358,11 @@ export default function DRSPerformanceReport() {
                         <th className="px-4 py-3 font-black text-purple-600">Reattempt Delivery %</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                    <tbody className="divide-y divide-neutral-100">
                       {filteredEmployeeMetrics.map((e, idx) => (
-                        <tr key={e.employee_name} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
+                        <tr key={e.employee_name} className="hover:bg-neutral-50">
                           <td className="px-4 py-3 font-mono font-semibold text-neutral-400">#{idx + 1}</td>
-                          <td className="px-4 py-3 font-bold text-neutral-900 dark:text-neutral-100">{e.employee_name}</td>
+                          <td className="px-4 py-3 font-bold text-neutral-900">{e.employee_name}</td>
                           <td className="px-4 py-3 font-bold font-mono">{e.reattempt_ofd}</td>
                           <td className="px-4 py-3 font-bold font-mono text-emerald-600">{e.reattempt_delivered}</td>
                           <td className="px-4 py-3 font-semibold font-mono text-rose-600">{e.reattempt_undel}</td>
@@ -1383,33 +1383,33 @@ export default function DRSPerformanceReport() {
             <div className="space-y-6">
               {/* Summary Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
-                <div className="p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-1">
+                <div className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-1">
                   <span className="text-neutral-500 font-semibold block text-xs">COD OFD</span>
-                  <span className="text-2xl font-black text-neutral-900 dark:text-neutral-100 font-mono">{paymentMetrics.codOfd}</span>
+                  <span className="text-2xl font-black text-neutral-900 font-mono">{paymentMetrics.codOfd}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 shadow-sm space-y-1">
-                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold block text-xs">COD Delivered</span>
+                  <span className="text-emerald-700 font-semibold block text-xs">COD Delivered</span>
                   <span className="text-2xl font-black text-emerald-600 font-mono">{paymentMetrics.codDelivered}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-rose-500/5 border border-rose-500/20 shadow-sm space-y-1">
-                  <span className="text-rose-700 dark:text-rose-400 font-semibold block text-xs">COD Pending</span>
+                  <span className="text-rose-700 font-semibold block text-xs">COD Pending</span>
                   <span className="text-2xl font-black text-rose-600 font-mono">{paymentMetrics.codPending}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-purple-500/5 border border-purple-500/20 shadow-sm space-y-1">
-                  <span className="text-purple-700 dark:text-purple-400 font-semibold block text-xs">COD FAD %</span>
+                  <span className="text-purple-700 font-semibold block text-xs">COD FAD %</span>
                   <span className="text-2xl font-black text-purple-600 font-mono">{paymentMetrics.codFadPercent}%</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-emerald-600/10 border border-emerald-600/20 shadow-sm space-y-1">
-                  <span className="text-emerald-800 dark:text-emerald-300 font-bold block text-xs">COD Amount</span>
+                  <span className="text-emerald-800 font-bold block text-xs">COD Amount</span>
                   <span className="text-xl font-black text-emerald-600 font-mono">{formatINR(paymentMetrics.codDeliveredAmount)}</span>
                 </div>
               </div>
 
               {/* Employee Table */}
-              <div className="rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm overflow-hidden text-xs">
+              <div className="rounded-2xl bg-white border border-neutral-200/80 shadow-sm overflow-hidden text-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left">
-                    <thead className="bg-neutral-50 dark:bg-neutral-800/50 text-neutral-500 font-semibold border-b border-neutral-200 dark:border-neutral-800">
+                    <thead className="bg-neutral-50 text-neutral-500 font-semibold border-b border-neutral-200">
                       <tr>
                         <th className="px-4 py-3">Rank</th>
                         <th className="px-4 py-3">Employee</th>
@@ -1420,11 +1420,11 @@ export default function DRSPerformanceReport() {
                         <th className="px-4 py-3 text-right">COD Collection</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                    <tbody className="divide-y divide-neutral-100">
                       {filteredEmployeeMetrics.map((e, idx) => (
-                        <tr key={e.employee_name} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
+                        <tr key={e.employee_name} className="hover:bg-neutral-50">
                           <td className="px-4 py-3 font-mono font-semibold text-neutral-400">#{idx + 1}</td>
-                          <td className="px-4 py-3 font-bold text-neutral-900 dark:text-neutral-100">{e.employee_name}</td>
+                          <td className="px-4 py-3 font-bold text-neutral-900">{e.employee_name}</td>
                           <td className="px-4 py-3 font-bold font-mono">{e.cod_ofd}</td>
                           <td className="px-4 py-3 font-bold font-mono text-emerald-600">{e.cod_delivered}</td>
                           <td className="px-4 py-3 font-semibold font-mono text-rose-600">{e.cod_pending}</td>
@@ -1446,33 +1446,33 @@ export default function DRSPerformanceReport() {
             <div className="space-y-6">
               {/* Summary Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
-                <div className="p-4 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm space-y-1">
+                <div className="p-4 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-1">
                   <span className="text-neutral-500 font-semibold block text-xs">Prepaid OFD</span>
-                  <span className="text-2xl font-black text-neutral-900 dark:text-neutral-100 font-mono">{paymentMetrics.prepaidOfd}</span>
+                  <span className="text-2xl font-black text-neutral-900 font-mono">{paymentMetrics.prepaidOfd}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 shadow-sm space-y-1">
-                  <span className="text-emerald-700 dark:text-emerald-400 font-semibold block text-xs">Delivered</span>
+                  <span className="text-emerald-700 font-semibold block text-xs">Delivered</span>
                   <span className="text-2xl font-black text-emerald-600 font-mono">{paymentMetrics.prepaidDelivered}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-rose-500/5 border border-rose-500/20 shadow-sm space-y-1">
-                  <span className="text-rose-700 dark:text-rose-400 font-semibold block text-xs">Pending</span>
+                  <span className="text-rose-700 font-semibold block text-xs">Pending</span>
                   <span className="text-2xl font-black text-rose-600 font-mono">{paymentMetrics.prepaidPending}</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-blue-500/5 border border-blue-500/20 shadow-sm space-y-1">
-                  <span className="text-blue-700 dark:text-blue-400 font-semibold block text-xs">FAD %</span>
+                  <span className="text-blue-700 font-semibold block text-xs">FAD %</span>
                   <span className="text-2xl font-black text-blue-600 font-mono">{paymentMetrics.prepaidFadPercent}%</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-blue-600/10 border border-blue-600/20 shadow-sm space-y-1">
-                  <span className="text-blue-800 dark:text-blue-300 font-bold block text-xs">Amount</span>
+                  <span className="text-blue-800 font-bold block text-xs">Amount</span>
                   <span className="text-xl font-black text-blue-600 font-mono">{formatINR(paymentMetrics.prepaidTotalAmount)}</span>
                 </div>
               </div>
 
               {/* Employee Table */}
-              <div className="rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm overflow-hidden text-xs">
+              <div className="rounded-2xl bg-white border border-neutral-200/80 shadow-sm overflow-hidden text-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left">
-                    <thead className="bg-neutral-50 dark:bg-neutral-800/50 text-neutral-500 font-semibold border-b border-neutral-200 dark:border-neutral-800">
+                    <thead className="bg-neutral-50 text-neutral-500 font-semibold border-b border-neutral-200">
                       <tr>
                         <th className="px-4 py-3">Rank</th>
                         <th className="px-4 py-3">Employee</th>
@@ -1483,11 +1483,11 @@ export default function DRSPerformanceReport() {
                         <th className="px-4 py-3 text-right">Prepaid Amount</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                    <tbody className="divide-y divide-neutral-100">
                       {filteredEmployeeMetrics.map((e, idx) => (
-                        <tr key={e.employee_name} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
+                        <tr key={e.employee_name} className="hover:bg-neutral-50">
                           <td className="px-4 py-3 font-mono font-semibold text-neutral-400">#{idx + 1}</td>
-                          <td className="px-4 py-3 font-bold text-neutral-900 dark:text-neutral-100">{e.employee_name}</td>
+                          <td className="px-4 py-3 font-bold text-neutral-900">{e.employee_name}</td>
                           <td className="px-4 py-3 font-bold font-mono">{e.prepaid_ofd}</td>
                           <td className="px-4 py-3 font-bold font-mono text-emerald-600">{e.prepaid_delivered}</td>
                           <td className="px-4 py-3 font-semibold font-mono text-rose-600">{e.prepaid_pending}</td>
@@ -1506,10 +1506,10 @@ export default function DRSPerformanceReport() {
           {/* TAB 7: CLIENT PAGE                                        */}
           {/* ========================================================= */}
           {activeTab === 'CLIENT' && (
-            <div className="rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm overflow-hidden text-xs">
+            <div className="rounded-2xl bg-white border border-neutral-200/80 shadow-sm overflow-hidden text-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
-                  <thead className="bg-neutral-50 dark:bg-neutral-800/50 text-neutral-500 font-semibold border-b border-neutral-200 dark:border-neutral-800">
+                  <thead className="bg-neutral-50 text-neutral-500 font-semibold border-b border-neutral-200">
                     <tr>
                       <th className="px-4 py-3">Client Name</th>
                       <th className="px-4 py-3 font-bold">Total OFD</th>
@@ -1520,10 +1520,10 @@ export default function DRSPerformanceReport() {
                       <th className="px-4 py-3">Prepaid OFD / DEL</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                  <tbody className="divide-y divide-neutral-100">
                     {clientMetrics.map((c) => (
-                      <tr key={c.client_name} className="hover:bg-neutral-50 dark:hover:bg-neutral-800/40">
-                        <td className="px-4 py-3 font-bold text-neutral-900 dark:text-neutral-100">{c.client_name}</td>
+                      <tr key={c.client_name} className="hover:bg-neutral-50">
+                        <td className="px-4 py-3 font-bold text-neutral-900">{c.client_name}</td>
                         <td className="px-4 py-3 font-bold font-mono">{c.total_ofd}</td>
                         <td className="px-4 py-3 font-bold font-mono text-emerald-600">{c.total_delivered}</td>
                         <td className="px-4 py-3 font-semibold font-mono text-rose-600">{c.total_undel}</td>
@@ -1542,9 +1542,9 @@ export default function DRSPerformanceReport() {
           {/* TAB 8: REPORT HISTORY PAGE                                */}
           {/* ========================================================= */}
           {activeTab === 'HISTORY' && (
-            <div className="rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 shadow-sm p-5 space-y-4 text-xs">
-              <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-3">
-                <span className="font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="rounded-2xl bg-white border border-neutral-200/80 shadow-sm p-5 space-y-4 text-xs">
+              <div className="flex items-center justify-between border-b border-neutral-100 pb-3">
+                <span className="font-bold text-neutral-900 uppercase tracking-wider flex items-center gap-1.5">
                   <History className="h-4 w-4 text-neutral-500" /> Permanent Saved Reports ({historyList.length})
                 </span>
 
@@ -1561,7 +1561,7 @@ export default function DRSPerformanceReport() {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left">
-                    <thead className="bg-neutral-50 dark:bg-neutral-800/50 text-neutral-500 font-semibold border-b border-neutral-200 dark:border-neutral-800">
+                    <thead className="bg-neutral-50 text-neutral-500 font-semibold border-b border-neutral-200">
                       <tr>
                         <th className="px-4 py-3">Date</th>
                         <th className="px-4 py-3">Hub</th>
@@ -1573,17 +1573,17 @@ export default function DRSPerformanceReport() {
                         <th className="px-4 py-3 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800">
+                    <tbody className="divide-y divide-neutral-100">
                       {historyList.map((h) => {
                         const isActive = activeItem?.id === h.id;
                         return (
                           <tr
                             key={h.id}
-                            className={`hover:bg-neutral-50 dark:hover:bg-neutral-800/40 transition ${
-                              isActive ? 'bg-brand-500/5 dark:bg-brand-950/20 font-semibold' : ''
+                            className={`hover:bg-neutral-50 transition ${
+                              isActive ? 'bg-brand-500/5 font-semibold' : ''
                             }`}
                           >
-                            <td className="px-4 py-3 font-bold font-mono text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5">
+                            <td className="px-4 py-3 font-bold font-mono text-neutral-900 flex items-center gap-1.5">
                               {isActive && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />}
                               {h.reportDate}
                             </td>
@@ -1606,21 +1606,21 @@ export default function DRSPerformanceReport() {
                               </button>
                               <button
                                 onClick={() => handleExportExcel()}
-                                className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/40"
+                                className="p-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50"
                                 title="Export Excel"
                               >
                                 <FileSpreadsheet className="h-3.5 w-3.5" />
                               </button>
                               <button
                                 onClick={() => handleExportPDF()}
-                                className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                                className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"
                                 title="Export PDF"
                               >
                                 <FileText className="h-3.5 w-3.5" />
                               </button>
                               <button
                                 onClick={() => handleDeleteHistory(h.id)}
-                                className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                                className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50"
                                 title="Delete"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
@@ -1641,12 +1641,12 @@ export default function DRSPerformanceReport() {
       {/* COMPARE SNAPSHOTS MODAL */}
       {compareModalOpen && compareReportA && compareReportB && comparisonResult && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-2xl w-full max-w-3xl p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-3">
-              <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+          <div className="bg-[var(--card-bg)] border border-neutral-200 rounded-2xl shadow-2xl w-full max-w-3xl p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-3">
+              <h2 className="text-base font-bold text-neutral-900 flex items-center gap-2">
                 <Columns className="h-4 w-4 text-brand-600" /> Side-by-Side Snapshot Comparison
               </h2>
-              <button onClick={() => setCompareModalOpen(false)} className="px-3 py-1 rounded-xl bg-neutral-100 dark:bg-neutral-800 text-xs font-bold">
+              <button onClick={() => setCompareModalOpen(false)} className="px-3 py-1 rounded-xl bg-neutral-100 text-xs font-bold">
                 Close
               </button>
             </div>
@@ -1659,7 +1659,7 @@ export default function DRSPerformanceReport() {
                     const sel = historyList.find((h) => h.id === e.target.value);
                     if (sel && compareReportB) handleTriggerCompare(sel, compareReportB);
                   }}
-                  className="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 font-semibold"
+                  className="w-full p-2 rounded-xl bg-neutral-100 border border-neutral-200 font-semibold"
                 >
                   {historyList.map((h) => (
                     <option key={h.id} value={h.id}>{h.reportDate} - {h.fileName} ({h.overallDeliveryPct}%)</option>
@@ -1674,7 +1674,7 @@ export default function DRSPerformanceReport() {
                     const sel = historyList.find((h) => h.id === e.target.value);
                     if (compareReportA && sel) handleTriggerCompare(compareReportA, sel);
                   }}
-                  className="w-full p-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 font-semibold"
+                  className="w-full p-2 rounded-xl bg-neutral-100 border border-neutral-200 font-semibold"
                 >
                   {historyList.map((h) => (
                     <option key={h.id} value={h.id}>{h.reportDate} - {h.fileName} ({h.overallDeliveryPct}%)</option>
@@ -1684,20 +1684,20 @@ export default function DRSPerformanceReport() {
             </div>
 
             <div className="grid grid-cols-4 gap-3 text-xs pt-2">
-              <div className="p-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-800/80">
+              <div className="p-3.5 rounded-xl bg-neutral-100">
                 <span className="text-neutral-500 block">OFD Change</span>
                 <span className="text-lg font-bold font-mono">{comparisonResult.ofdChange >= 0 ? `+${comparisonResult.ofdChange}` : comparisonResult.ofdChange}</span>
               </div>
               <div className="p-3.5 rounded-xl bg-emerald-500/10">
-                <span className="text-emerald-700 dark:text-emerald-400 block font-semibold">Delivered Change</span>
+                <span className="text-emerald-700 block font-semibold">Delivered Change</span>
                 <span className="text-lg font-bold font-mono text-emerald-600">{comparisonResult.delChange >= 0 ? `+${comparisonResult.delChange}` : comparisonResult.delChange}</span>
               </div>
               <div className="p-3.5 rounded-xl bg-blue-500/10">
-                <span className="text-blue-700 dark:text-blue-400 block font-semibold">Rate Shift</span>
+                <span className="text-blue-700 block font-semibold">Rate Shift</span>
                 <span className="text-lg font-bold font-mono text-blue-600">{comparisonResult.deliveryRateChange >= 0 ? `+${comparisonResult.deliveryRateChange}%` : `${comparisonResult.deliveryRateChange}%`}</span>
               </div>
               <div className="p-3.5 rounded-xl bg-purple-500/10">
-                <span className="text-purple-700 dark:text-purple-400 block font-semibold">COD Amount Shift</span>
+                <span className="text-purple-700 block font-semibold">COD Amount Shift</span>
                 <span className="text-lg font-bold font-mono text-purple-600">{comparisonResult.codAmountChange >= 0 ? `+${formatINR(comparisonResult.codAmountChange)}` : `-${formatINR(Math.abs(comparisonResult.codAmountChange))}`}</span>
               </div>
             </div>

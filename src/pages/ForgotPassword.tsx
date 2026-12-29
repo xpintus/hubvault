@@ -1,5 +1,4 @@
-import { Button,Input } from '@/components/ui/primitives';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { Button, Input } from '@/components/ui/primitives';
 import { useToast } from '@/components/ui/Toast';
 import { supabase } from '@/lib/supabase';
 import {
@@ -149,16 +148,15 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC] dark:bg-[#0F172A] p-6 relative">
+    <div className="min-h-screen flex items-center justify-center bg-[#F5F7FA] p-6 relative">
       <div className="absolute top-5 right-5 flex items-center gap-3">
         <Link
           to="/login"
-          className="flex items-center gap-1.5 text-sm font-medium text-neutral-500 dark:text-neutral-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF1] bg-white px-3 py-1.5 text-xs font-medium text-[#64748B] hover:text-[#101D36] hover:bg-[#F5F7FA] transition-colors"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Back to login</span>
         </Link>
-        <ThemeToggle />
       </div>
 
       <div className="w-full max-w-md animate-slide-up">
@@ -167,7 +165,7 @@ export default function ForgotPassword() {
             <Wallet className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-neutral-800 dark:text-neutral-200">HubVault</h1>
+            <h1 className="text-lg font-bold text-neutral-800">HubVault</h1>
             <p className="text-sm text-neutral-500">Collection Reconciliation Suite</p>
           </div>
         </Link>
@@ -180,7 +178,7 @@ export default function ForgotPassword() {
             return (
               <div key={s} className="flex items-center gap-2 flex-1">
                 <div
-                  className={`h-1.5 rounded-full transition-all duration-300 ${isActive ? 'bg-brand-600 flex-1' : 'bg-neutral-200 dark:bg-neutral-700 flex-1'}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${isActive ? 'bg-brand-600 flex-1' : 'bg-neutral-200 flex-1'}`}
                 />
               </div>
             );
@@ -191,11 +189,11 @@ export default function ForgotPassword() {
         {step === 'email' && (
           <div className="card p-7 space-y-5 animate-fade-in">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-brand-50 dark:bg-brand-600/15 p-2.5 text-brand-600 dark:text-brand-400">
+              <div className="rounded-xl bg-brand-50 p-2.5 text-brand-600">
                 <Mail className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">Forgot Password?</h2>
+                <h2 className="text-xl font-bold text-neutral-800">Forgot Password?</h2>
                 <p className="text-sm text-neutral-500">Enter your email to receive a reset code.</p>
               </div>
             </div>
@@ -222,13 +220,13 @@ export default function ForgotPassword() {
         {step === 'otp' && (
           <div className="card p-7 space-y-5 animate-fade-in">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-brand-50 dark:bg-brand-600/15 p-2.5 text-brand-600 dark:text-brand-400">
+              <div className="rounded-xl bg-brand-50 p-2.5 text-brand-600">
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">Enter Reset Code</h2>
+                <h2 className="text-xl font-bold text-neutral-800">Enter Reset Code</h2>
                 <p className="text-sm text-neutral-500">
-                  We sent an {OTP_LENGTH}-digit code to <span className="font-semibold text-neutral-700 dark:text-neutral-300">{email}</span>
+                  We sent an {OTP_LENGTH}-digit code to <span className="font-semibold text-neutral-700">{email}</span>
                 </p>
               </div>
             </div>
@@ -244,7 +242,7 @@ export default function ForgotPassword() {
                     value={digit}
                     onChange={(e) => handleOtpChange(i, e.target.value)}
                     onKeyDown={(e) => handleOtpKeyDown(i, e)}
-                    className="h-12 w-9 sm:h-14 sm:w-11 rounded-xl border-2 border-neutral-200 dark:border-neutral-700 bg-[var(--card-bg)] text-center text-2xl font-bold text-neutral-800 dark:text-neutral-100 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none transition-all"
+                    className="h-12 w-9 sm:h-14 sm:w-11 rounded-xl border-2 border-neutral-200 bg-[var(--card-bg)] text-center text-2xl font-bold text-neutral-800 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 outline-none transition-all"
                     autoFocus={i === 0}
                   />
                 ))}
@@ -262,7 +260,7 @@ export default function ForgotPassword() {
                   <button
                     type="button"
                     onClick={handleResendOtp}
-                    className="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline transition"
+                    className="text-sm font-semibold text-brand-600 hover:underline transition"
                   >
                     Resend code
                   </button>
@@ -276,11 +274,11 @@ export default function ForgotPassword() {
         {step === 'reset' && (
           <div className="card p-7 space-y-5 animate-fade-in">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-brand-50 dark:bg-brand-600/15 p-2.5 text-brand-600 dark:text-brand-400">
+              <div className="rounded-xl bg-brand-50 p-2.5 text-brand-600">
                 <KeyRound className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">Set New Password</h2>
+                <h2 className="text-xl font-bold text-neutral-800">Set New Password</h2>
                 <p className="text-sm text-neutral-500">Choose a strong password for your account.</p>
               </div>
             </div>
@@ -325,11 +323,11 @@ export default function ForgotPassword() {
         {/* Step: Done */}
         {step === 'done' && (
           <div className="card p-8 text-center space-y-5 animate-fade-in">
-            <div className="mx-auto rounded-2xl bg-success-50 dark:bg-success-500/15 p-5 text-success-600 dark:text-success-400 w-fit">
+            <div className="mx-auto rounded-2xl bg-success-50 p-5 text-success-600 w-fit">
               <CheckCircle2 className="h-12 w-12" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-neutral-800 dark:text-neutral-200">Password Reset Complete!</h2>
+              <h2 className="text-xl font-bold text-neutral-800">Password Reset Complete!</h2>
               <p className="text-sm text-neutral-500 mt-1.5 leading-relaxed">
                 Your password has been updated successfully. You can now sign in with your new password.
               </p>

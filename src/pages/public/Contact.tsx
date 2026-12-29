@@ -90,15 +90,15 @@ export default function Contact() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#F8FAFC] dark:bg-[#0F172A]">
+      <section className="relative overflow-hidden bg-[#F8FAFC]">
         <div className="absolute top-20 -right-20 w-96 h-96 rounded-full bg-brand-200/20 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="text-sm font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wide">Contact Us</span>
-            <h1 className="mt-3 text-4xl lg:text-5xl font-bold tracking-tight text-neutral-800 dark:text-neutral-200 leading-[1.15]">
+            <span className="text-sm font-semibold text-brand-600 uppercase tracking-wide">Contact Us</span>
+            <h1 className="mt-3 text-4xl lg:text-5xl font-bold tracking-tight text-neutral-800 leading-[1.15]">
               We are here to help
             </h1>
-            <p className="mt-6 text-lg text-neutral-500 dark:text-neutral-400 leading-relaxed">
+            <p className="mt-6 text-lg text-neutral-500 leading-relaxed">
               Whether you want to book a demo, need product support, or have a business enquiry — our team is
               ready to assist you.
             </p>
@@ -107,7 +107,7 @@ export default function Contact() {
       </section>
 
       {/* Contact sections */}
-      <section className="py-16 lg:py-20 bg-neutral-100 dark:bg-neutral-900">
+      <section className="py-16 lg:py-20 bg-neutral-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {CONTACT_SECTIONS.map((section) => (
@@ -115,8 +115,8 @@ export default function Contact() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600/15 text-brand-600 ring-1 ring-brand-600/30">
                   <section.icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-neutral-900 dark:text-neutral-100">{section.title}</h3>
-                <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">{section.desc}</p>
+                <h3 className="mt-4 text-lg font-semibold text-neutral-900">{section.title}</h3>
+                <p className="mt-2 text-sm text-neutral-500 leading-relaxed">{section.desc}</p>
                 <a href={`mailto:${section.email}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-brand-600 hover:text-brand-600 transition">
                   <Mail className="h-4 w-4" />
                   {section.email}
@@ -128,18 +128,18 @@ export default function Contact() {
       </section>
 
       {/* In-content ad */}
-      <section className="py-8 bg-white dark:bg-neutral-950">
+      <section className="py-8 bg-white">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <AdSlot slot="8888888888" className="rounded-2xl overflow-hidden" />
         </div>
       </section>
 
       {/* Contact form */}
-      <section className="py-16 lg:py-24 bg-white dark:bg-neutral-950">
+      <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="card p-6 sm:p-10">
-            <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 tracking-tight">Send us a message</h2>
-            <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+            <h2 className="text-2xl font-bold text-neutral-900 tracking-tight">Send us a message</h2>
+            <p className="mt-2 text-sm text-neutral-500">
               Fill out the form below and we will get back to you within 24 hours.
             </p>
 
@@ -234,7 +234,7 @@ export default function Contact() {
 
           {/* CTA */}
           <div className="mt-8 text-center">
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="text-sm text-neutral-500">
               Prefer to talk to us directly?{' '}
               <a href="mailto:hello@hubvault.in" className="font-semibold text-brand-600 hover:text-brand-600">
                 Email us

@@ -80,7 +80,7 @@ export default function Parties() {
       {/* Header Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">Party Master</h2>
+          <h2 className="text-lg font-bold text-neutral-900">Party Master</h2>
           <p className="text-xs text-neutral-500">Manage all registered party accounts and opening balances</p>
         </div>
         <div className="flex items-center gap-2.5">
@@ -133,11 +133,11 @@ export default function Parties() {
           }
         />
       ) : (
-        <Card className="overflow-hidden border border-neutral-200 dark:border-neutral-800">
+        <Card className="overflow-hidden border border-neutral-200">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-neutral-50 dark:bg-neutral-900/50 border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase tracking-wider font-semibold">
+                <tr className="bg-neutral-50 border-b border-neutral-200 text-neutral-500 uppercase tracking-wider font-semibold">
                   <th className="px-5 py-3">Party Name</th>
                   <th className="px-5 py-3">Company</th>
                   <th className="px-5 py-3">Mobile</th>
@@ -147,22 +147,22 @@ export default function Parties() {
                   <th className="px-5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              <tbody className="divide-y divide-neutral-200">
                 {filteredParties.map((p) => (
-                  <tr key={p.id} className="hover:bg-neutral-50/60 dark:hover:bg-neutral-800/40 transition">
-                    <td className="px-5 py-3.5 font-bold text-neutral-900 dark:text-neutral-100 whitespace-nowrap">
+                  <tr key={p.id} className="hover:bg-neutral-50/60 transition">
+                    <td className="px-5 py-3.5 font-bold text-neutral-900 whitespace-nowrap">
                       {p.name}
                     </td>
-                    <td className="px-5 py-3.5 text-neutral-600 dark:text-neutral-400 whitespace-nowrap">
+                    <td className="px-5 py-3.5 text-neutral-600 whitespace-nowrap">
                       {p.company_name || '-'}
                     </td>
-                    <td className="px-5 py-3.5 text-neutral-600 dark:text-neutral-400 whitespace-nowrap">
+                    <td className="px-5 py-3.5 text-neutral-600 whitespace-nowrap">
                       {p.mobile || '-'}
                     </td>
-                    <td className="px-5 py-3.5 text-neutral-600 dark:text-neutral-400 font-mono text-[11px] whitespace-nowrap">
+                    <td className="px-5 py-3.5 text-neutral-600 font-mono text-[11px] whitespace-nowrap">
                       {p.gstin || '-'}
                     </td>
-                    <td className="px-5 py-3.5 text-right font-bold text-neutral-900 dark:text-neutral-100 whitespace-nowrap">
+                    <td className="px-5 py-3.5 text-right font-bold text-neutral-900 whitespace-nowrap">
                       {formatINRNumber(p.opening_balance)}
                     </td>
                     <td className="px-5 py-3.5 text-center whitespace-nowrap">

@@ -75,15 +75,15 @@ export const DRSRecycleBinDrawer: React.FC<DRSRecycleBinDrawerProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-black/60 backdrop-blur-sm flex justify-end">
-      <div className="w-full max-w-xl bg-[var(--card-bg)] border-l border-neutral-200 dark:border-neutral-800 h-full flex flex-col shadow-2xl animate-slide-left text-xs">
+      <div className="w-full max-w-xl bg-[var(--card-bg)] border-l border-neutral-200 h-full flex flex-col shadow-2xl animate-slide-left text-xs">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-orange-500/10 text-orange-600">
               <RotateCcw className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wider">
+              <h2 className="text-base font-bold text-neutral-900 uppercase tracking-wider">
                 Recycle Bin ({items.length})
               </h2>
               <p className="text-[11px] text-neutral-500">Soft-deleted reports can be restored within 30 days.</p>
@@ -111,11 +111,11 @@ export const DRSRecycleBinDrawer: React.FC<DRSRecycleBinDrawerProps> = ({
             items.map((item) => (
               <div
                 key={item.id}
-                className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-3 shadow-sm hover:shadow-md transition"
+                className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-3 shadow-sm hover:shadow-md transition"
               >
-                <div className="flex items-center justify-between border-b border-neutral-200/60 dark:border-neutral-800/60 pb-2">
+                <div className="flex items-center justify-between border-b border-neutral-200/60 pb-2">
                   <div>
-                    <h3 className="font-bold text-neutral-900 dark:text-neutral-100 truncate max-w-[260px]">{item.fileName}</h3>
+                    <h3 className="font-bold text-neutral-900 truncate max-w-[260px]">{item.fileName}</h3>
                     <span className="text-[10px] text-neutral-400 font-mono">Date: {item.reportDate}</span>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 border border-rose-500/20 uppercase">
@@ -129,7 +129,7 @@ export const DRSRecycleBinDrawer: React.FC<DRSRecycleBinDrawerProps> = ({
                   <div><span className="text-neutral-400 block text-[10px]">Delivery %</span><strong className="text-brand-600">{item.overallDeliveryPct}%</strong></div>
                 </div>
 
-                <div className="text-[10px] text-neutral-500 space-y-0.5 pt-1 border-t border-neutral-200/40 dark:border-neutral-800/40">
+                <div className="text-[10px] text-neutral-500 space-y-0.5 pt-1 border-t border-neutral-200/40">
                   <div>Deleted by: <strong>{item.deleted_by_name}</strong> at {new Date(item.deleted_at).toLocaleString()}</div>
                   <div>Reason: <span className="italic">{item.deleted_reason}</span></div>
                 </div>
@@ -145,7 +145,7 @@ export const DRSRecycleBinDrawer: React.FC<DRSRecycleBinDrawerProps> = ({
                   </button>
                   <button
                     onClick={() => handlePurge(item.id)}
-                    className="px-3 py-1.5 rounded-xl bg-neutral-200 dark:bg-neutral-800 hover:bg-rose-500 hover:text-white font-bold transition flex items-center gap-1 text-neutral-600 dark:text-neutral-400 active:scale-95"
+                    className="px-3 py-1.5 rounded-xl bg-neutral-200 hover:bg-rose-500 hover:text-white font-bold transition flex items-center gap-1 text-neutral-600 active:scale-95"
                   >
                     <Trash2 className="h-3.5 w-3.5" /> Purge
                   </button>

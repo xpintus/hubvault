@@ -79,14 +79,14 @@ export const RecoveryModal: React.FC<RecoveryModalProps> = ({
     >
       <div className="space-y-4 text-sm">
         {/* Employee Metrics Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-50 dark:bg-neutral-950 p-4 rounded-xl border border-neutral-200 dark:border-neutral-800">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-neutral-50 p-4 rounded-xl border border-neutral-200">
           <div>
             <p className="text-xs text-neutral-500">Active Dues</p>
-            <p className="font-bold text-neutral-900 dark:text-neutral-100">{recoveryEmployeeActiveDues.length} entries</p>
+            <p className="font-bold text-neutral-900">{recoveryEmployeeActiveDues.length} entries</p>
           </div>
           <div>
             <p className="text-xs text-neutral-500">Total Original</p>
-            <p className="font-bold text-neutral-900 dark:text-neutral-100">{formatINR(recoveryEmployeeTotalOriginal)}</p>
+            <p className="font-bold text-neutral-900">{formatINR(recoveryEmployeeTotalOriginal)}</p>
           </div>
           <div>
             <p className="text-xs text-emerald-600 font-semibold">Total Recovered</p>
@@ -148,23 +148,23 @@ export const RecoveryModal: React.FC<RecoveryModalProps> = ({
 
         {/* Live FIFO Allocation Preview */}
         {safeAmount(recoveryAmount) > 0 && (
-          <div className="space-y-2 border-t border-neutral-200 dark:border-neutral-800 pt-3">
-            <div className="flex items-center justify-between text-xs font-bold text-neutral-800 dark:text-neutral-200">
+          <div className="space-y-2 border-t border-neutral-200 pt-3">
+            <div className="flex items-center justify-between text-xs font-bold text-neutral-800">
               <span>Live Outstanding Impact:</span>
               <span className="tabular-nums">
                 ₹{recoveryEmployeeTotalOutstanding.toLocaleString('en-IN')} $\rightarrow$ ₹{Math.max(0, recoveryEmployeeTotalOutstanding - safeAmount(recoveryAmount)).toLocaleString('en-IN')}
               </span>
             </div>
 
-            <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 overflow-hidden text-xs">
-              <div className="bg-neutral-100 dark:bg-neutral-900 px-3 py-2 font-bold text-neutral-600 dark:text-neutral-400">
+            <div className="rounded-xl border border-neutral-200 overflow-hidden text-xs">
+              <div className="bg-neutral-100 px-3 py-2 font-bold text-neutral-600">
                 FIFO Allocation Preview (Oldest First):
               </div>
-              <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              <div className="divide-y divide-neutral-200">
                 {recoveryFIFOPreview.map((item) => (
-                  <div key={item.due.id} className="p-3 flex justify-between items-center bg-neutral-50/50 dark:bg-neutral-950/50">
+                  <div key={item.due.id} className="p-3 flex justify-between items-center bg-neutral-50/50">
                     <div>
-                      <p className="font-semibold text-neutral-900 dark:text-neutral-100">
+                      <p className="font-semibold text-neutral-900">
                         {item.due.source === 'manual_old_due' || item.due.collection_entry_id === null ? 'Manual Old Due' : 'Collection Shortage'} ({formatDate(item.due.due_date)})
                       </p>
                       <p className="text-[11px] text-neutral-500">

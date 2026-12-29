@@ -31,15 +31,15 @@ export function RowHoverPopup({ entry, mobile = false, onView }: { entry: Collec
         tabIndex={0}
         onClick={onView}
         onKeyDown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onView(); } }}
-        className="rounded-xl border border-neutral-300 dark:border-neutral-700 bg-[var(--card-bg)] shadow-2xl shadow-black/50 p-4 text-left cursor-pointer hover:border-brand-600/50 transition-colors"
+        className="rounded-xl border border-neutral-300 bg-[var(--card-bg)] shadow-2xl shadow-black/50 p-4 text-left cursor-pointer hover:border-brand-600/50 transition-colors"
       >
-        <div className="flex items-center gap-3 pb-3 border-b border-neutral-200 dark:border-neutral-800">
+        <div className="flex items-center gap-3 pb-3 border-b border-neutral-200">
           <div className="h-10 w-10 rounded-full bg-gradient-to-br from-brand-600/20 to-brand-600/10 text-brand-600 flex items-center justify-center font-bold text-sm shrink-0">
             {entry.collector?.name?.charAt(0).toUpperCase() ?? '?'}
           </div>
           <div className="min-w-0">
-            <p className="font-bold text-neutral-900 dark:text-neutral-100 truncate">{entry.collector?.name ?? '—'}</p>
-            <div className="flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400">
+            <p className="font-bold text-neutral-900 truncate">{entry.collector?.name ?? '—'}</p>
+            <div className="flex items-center gap-3 text-xs text-neutral-500">
               <span className="flex items-center gap-1">
                 <BadgeCheck className="h-3 w-3" />
                 {entry.collector?.employee_id ?? '—'}
@@ -55,13 +55,13 @@ export function RowHoverPopup({ entry, mobile = false, onView }: { entry: Collec
         </div>
 
         <div className="grid grid-cols-2 gap-2 mt-3">
-          <div className="rounded-lg bg-neutral-100 dark:bg-neutral-950 px-3 py-2">
+          <div className="rounded-lg bg-neutral-100 px-3 py-2">
             <p className="text-[11px] text-neutral-500">Expected COD</p>
-            <p className="text-sm font-bold text-neutral-800 dark:text-neutral-200 tabular-nums">{formatINR(entry.expected_cod)}</p>
+            <p className="text-sm font-bold text-neutral-800 tabular-nums">{formatINR(entry.expected_cod)}</p>
           </div>
-          <div className="rounded-lg bg-neutral-100 dark:bg-neutral-950 px-3 py-2">
+          <div className="rounded-lg bg-neutral-100 px-3 py-2">
             <p className="text-[11px] text-neutral-500">Total Collection</p>
-            <p className="text-sm font-bold text-neutral-800 dark:text-neutral-200 tabular-nums">{formatINR(entry.total_collection)}</p>
+            <p className="text-sm font-bold text-neutral-800 tabular-nums">{formatINR(entry.total_collection)}</p>
           </div>
           <div className="rounded-lg bg-emerald-500/5 px-3 py-2">
             <p className="text-[11px] text-neutral-500">Cash</p>
@@ -74,7 +74,7 @@ export function RowHoverPopup({ entry, mobile = false, onView }: { entry: Collec
         </div>
 
         <div className="flex items-center gap-2 mt-2">
-          <div className="flex-1 rounded-lg bg-neutral-100 dark:bg-neutral-950 px-3 py-2 text-center">
+          <div className="flex-1 rounded-lg bg-neutral-100 px-3 py-2 text-center">
             <p className="text-[11px] text-neutral-500">Gap</p>
             <p className={clsx('text-sm font-bold tabular-nums', entry.gap < 0 ? 'text-red-500' : entry.gap > 0 ? 'text-amber-500' : 'text-brand-600')}>
               {entry.gap < 0 ? '-' : entry.gap > 0 ? '+' : ''}{formatINR(Math.abs(Number(entry.gap)))}
@@ -95,8 +95,8 @@ export function RowHoverPopup({ entry, mobile = false, onView }: { entry: Collec
         </div>
 
         {hasDenoms && (
-          <div className="mt-3 pt-3 border-t border-neutral-200 dark:border-neutral-800">
-            <p className="flex items-center gap-1.5 text-xs font-bold text-neutral-500 dark:text-neutral-400 mb-2">
+          <div className="mt-3 pt-3 border-t border-neutral-200">
+            <p className="flex items-center gap-1.5 text-xs font-bold text-neutral-500 mb-2">
               <Receipt className="h-3.5 w-3.5" />
               Denomination Breakdown
             </p>
@@ -105,9 +105,9 @@ export function RowHoverPopup({ entry, mobile = false, onView }: { entry: Collec
                 const qty = denom[d.key];
                 if (!qty) return null;
                 return (
-                  <div key={d.key} className="rounded-lg bg-neutral-100 dark:bg-neutral-950 px-2 py-1.5 text-center">
+                  <div key={d.key} className="rounded-lg bg-neutral-100 px-2 py-1.5 text-center">
                     <p className="text-[10px] text-neutral-500">{d.label}</p>
-                    <p className="text-xs font-bold text-neutral-800 dark:text-neutral-200 tabular-nums">{qty}</p>
+                    <p className="text-xs font-bold text-neutral-800 tabular-nums">{qty}</p>
                   </div>
                 );
               })}
@@ -116,13 +116,13 @@ export function RowHoverPopup({ entry, mobile = false, onView }: { entry: Collec
         )}
 
         {entry.remarks && (
-          <div className="mt-3 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+          <div className="mt-3 pt-3 border-t border-neutral-200">
             <p className="text-xs font-bold text-amber-500 mb-1">Remarks</p>
-            <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">{entry.remarks}</p>
+            <p className="text-xs text-neutral-700 leading-relaxed">{entry.remarks}</p>
           </div>
         )}
 
-        <div className="mt-3 pt-3 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-center gap-1.5 text-xs font-bold text-brand-600 transition-all">
+        <div className="mt-3 pt-3 border-t border-neutral-200 flex items-center justify-center gap-1.5 text-xs font-bold text-brand-600 transition-all">
           <Eye className="h-3.5 w-3.5" />
           Click to view full details
         </div>
@@ -155,7 +155,7 @@ export const StaffActivityTable: React.FC<StaffActivityTableProps> = ({
           <col className="w-[22%]" /><col className="w-[15%]" /><col className="w-[23%]" />
           <col className="w-[16%]" /><col className="w-[13%]" /><col className="w-[11%]" />
         </colgroup>
-        <thead className="bg-neutral-50/90 dark:bg-neutral-950/90 backdrop-blur-xs text-neutral-500 text-[11px] uppercase tracking-wider font-bold border-b border-neutral-200/80 dark:border-neutral-800/80 sticky top-0">
+        <thead className="bg-neutral-50/90 backdrop-blur-xs text-neutral-500 text-[11px] uppercase tracking-wider font-bold border-b border-neutral-200/80 sticky top-0">
           <tr>
             <th className="whitespace-nowrap text-left px-5 py-3.5 font-bold">Employee</th>
             <th className="whitespace-nowrap px-3 py-3.5 text-right font-bold">Expected</th>
@@ -165,25 +165,25 @@ export const StaffActivityTable: React.FC<StaffActivityTableProps> = ({
             <th className="whitespace-nowrap px-3 py-3.5 text-center font-bold">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+        <tbody className="divide-y divide-neutral-200">
           {entries.map((e) => (
-            <tr key={e.id} className="group hover:bg-neutral-50 dark:hover:bg-neutral-950/70 transition-colors">
+            <tr key={e.id} className="group hover:bg-neutral-50 transition-colors">
               <td className="px-5 py-3.5 relative">
                 <div className="flex items-center gap-3">
                   <div className="h-9 w-9 rounded-full bg-gradient-to-br from-brand-600/20 to-brand-600/10 text-brand-600 flex items-center justify-center font-bold text-xs shrink-0">
                     {e.collector?.name?.charAt(0).toUpperCase() ?? '?'}
                   </div>
                   <div className="min-w-0 leading-tight">
-                    <div className="break-words font-semibold text-neutral-800 dark:text-neutral-200">{e.collector?.name ?? '—'}</div>
-                    <div className="mt-1 text-[11px] font-mono text-neutral-500 dark:text-neutral-400">{e.collector?.employee_id}</div>
+                    <div className="break-words font-semibold text-neutral-800">{e.collector?.name ?? '—'}</div>
+                    <div className="mt-1 text-[11px] font-mono text-neutral-500">{e.collector?.employee_id}</div>
                   </div>
                 </div>
                 <RowHoverPopup entry={e} onView={() => setViewing(e)} />
               </td>
-              <td className="whitespace-nowrap px-3 py-3.5 text-right font-medium tabular-nums text-neutral-600 dark:text-neutral-300">{formatINR(e.expected_cod)}</td>
+              <td className="whitespace-nowrap px-3 py-3.5 text-right font-medium tabular-nums text-neutral-600">{formatINR(e.expected_cod)}</td>
               <td className="px-3 py-3.5 text-right tabular-nums">
-                <div className="whitespace-nowrap font-bold text-neutral-900 dark:text-neutral-100">{formatINR(e.total_collection)}</div>
-                <div className="mt-1 flex flex-wrap justify-end gap-x-2 text-[10px] text-neutral-500 dark:text-neutral-400">
+                <div className="whitespace-nowrap font-bold text-neutral-900">{formatINR(e.total_collection)}</div>
+                <div className="mt-1 flex flex-wrap justify-end gap-x-2 text-[10px] text-neutral-500">
                   <span className="whitespace-nowrap">Cash {formatINR(e.cash_amount)}</span>
                   <span className="whitespace-nowrap">Online {formatINR(e.online_amount)}</span>
                 </div>
@@ -202,16 +202,16 @@ export const StaffActivityTable: React.FC<StaffActivityTableProps> = ({
               <td className="whitespace-nowrap px-4 py-3.5 text-center"><StatusBadge status={e.status} size="sm" /></td>
               <td className="whitespace-nowrap px-2 py-3.5">
                 <div className="flex items-center justify-center gap-0.5 opacity-80 transition-opacity group-hover:opacity-100">
-                  <button onClick={() => setViewing(e)} title="View" className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-500 transition hover:bg-blue-500/10 hover:text-blue-500 active:scale-95 dark:text-neutral-400">
+                  <button onClick={() => setViewing(e)} title="View" className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-500 transition hover:bg-blue-500/10 hover:text-blue-500 active:scale-95">
                     <Eye className="h-4 w-4" />
                   </button>
                   {canManage && (
-                    <button onClick={() => { setEditing(e); setEntryModalOpen(true); }} title="Edit" className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-500 transition hover:bg-brand-50 hover:text-brand-600 active:scale-95 dark:text-neutral-400 dark:hover:bg-brand-600/15">
+                    <button onClick={() => { setEditing(e); setEntryModalOpen(true); }} title="Edit" className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-500 transition hover:bg-brand-50 hover:text-brand-600 active:scale-95">
                       <Pencil className="h-4 w-4" />
                     </button>
                   )}
                   {canManage && (
-                    <button onClick={() => handleDelete(e)} title="Delete" className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-500 transition hover:bg-red-500/10 hover:text-red-500 active:scale-95 dark:text-neutral-400">
+                    <button onClick={() => handleDelete(e)} title="Delete" className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-500 transition hover:bg-red-500/10 hover:text-red-500 active:scale-95">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   )}

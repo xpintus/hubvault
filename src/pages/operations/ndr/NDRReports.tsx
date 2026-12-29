@@ -175,13 +175,13 @@ export default function NDRReports() {
   return (
     <div className="space-y-6">
       {/* Logistics KPI Summary Block */}
-      <div className="p-6 rounded-2xl bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 shadow-soft space-y-4">
-        <div className="flex items-center gap-3 border-b border-neutral-200 dark:border-neutral-800 pb-3">
-          <div className="p-2.5 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
+      <div className="p-6 rounded-2xl bg-[var(--card-bg)] border border-neutral-200 shadow-soft space-y-4">
+        <div className="flex items-center gap-3 border-b border-neutral-200 pb-3">
+          <div className="p-2.5 rounded-xl bg-brand-500/10 text-brand-600">
             <Truck className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wider">
+            <h3 className="text-sm font-bold text-neutral-900 uppercase tracking-wider">
               Logistics Operational Performance Summary
             </h3>
             <p className="text-xs text-neutral-500">Summary of today's uploads, active queues, supervisor pending, resolutions, and average attempt metrics.</p>
@@ -190,61 +190,61 @@ export default function NDRReports() {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-xs">
           <div className="p-3.5 rounded-xl border border-indigo-500/20 bg-indigo-500/10">
-            <span className="font-bold text-neutral-600 dark:text-neutral-400 block">Today's Upload</span>
-            <span className="text-xl font-black text-indigo-600 dark:text-indigo-400 mt-1 block">
+            <span className="font-bold text-neutral-600 block">Today's Upload</span>
+            <span className="text-xl font-black text-indigo-600 mt-1 block">
               {stats.todaysUpload}
             </span>
           </div>
 
           <div className="p-3.5 rounded-xl border border-emerald-500/20 bg-emerald-500/10">
-            <span className="font-bold text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
+            <span className="font-bold text-neutral-600 flex items-center gap-1">
               <Sparkles className="h-3 w-3 text-emerald-600" /> Fresh
             </span>
-            <span className="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1 block">
+            <span className="text-xl font-black text-emerald-600 mt-1 block">
               {stats.fresh}
             </span>
           </div>
 
           <div className="p-3.5 rounded-xl border border-orange-500/20 bg-orange-500/10">
-            <span className="font-bold text-neutral-600 dark:text-neutral-400 block">Reattempt</span>
-            <span className="text-xl font-black text-orange-600 dark:text-orange-400 mt-1 block">
+            <span className="font-bold text-neutral-600 block">Reattempt</span>
+            <span className="text-xl font-black text-orange-600 mt-1 block">
               {stats.reattempt}
             </span>
           </div>
 
           <div className="p-3.5 rounded-xl border border-rose-500/20 bg-rose-500/10">
-            <span className="font-bold text-neutral-600 dark:text-neutral-400 flex items-center gap-1">
+            <span className="font-bold text-neutral-600 flex items-center gap-1">
               <ShieldCheck className="h-3 w-3 text-rose-600" /> Supervisor
             </span>
-            <span className="text-xl font-black text-rose-600 dark:text-rose-400 mt-1 block">
+            <span className="text-xl font-black text-rose-600 mt-1 block">
               {stats.supervisorPending}
             </span>
           </div>
 
           <div className="p-3.5 rounded-xl border border-emerald-600/20 bg-emerald-500/10">
-            <span className="font-bold text-neutral-600 dark:text-neutral-400 block">Delivered Today</span>
-            <span className="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1 block">
+            <span className="font-bold text-neutral-600 block">Delivered Today</span>
+            <span className="text-xl font-black text-emerald-600 mt-1 block">
               {stats.deliveredToday}
             </span>
           </div>
 
           <div className="p-3.5 rounded-xl border border-red-500/20 bg-red-500/10">
-            <span className="font-bold text-neutral-600 dark:text-neutral-400 block">RTO Closed</span>
-            <span className="text-xl font-black text-red-600 dark:text-red-400 mt-1 block">
+            <span className="font-bold text-neutral-600 block">RTO Closed</span>
+            <span className="text-xl font-black text-red-600 mt-1 block">
               {stats.rto}
             </span>
           </div>
 
           <div className="p-3.5 rounded-xl border border-blue-500/20 bg-blue-500/10">
-            <span className="font-bold text-neutral-600 dark:text-neutral-400 block">Avg Attempts</span>
-            <span className="text-xl font-black text-blue-600 dark:text-blue-400 mt-1 block">
+            <span className="font-bold text-neutral-600 block">Avg Attempts</span>
+            <span className="text-xl font-black text-blue-600 mt-1 block">
               {stats.avgAttempts}
             </span>
           </div>
 
           <div className="p-3.5 rounded-xl border border-purple-500/20 bg-purple-500/10">
-            <span className="font-bold text-neutral-600 dark:text-neutral-400 block">Max Attempts</span>
-            <span className="text-xl font-black text-purple-600 dark:text-purple-400 mt-1 block">
+            <span className="font-bold text-neutral-600 block">Max Attempts</span>
+            <span className="text-xl font-black text-purple-600 mt-1 block">
               {stats.maxAttempts}
             </span>
           </div>
@@ -252,9 +252,9 @@ export default function NDRReports() {
       </div>
 
       {/* Header & Controls */}
-      <div className="p-6 rounded-2xl bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-6 rounded-2xl bg-[var(--card-bg)] border border-neutral-200 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+          <h2 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
             <BarChart3 className="h-5 w-5 text-brand-600" /> Operational Reports & Analytics
           </h2>
           <p className="text-xs text-neutral-500">Generate, analyze, and export comprehensive NDR performance metrics.</p>
@@ -264,7 +264,7 @@ export default function NDRReports() {
           <select
             value={reportType}
             onChange={(e) => setReportType(e.target.value as ReportType)}
-            className="px-3.5 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-bold text-neutral-900 dark:text-neutral-100"
+            className="px-3.5 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-xs font-bold text-neutral-900"
           >
             <option value="Fresh & Reattempt Analysis">Fresh & Reattempt Analysis</option>
             <option value="Daily">Daily Breakdown</option>
@@ -282,13 +282,13 @@ export default function NDRReports() {
 
           <button
             onClick={() => exportNDRShipmentsToExcel(shipments, `ndr_${reportType.toLowerCase().replace(/ /g, '_')}.xlsx`)}
-            className="px-3.5 py-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 text-xs font-bold text-neutral-700 dark:text-neutral-300 transition flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs font-bold text-neutral-700 transition flex items-center gap-1.5"
           >
             <FileSpreadsheet className="h-4 w-4" /> Excel
           </button>
           <button
             onClick={() => exportNDRShipmentsToCSV(shipments, `ndr_${reportType.toLowerCase().replace(/ /g, '_')}.csv`)}
-            className="px-3.5 py-2 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 text-xs font-bold text-neutral-700 dark:text-neutral-300 transition flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-xs font-bold text-neutral-700 transition flex items-center gap-1.5"
           >
             <Download className="h-4 w-4" /> CSV
           </button>
@@ -302,7 +302,7 @@ export default function NDRReports() {
       </div>
 
       {/* Aggregated Data Table */}
-      <div className="rounded-2xl bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 shadow-soft overflow-hidden">
+      <div className="rounded-2xl bg-[var(--card-bg)] border border-neutral-200 shadow-soft overflow-hidden">
         {loading ? (
           <div className="py-16 text-center text-neutral-500 flex flex-col items-center gap-2">
             <RefreshCw className="h-6 w-6 animate-spin text-brand-600" />
@@ -313,7 +313,7 @@ export default function NDRReports() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-neutral-50 dark:bg-neutral-900/60 text-neutral-500 font-semibold border-b border-neutral-200 dark:border-neutral-800">
+              <thead className="bg-neutral-50 text-neutral-500 font-semibold border-b border-neutral-200">
                 <tr>
                   <th className="px-4 py-3">Category / Group</th>
                   <th className="px-4 py-3">Total NDRs</th>
@@ -323,12 +323,12 @@ export default function NDRReports() {
                   <th className="px-4 py-3 text-right">Total COD Amount</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              <tbody className="divide-y divide-neutral-200">
                 {reportData.map((row) => {
                   const delRate = row.total > 0 ? ((row.delivered / row.total) * 100).toFixed(1) : '0.0';
                   return (
-                    <tr key={row.label} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/30">
-                      <td className="px-4 py-3 font-semibold text-neutral-900 dark:text-neutral-100">{row.label}</td>
+                    <tr key={row.label} className="hover:bg-neutral-50">
+                      <td className="px-4 py-3 font-semibold text-neutral-900">{row.label}</td>
                       <td className="px-4 py-3 font-bold">{row.total}</td>
                       <td className="px-4 py-3 font-bold text-emerald-600">{row.delivered}</td>
                       <td className="px-4 py-3 font-bold text-red-600">{row.rto}</td>

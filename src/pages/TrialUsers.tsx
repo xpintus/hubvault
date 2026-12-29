@@ -194,8 +194,8 @@ export default function TrialUsers() {
           <div className="mx-auto mb-5 rounded-2xl bg-red-500/10 p-4 text-red-500 ring-1 ring-red-500/20">
             <ShieldAlert className="h-10 w-10" />
           </div>
-          <h2 className="text-xl font-bold text-neutral-900 dark:text-neutral-100">Access Denied</h2>
-          <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
+          <h2 className="text-xl font-bold text-neutral-900">Access Denied</h2>
+          <p className="mt-2 text-sm text-neutral-500 leading-relaxed">
             You do not have permission to access this page. This area is restricted to Super Admins only.
           </p>
           <Button
@@ -214,7 +214,7 @@ export default function TrialUsers() {
     <div className="space-y-6">
       {/* Page header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">Create Trial User</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-neutral-900">Create Trial User</h1>
         <p className="mt-1 text-sm text-neutral-500">
           Register a prospective customer as a Trial User with limited dashboard access.
         </p>
@@ -229,7 +229,7 @@ export default function TrialUsers() {
                 <UserPlus className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">Trial User Details</h2>
+                <h2 className="text-base font-semibold text-neutral-900">Trial User Details</h2>
                 <p className="text-xs text-neutral-500">All fields are required</p>
               </div>
             </div>
@@ -365,15 +365,15 @@ export default function TrialUsers() {
             <div className="mt-5 flex items-start gap-3 rounded-xl border border-brand-600/30 bg-brand-600/10 p-4 animate-fade-in">
               <CheckCircle2 className="h-5 w-5 text-brand-600 shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">Trial user created!</p>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-                  <span className="text-neutral-700 dark:text-neutral-300">{successInfo.name}</span> ({successInfo.email}) can now sign in
+                <p className="text-sm font-semibold text-neutral-900">Trial user created!</p>
+                <p className="text-xs text-neutral-500 mt-0.5">
+                  <span className="text-neutral-700">{successInfo.name}</span> ({successInfo.email}) can now sign in
                   with their password. They will see a limited dashboard preview.
                 </p>
               </div>
               <button
                 onClick={() => setSuccessInfo(null)}
-                className="ml-auto text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 transition"
+                className="ml-auto text-neutral-500 hover:text-neutral-700 transition"
               >
                 <AlertTriangle className="h-4 w-4 opacity-0" />
                 <span className="sr-only">Dismiss</span>
@@ -385,7 +385,7 @@ export default function TrialUsers() {
         {/* Trial users list */}
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
+            <h2 className="text-base font-semibold text-neutral-900">
               Existing Trial Users
               <span className="ml-2 text-xs font-normal text-neutral-500">({filtered.length})</span>
             </h2>
@@ -422,7 +422,7 @@ export default function TrialUsers() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <p className="font-semibold text-neutral-800 dark:text-neutral-200 truncate">{u.name}</p>
+                        <p className="font-semibold text-neutral-800 truncate">{u.name}</p>
                         <Badge color="amber">Trial User</Badge>
                         {u.is_approved ? (
                           <Badge color="green">Approved</Badge>

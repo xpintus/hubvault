@@ -20,7 +20,7 @@ export default function SyncIndicator() {
             ? 'bg-blue-500/10 border-blue-500/30 text-blue-400'
             : pendingCount > 0
             ? 'bg-amber-500/10 border-amber-500/30 text-amber-400'
-            : 'bg-[var(--card-bg)] border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400'
+            : 'bg-[var(--card-bg)] border-neutral-200 text-neutral-600'
         )}
         title={!isOnline ? 'Offline Mode' : isSyncing ? 'Syncing...' : pendingCount > 0 ? `${pendingCount} unsynced changes` : 'All synced'}
       >
@@ -46,9 +46,9 @@ export default function SyncIndicator() {
       </button>
 
       {popoverOpen && (
-        <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[var(--card-bg)] shadow-dropdown border border-neutral-200 dark:border-neutral-800 p-4 text-xs z-50 animate-scale-in origin-top-right space-y-3">
+        <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[var(--card-bg)] shadow-dropdown border border-neutral-200 p-4 text-xs z-50 animate-scale-in origin-top-right space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 font-bold text-neutral-800 dark:text-neutral-200">
+            <div className="flex items-center gap-2 font-bold text-neutral-800">
               {isOnline ? <Wifi className="w-4 h-4 text-emerald-500" /> : <WifiOff className="w-4 h-4 text-amber-500" />}
               {isOnline ? 'Network Connected' : 'Offline Mode Active'}
             </div>
@@ -56,7 +56,7 @@ export default function SyncIndicator() {
               <button
                 onClick={() => { syncNow(); setPopoverOpen(false); }}
                 disabled={isSyncing}
-                className="p-1 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-500 transition"
+                className="p-1 rounded hover:bg-neutral-100 text-neutral-500 transition"
                 title="Sync Now"
               >
                 <RefreshCw className={clsx('w-4 h-4', isSyncing && 'animate-spin')} />
@@ -64,7 +64,7 @@ export default function SyncIndicator() {
             )}
           </div>
 
-          <p className="text-neutral-500 dark:text-neutral-400 leading-relaxed">
+          <p className="text-neutral-500 leading-relaxed">
             {!isOnline
               ? 'Changes you make will be saved to your device and automatically synced when connection is restored.'
               : pendingCount > 0
@@ -72,7 +72,7 @@ export default function SyncIndicator() {
               : 'All offline changes have been synchronized.'}
           </p>
 
-          <div className="pt-2 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-neutral-500">
+          <div className="pt-2 border-t border-neutral-200 flex items-center justify-between text-neutral-500">
             <span>Last Sync:</span>
             <span className="font-mono">{lastSyncTime ? formatTimeShort(lastSyncTime.toISOString()) : 'Never'}</span>
           </div>

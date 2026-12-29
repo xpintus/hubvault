@@ -1,53 +1,80 @@
 import SEO from '@/components/SEO';
 import {
-  FestiveStyles,
-  HangingFairyLights,
-  HeroDiya,
-  MarigoldToran,
-  RangoliMandala,
-  SkyLantern,
-} from '@/components/home/DiwaliDecorations';
-import DiwaliHeroCanvas from '@/components/home/DiwaliFireworksCanvas';
-import AdSlot from '@/components/ui/AdSlot';
-import { clsx } from 'clsx';
-import {
   ArrowRight,
   Banknote,
   BarChart3,
   Building2,
-  Check,
+  CalendarCheck2,
   CheckCircle2,
-  Compass,
+  ChevronDown,
+  ClipboardCheck,
+  Database,
   FileSpreadsheet,
-  Flame,
+  Landmark,
   Layers,
+  Lock,
+  Package,
+  RefreshCcw,
+  RotateCcw,
   Scale,
-  Sparkles,
-  Tag,
-  TrendingUp,
+  ShieldCheck,
+  Smartphone,
+  Truck,
+  UserCheck,
+  Users,
   Wallet,
-  XCircle,
-  Zap,
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-const FREE_FEATURES = [
-  '100% free forever — no subscription, no credit card',
-  'Unlimited hubs, delivery riders & daily DRS runs',
-  'Daily collection reconciliation (Cash & Online/UPI)',
-  'Employee dues ledger & recovery tracking',
-  'One-click Day Closing reports & Excel exports',
-  'Offline-resilient local sync & cloud backup',
-  'Full multi-hub role hierarchy (Admin, Hub Admin, Supervisor)',
-  'All future updates & operational modules included free',
+const OPERATION_TYPES = [
+  { icon: Truck, label: 'Courier & Express Hubs' },
+  { icon: Package, label: 'Last-Mile Delivery Stations' },
+  { icon: Layers, label: '3PL & E-Commerce Fulfillment' },
+  { icon: Building2, label: 'Multi-Branch Networks' },
+  { icon: Users, label: 'Hub Managers & Cashiers' },
 ];
 
-// Interactive Showcase Tabs
-type ShowcaseTab = 'register' | 'dues' | 'multihub' | 'analytics';
+const DASHBOARD_MODULES = [
+  { label: 'Total FEs', note: 'Active field executives' },
+  { label: 'Waybills Assigned', note: 'From uploaded DRS' },
+  { label: 'Delivered Shipments', note: 'Confirmed deliveries' },
+  { label: 'Delivery Percentage', note: 'Calculated automatically' },
+  { label: 'FAD Percentage', note: 'First-attempt delivery' },
+  { label: 'Cash Collected', note: 'Physical cash handover' },
+  { label: 'Online Collection', note: 'UPI & bank transfers' },
+  { label: 'Outstanding Dues', note: 'Pending rider balance' },
+];
+
+const FAQS = [
+  {
+    q: 'Is HubVault really free to use?',
+    a: 'Yes. HubVault is 100% free with no monthly subscriptions, yearly plans, license keys, or hidden fees.',
+  },
+  {
+    q: 'Can HubVault separate cash and online COD collections?',
+    a: 'Yes. Cash collections (including denomination counts) and online payments (UPI, bank transfer, other) are tracked independently so payment-mode mismatches stay visible.',
+  },
+  {
+    q: 'How are rider shortages and dues tracked?',
+    a: 'Verified shortages flow into dues management with recovery history, FIFO allocation, and balance tracking so nothing is forgotten across shifts.',
+  },
+  {
+    q: 'Can we manage multiple hubs and role permissions?',
+    a: 'Yes. HubVault supports Super Admin, Hub Admin, Supervisor, and Employee roles with hub-level data scoping and audit logging.',
+  },
+  {
+    q: 'Does HubVault support Excel and PDF exports?',
+    a: 'Yes. Collection entries, daily closing reports, dues ledgers, DRS analytics, and KhataBook statements can be exported cleanly.',
+  },
+  {
+    q: 'Does it work when hub internet connectivity drops?',
+    a: 'Supported collection, collector, dues, recovery, and daily closing submission workflows use local IndexedDB storage with an offline sync queue and conflict resolution.',
+  },
+];
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<ShowcaseTab>('register');
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const softwareSchema = [
     {
@@ -55,851 +82,503 @@ export default function Home() {
       '@type': 'SoftwareApplication',
       name: 'HubVault',
       applicationCategory: 'BusinessApplication',
-      operatingSystem: 'All modern web browsers, desktop and mobile',
+      operatingSystem: 'Web',
+      url: 'https://www.hubvault.in/',
+      description:
+        'Manage cash collections, online payments, COD reconciliation and rider dues across all your logistics hubs with complete visibility and control.',
       offers: {
         '@type': 'Offer',
-        price: '999',
+        price: '0',
         priceCurrency: 'INR',
         availability: 'https://schema.org/InStock',
-      },
-      description:
-        'HubVault is a digital collection reconciliation platform built for logistics and last-mile delivery businesses. Track cash and online collections, manage employee dues, and reconcile collections across multiple hubs in real time.',
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '128',
       },
     },
   ];
 
-  const handleSmoothScroll = (id: string) => {
+  const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
     <>
-      <FestiveStyles />
       <SEO
-        title="HubVault — Collection Reconciliation Suite for Logistics & Delivery | Happy Diwali"
-        description="Celebrate Diwali with HubVault. Digital collection reconciliation platform for logistics and last-mile delivery businesses. Track COD & UPI collections, manage employee dues, and illuminate operations."
+        title="HubVault — Complete Collection Reconciliation Platform"
+        description="Manage cash collections, online payments, COD reconciliation and rider dues across all your logistics hubs with complete visibility and control. 100% free."
         path="/"
         structuredData={softwareSchema}
       />
 
-      {/* ============================================================
-          SECTION 1: GRAND DIWALI HERO SECTION
-          Cinematic fireworks, traditional diyas, hanging toran & lanterns
-          ============================================================ */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#030614] via-[#090726] to-[#04081c] text-white pt-10 pb-20 lg:pt-14 lg:pb-32 border-b border-amber-500/20">
-        {/* HTML5 Fireworks Animation Engine */}
-        <DiwaliHeroCanvas />
-
-        {/* Traditional Hanging Marigold Toran Garland along the top */}
-        <MarigoldToran />
-
-        {/* Decorative String Fairy Lights */}
-        <HangingFairyLights />
-
-        {/* Floating Sky Lanterns (Kandils) in top corners */}
-        <div className="absolute top-12 left-4 sm:left-12 z-10 pointer-events-none hidden md:block">
-          <SkyLantern className="animate-festive-lantern" color="gold" />
-        </div>
-        <div
-          className="absolute top-16 right-4 sm:right-12 z-10 pointer-events-none hidden md:block"
-          style={{ animationDelay: '1.8s' }}
-        >
-          <SkyLantern className="animate-festive-lantern" color="crimson" />
-        </div>
-
-        {/* Rangoli Watermark Motifs in Background */}
-        <div className="absolute -top-10 -left-10 w-96 h-96 pointer-events-none opacity-15">
-          <RangoliMandala className="w-full h-full" />
-        </div>
-        <div className="absolute -bottom-16 -right-16 w-96 h-96 pointer-events-none opacity-15">
-          <RangoliMandala className="w-full h-full" />
-        </div>
-
-        {/* Ambient Golden & Indigo Radial Glow */}
-        <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[480px] bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-indigo-600/15 blur-[140px] rounded-full" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Top Festive Badge */}
-          <div className="flex justify-center mb-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500/20 via-yellow-500/15 to-amber-500/20 border border-amber-400/40 px-4 py-1.5 text-xs sm:text-sm font-bold tracking-widest text-amber-300 uppercase shadow-[0_0_20px_rgba(245,158,11,0.25)] backdrop-blur-md">
-              <Sparkles className="h-4 w-4 text-amber-300 animate-pulse" />
-              <span>SHUBH DEEPAVALI 2026</span>
-              <span className="text-amber-500">·</span>
-              <span className="text-amber-200">FESTIVAL OF GROWTH &amp; LIGHTS</span>
-              <Sparkles className="h-4 w-4 text-amber-300 animate-pulse" />
+      {/* 1. HERO SECTION */}
+      <section className="bg-white border-b border-[#E5EAF1]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-16 lg:pt-24 lg:pb-24">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E5EAF1] bg-[#F5F7FA] px-3.5 py-1 text-xs font-semibold text-[#172B4D] mb-6">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#16A36A]" />
+              100% Free Enterprise Platform for Logistics Hubs
             </div>
-          </div>
-
-          {/* Main Festive Banner with Traditional Glowing Diyas on Both Sides */}
-          <div className="relative rounded-3xl border border-amber-400/40 bg-gradient-to-r from-[#030614]/85 via-[#0c1033]/90 to-[#030614]/85 p-6 sm:p-10 lg:p-12 shadow-[0_0_50px_rgba(245,158,11,0.22)] backdrop-blur-xl mb-12">
-            {/* Top & Bottom Golden Accent Hairlines */}
-            <div className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
-            <div className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-amber-500/70 to-transparent" />
-
-            {/* Traditional Corner Ornaments */}
-            <div className="pointer-events-none absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-amber-400 rounded-tl" />
-            <div className="pointer-events-none absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-amber-400 rounded-tr" />
-            <div className="pointer-events-none absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-amber-400 rounded-bl" />
-            <div className="pointer-events-none absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-amber-400 rounded-br" />
-
-            <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8">
-              {/* Left Diya (Large glowing diya) */}
-              <div className="shrink-0 flex items-center justify-center">
-                <HeroDiya side="left" size="lg" />
-              </div>
-
-              {/* Center Hero Content */}
-              <div className="flex-1 text-center space-y-4 max-w-3xl mx-auto">
-                {/* 1. Main Festive Greeting Heading */}
-                <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight uppercase leading-none select-none">
-                  <span className="inline-block mr-2 sm:mr-3 text-amber-400 drop-shadow-[0_0_20px_rgba(245,158,11,0.9)]">
-                    🪔
-                  </span>
-                  <span className="bg-gradient-to-r from-amber-100 via-yellow-200 via-amber-300 to-amber-100 bg-clip-text text-transparent drop-shadow-[0_4px_24px_rgba(245,158,11,0.85)] font-serif animate-gold-shimmer">
-                    HAPPY DIWALI
-                  </span>
-                  <span className="inline-block ml-2 sm:mr-3 text-amber-400 drop-shadow-[0_0_20px_rgba(245,158,11,0.9)]">
-                    🪔
-                  </span>
-                </h1>
-
-                {/* Festival of Lights Tagline */}
-                <p className="text-base sm:text-xl md:text-2xl font-bold text-amber-200 tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
-                  &ldquo;Celebrate the Festival of Lights&rdquo;
-                </p>
-
-                {/* Subtitle */}
-                <p className="text-sm sm:text-base md:text-lg font-semibold text-amber-100/90 tracking-normal drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
-                  Wishing You Prosperity, Happiness, Growth &amp; New Beginnings.
-                </p>
-
-                {/* Small Inspirational Festive Message */}
-                <p className="text-xs sm:text-sm text-slate-300/90 italic max-w-xl mx-auto leading-relaxed pt-1">
-                  &ldquo;This Diwali, let&rsquo;s illuminate new possibilities and celebrate success together with
-                  flawless logistics reconciliation.&rdquo;
-                </p>
-
-                {/* Festive Dual CTAs */}
-                <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-                  <button
-                    onClick={() => handleSmoothScroll('festival-of-growth')}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 px-6 py-3.5 text-sm sm:text-base font-extrabold shadow-[0_0_25px_rgba(245,158,11,0.55)] transition-all transform hover:scale-105 active:scale-95 cursor-pointer"
-                  >
-                    <Compass className="h-5 w-5 text-slate-950" />
-                    Explore HubVault
-                    <ArrowRight className="h-4 w-4 text-slate-950" />
-                  </button>
-
-                  <Link
-                    to="/trial-signup"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/50 hover:border-amber-300 text-amber-200 hover:text-white px-6 py-3.5 text-sm sm:text-base font-bold shadow-md transition-all active:scale-95"
-                  >
-                    <Sparkles className="h-4 w-4 text-amber-300" />
-                    Get Started Free
-                  </Link>
-
-                  <Link
-                    to="/login"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 px-5 py-3.5 text-sm font-semibold transition-all"
-                  >
-                    <Tag className="h-4 w-4 text-emerald-400" />
-                    100% Free Forever
-                  </Link>
-                </div>
-              </div>
-
-              {/* Right Diya (Large glowing diya) */}
-              <div className="shrink-0 flex items-center justify-center">
-                <HeroDiya side="right" size="lg" />
-              </div>
-            </div>
-          </div>
-
-          {/* Social Proof / Trust Metrics Ribbon */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            <div className="rounded-2xl border border-amber-400/20 bg-slate-900/60 p-4 text-center backdrop-blur-md">
-              <div className="text-2xl sm:text-3xl font-black text-amber-300">₹45+ Cr</div>
-              <div className="text-xs text-slate-400 font-medium mt-1">Reconciled Collections</div>
-            </div>
-            <div className="rounded-2xl border border-amber-400/20 bg-slate-900/60 p-4 text-center backdrop-blur-md">
-              <div className="text-2xl sm:text-3xl font-black text-amber-300">100%</div>
-              <div className="text-xs text-slate-400 font-medium mt-1">Cash &amp; Online Audit</div>
-            </div>
-            <div className="rounded-2xl border border-amber-400/20 bg-slate-900/60 p-4 text-center backdrop-blur-md">
-              <div className="text-2xl sm:text-3xl font-black text-amber-300">0%</div>
-              <div className="text-xs text-slate-400 font-medium mt-1">Discrepancy Tolerance</div>
-            </div>
-            <div className="rounded-2xl border border-emerald-400/25 bg-slate-900/60 p-4 text-center backdrop-blur-md">
-              <div className="text-2xl sm:text-3xl font-black text-emerald-300">₹0</div>
-              <div className="text-xs text-slate-400 font-medium mt-1">100% Free Forever</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECTION A: FESTIVAL OF GROWTH — ILLUMINATE YOUR BUSINESS OPERATIONS
-          5 Core Capabilities Cards with Gold Accents
-          ============================================================ */}
-      <section id="festival-of-growth" className="relative py-20 lg:py-28 bg-white dark:bg-slate-950 transition-colors">
-        {/* Subtle decorative rangoli background watermark */}
-        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-80 h-80 pointer-events-none opacity-5 dark:opacity-10">
-          <RangoliMandala className="w-full h-full text-amber-500" />
-        </div>
-
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-500/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3">
-              <Flame className="h-3.5 w-3.5 text-amber-500" />
-              <span>Section A · Festival of Growth</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-              Illuminate Your Business Operations
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-              Just as Diwali lights up every home, HubVault brings radiant clarity, accountability, and effortless
-              reconciliation to your daily last-mile operations.
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#101D36] leading-[1.1]">
+              Complete Collection Reconciliation. One Powerful Platform.
+            </h1>
+            <p className="mt-6 text-base sm:text-lg text-[#64748B] leading-relaxed max-w-2xl mx-auto">
+              Manage cash collections, online payments, COD reconciliation and rider dues across all your logistics
+              hubs with complete visibility and control.
             </p>
-          </div>
-
-          {/* 5 Core Capability Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {/* Card 1: Digital Collection Tracking */}
-            <div className="group rounded-3xl border border-amber-500/30 hover:border-amber-400 bg-gradient-to-b from-amber-500/[0.04] via-white to-white dark:from-amber-500/[0.06] dark:via-slate-900 dark:to-slate-900 p-8 shadow-sm hover:shadow-[0_10px_35px_rgba(245,158,11,0.18)] transition-all duration-300 hover:-translate-y-1">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 mb-6 group-hover:scale-110 transition-transform">
-                <Banknote className="h-7 w-7" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Digital Collection Tracking</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                Record Cash on Delivery (COD) and Online/UPI collections in real time for every delivery rider as runs
-                finish.
-              </p>
-              <ul className="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  Instant payment mode breakdown (Cash vs UPI)
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  Denomination note counter with auto-totaling
-                </li>
-              </ul>
-            </div>
-
-            {/* Card 2: Cash & Online Reconciliation */}
-            <div className="group rounded-3xl border border-amber-500/30 hover:border-amber-400 bg-gradient-to-b from-amber-500/[0.04] via-white to-white dark:from-amber-500/[0.06] dark:via-slate-900 dark:to-slate-900 p-8 shadow-sm hover:shadow-[0_10px_35px_rgba(245,158,11,0.18)] transition-all duration-300 hover:-translate-y-1">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 mb-6 group-hover:scale-110 transition-transform">
-                <Scale className="h-7 w-7" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Cash &amp; Online Reconciliation</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                Achieve zero discrepancy between rider field submissions, supervisor handovers, and final bank deposits.
-              </p>
-              <ul className="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  Automated short/excess calculation
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  UPI transaction reference cross-checking
-                </li>
-              </ul>
-            </div>
-
-            {/* Card 3: Multi-Hub Management */}
-            <div className="group rounded-3xl border border-amber-500/30 hover:border-amber-400 bg-gradient-to-b from-amber-500/[0.04] via-white to-white dark:from-amber-500/[0.06] dark:via-slate-900 dark:to-slate-900 p-8 shadow-sm hover:shadow-[0_10px_35px_rgba(245,158,11,0.18)] transition-all duration-300 hover:-translate-y-1">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 mb-6 group-hover:scale-110 transition-transform">
-                <Building2 className="h-7 w-7" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Multi-Hub Management</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                Monitor and balance 1 or 50 delivery hubs, franchise branches, and cross-docks under one master
-                reconciliation umbrella.
-              </p>
-              <ul className="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  Station-level permissions &amp; segregation
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  Executive multi-hub performance roll-up
-                </li>
-              </ul>
-            </div>
-
-            {/* Card 4: Dues & Recovery Tracking */}
-            <div className="group rounded-3xl border border-amber-500/30 hover:border-amber-400 bg-gradient-to-b from-amber-500/[0.04] via-white to-white dark:from-amber-500/[0.06] dark:via-slate-900 dark:to-slate-900 p-8 shadow-sm hover:shadow-[0_10px_35px_rgba(245,158,11,0.18)] transition-all duration-300 hover:-translate-y-1">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 mb-6 group-hover:scale-110 transition-transform">
-                <Wallet className="h-7 w-7" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Dues &amp; Recovery Tracking</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                Eliminate unpaid shortages and rider disputes with transparent running dues balances and partial recovery
-                logs.
-              </p>
-              <ul className="space-y-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  Automated short-collection rollover to rider ledger
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
-                  Full settlement receipt audit trail
-                </li>
-              </ul>
-            </div>
-
-            {/* Card 5: Real-Time Performance Reports (Span 2 cols on lg) */}
-            <div className="group lg:col-span-2 rounded-3xl border border-amber-500/30 hover:border-amber-400 bg-gradient-to-r from-amber-500/[0.05] via-amber-400/[0.03] to-slate-900/5 dark:from-amber-500/[0.08] dark:to-slate-900 p-8 shadow-sm hover:shadow-[0_10px_35px_rgba(245,158,11,0.18)] transition-all duration-300 hover:-translate-y-1">
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                <div>
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 mb-4 group-hover:scale-110 transition-transform">
-                    <BarChart3 className="h-7 w-7" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
-                    Real-Time Performance Reports &amp; Team Leaderboard
-                  </h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mb-4">
-                    Track Total OFD, Status OFD, Delivered, First Attempt Delivery (COD FAD %, Prepaid FAD %), and team
-                    productivity metrics with 1-click clipboard snapshot generation.
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
-                      <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-                      1-Click Day Closing Report
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
-                      <TrendingUp className="h-3.5 w-3.5 text-indigo-500" />
-                      FAD Delivery Analytics
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                      <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-500" />
-                      Instant Excel / CSV Exports
-                    </span>
-                  </div>
-                </div>
-
-                <div className="shrink-0 w-full md:w-auto">
-                  <Link
-                    to="/trial-signup"
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300 text-white px-6 py-3.5 text-sm font-bold shadow-md transition-all active:scale-95"
-                  >
-                    Try Performance Hub
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECTION B: WHY HUBVAULT? — A BRIGHTER WAY TO MANAGE COLLECTIONS
-          Contrasting dark manual chaos with illuminated HubVault solutions
-          ============================================================ */}
-      <section
-        id="solutions"
-        className="relative py-20 lg:py-28 bg-slate-50 dark:bg-[#070b1a] border-y border-slate-200/80 dark:border-amber-500/20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 border border-amber-500/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 mb-3">
-              <Zap className="h-3.5 w-3.5 text-amber-500" />
-              <span>Section B · Why HubVault</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-              A Brighter Way to Manage Collections
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-              Step out of the dark maze of messy registers, disputed rider balances, and 2 AM spreadsheets. Step into
-              pure operational clarity.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Comparison 1 */}
-            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-8 shadow-sm overflow-hidden relative">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
-                <span className="text-xs font-bold uppercase tracking-wider text-rose-500">The Dark Manual Way</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-500">The Radiant HubVault Way</span>
-              </div>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3 text-sm text-slate-500 dark:text-slate-400">
-                  <XCircle className="h-5 w-5 text-rose-500 shrink-0 mt-0.5" />
-                  <span>Manual paper slips &amp; physical registers get smudged, torn, or misplaced by midnight.</span>
-                </div>
-                <div className="flex items-start gap-3 text-sm font-semibold text-slate-900 dark:text-amber-200 bg-amber-500/10 dark:bg-amber-500/15 p-3.5 rounded-2xl border border-amber-500/20">
-                  <CheckCircle2 className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
-                  <span>
-                    Digital closing entries stored securely with instantaneous sync, verified counts, and tamper audit.
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Comparison 2 */}
-            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-8 shadow-sm overflow-hidden relative">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
-                <span className="text-xs font-bold uppercase tracking-wider text-rose-500">The Dark Manual Way</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-500">The Radiant HubVault Way</span>
-              </div>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3 text-sm text-slate-500 dark:text-slate-400">
-                  <XCircle className="h-5 w-5 text-rose-500 shrink-0 mt-0.5" />
-                  <span>Riders dispute shortages next morning, claiming they submitted correct cash without receipts.</span>
-                </div>
-                <div className="flex items-start gap-3 text-sm font-semibold text-slate-900 dark:text-amber-200 bg-amber-500/10 dark:bg-amber-500/15 p-3.5 rounded-2xl border border-amber-500/20">
-                  <CheckCircle2 className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
-                  <span>
-                    Instant digital counter receipt showing exact cash note denominations &amp; online UTR numbers.
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Comparison 3 */}
-            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-8 shadow-sm overflow-hidden relative">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
-                <span className="text-xs font-bold uppercase tracking-wider text-rose-500">The Dark Manual Way</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-500">The Radiant HubVault Way</span>
-              </div>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3 text-sm text-slate-500 dark:text-slate-400">
-                  <XCircle className="h-5 w-5 text-rose-500 shrink-0 mt-0.5" />
-                  <span>Hub managers spend 2 to 3 hours nightly calling supervisors and merging conflicting Excel files.</span>
-                </div>
-                <div className="flex items-start gap-3 text-sm font-semibold text-slate-900 dark:text-amber-200 bg-amber-500/10 dark:bg-amber-500/15 p-3.5 rounded-2xl border border-amber-500/20">
-                  <CheckCircle2 className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
-                  <span>
-                    1-Click Day Closing aggregates all station runs automatically, giving owners instant clarity.
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Comparison 4 */}
-            <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-8 shadow-sm overflow-hidden relative">
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
-                <span className="text-xs font-bold uppercase tracking-wider text-rose-500">The Dark Manual Way</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-500">The Radiant HubVault Way</span>
-              </div>
-              <div className="space-y-4">
-                <div className="flex items-start gap-3 text-sm text-slate-500 dark:text-slate-400">
-                  <XCircle className="h-5 w-5 text-rose-500 shrink-0 mt-0.5" />
-                  <span>Unrecovered dues pile up silently across months until riders leave the company unannounced.</span>
-                </div>
-                <div className="flex items-start gap-3 text-sm font-semibold text-slate-900 dark:text-amber-200 bg-amber-500/10 dark:bg-amber-500/15 p-3.5 rounded-2xl border border-amber-500/20">
-                  <CheckCircle2 className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
-                  <span>
-                    Automated dues ledger warns supervisors immediately when a rider reaches the safe credit limit.
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECTION C: LIVE OPERATIONS SUITE SHOWCASE
-          Interactive live demonstration of the software
-          ============================================================ */}
-      <section id="showcase" className="relative py-20 lg:py-28 bg-white dark:bg-slate-950 transition-colors">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">
-              <Layers className="h-3.5 w-3.5 text-indigo-500" />
-              <span>Section C · Operations Suite Showcase</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-              Built for High-Velocity Logistics Hubs
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-              Experience the exact interfaces that cashiers, supervisors, and operations managers use every single evening
-              at delivery stations.
-            </p>
-          </div>
-
-          {/* Interactive Tabs */}
-          <div className="flex justify-center mb-8">
-            <div className="inline-flex rounded-2xl bg-slate-100 dark:bg-slate-900 p-1.5 border border-slate-200 dark:border-slate-800">
-              <button
-                onClick={() => setActiveTab('register')}
-                className={clsx(
-                  'rounded-xl px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer',
-                  activeTab === 'register'
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                )}
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
+                to="/trial-signup"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#101D36] hover:bg-[#172B4D] text-white px-6 py-3 text-sm font-semibold transition-colors"
               >
-                Collection Register
-              </button>
+                Get Started Free
+                <ArrowRight className="h-4 w-4" />
+              </Link>
               <button
-                onClick={() => setActiveTab('dues')}
-                className={clsx(
-                  'rounded-xl px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer',
-                  activeTab === 'dues'
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                )}
+                type="button"
+                onClick={() => scrollToSection('platform-overview')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-[#E5EAF1] bg-white hover:bg-[#F5F7FA] text-[#172033] px-6 py-3 text-sm font-semibold transition-colors"
               >
-                Dues &amp; Recovery
-              </button>
-              <button
-                onClick={() => setActiveTab('multihub')}
-                className={clsx(
-                  'rounded-xl px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer',
-                  activeTab === 'multihub'
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                )}
-              >
-                Multi-Hub Matrix
-              </button>
-              <button
-                onClick={() => setActiveTab('analytics')}
-                className={clsx(
-                  'rounded-xl px-4 sm:px-6 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer',
-                  activeTab === 'analytics'
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                )}
-              >
-                Leaderboard &amp; FAD %
+                Explore Platform
               </button>
             </div>
           </div>
 
-          {/* Tab Screen Showcase */}
-          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-white shadow-2xl overflow-hidden">
-            {/* Top Browser Bar */}
-            <div className="flex items-center justify-between px-6 py-3.5 bg-slate-950/80 border-b border-slate-800">
+          {/* Structural Dashboard Representation (No fabricated metrics) */}
+          <div className="mt-14 mx-auto max-w-5xl rounded-xl border border-[#E5EAF1] bg-white shadow-card overflow-hidden">
+            <div className="flex items-center justify-between border-b border-[#E5EAF1] bg-[#F5F7FA] px-4 py-2.5">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-rose-500/80" />
-                <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-                <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                <span className="ml-3 text-xs font-mono text-slate-400">hubvault.in/app/reconciliation-live</span>
+                <span className="h-2.5 w-2.5 rounded-full bg-[#CDD6E2]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#CDD6E2]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#CDD6E2]" />
+                <span className="ml-2 text-xs font-medium text-[#64748B]">HubVault Workspace — Interface Overview</span>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 px-2 py-0.5 text-[11px] font-semibold text-emerald-400 border border-emerald-500/30">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Live Sync
-                </span>
-              </div>
+              <span className="text-[11px] font-medium text-[#315B9A] bg-[#F2F5FA] border border-[#E5EAF1] rounded px-2 py-0.5">
+                Live data loads after sign-in
+              </span>
             </div>
-
-            {/* Tab 1: Collection Register */}
-            {activeTab === 'register' && (
-              <div className="p-6 sm:p-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-[200px_1fr]">
+              {/* Mini Navy Sidebar Preview */}
+              <div className="hidden md:flex flex-col bg-[#101D36] text-white/75 p-4 space-y-1 text-xs">
+                <div className="flex items-center gap-2 pb-4 mb-2 border-b border-white/10">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#315B9A] text-white">
+                    <Wallet className="h-4 w-4" />
+                  </div>
+                  <span className="font-semibold text-white text-sm">HubVault</span>
+                </div>
+                {['Dashboard', 'Daily Closing', 'Dues Book', 'CMS Deposition', 'Recovery', 'Hub Operations', 'KhataBook', 'Reports'].map((item, idx) => (
+                  <div
+                    key={item}
+                    className={`rounded-md px-2.5 py-2 font-medium ${idx === 0 ? 'bg-[#172B4D] text-white' : 'text-white/65'}`}
+                  >
+                    {item}
+                  </div>
+                ))}
+              </div>
+              {/* Dashboard Grid Preview */}
+              <div className="p-5 sm:p-6 bg-[#F5F7FA] space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="text-xl font-bold text-white">Daily Collection Register — Hub #04 South Bangalore</h3>
-                    <p className="text-xs text-slate-400 mt-1">Shift: Evening Closing · Cashier: Rohit Verma</p>
+                    <p className="text-sm font-semibold text-[#101D36]">Hub Dashboard</p>
+                    <p className="text-xs text-[#64748B]">Daily collections, DRS performance &amp; rider dues</p>
                   </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-xs text-amber-300 font-mono bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 rounded-xl">
-                      Expected: ₹1,84,520
-                    </span>
-                    <span className="text-xs text-emerald-300 font-mono bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 rounded-xl">
-                      Reconciled: ₹1,84,520
-                    </span>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-md border border-[#E5EAF1] bg-white px-2.5 py-1 text-[11px] font-medium text-[#172033]">Date Filter</span>
+                    <span className="rounded-md border border-[#E5EAF1] bg-white px-2.5 py-1 text-[11px] font-medium text-[#172033]">Hub Selector</span>
                   </div>
                 </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs sm:text-sm">
-                    <thead>
-                      <tr className="border-b border-slate-800 text-slate-400 uppercase text-[11px] font-bold">
-                        <th className="py-3 px-3">Rider Name</th>
-                        <th className="py-3 px-3">Run ID</th>
-                        <th className="py-3 px-3">COD Delivered</th>
-                        <th className="py-3 px-3">Cash Handover</th>
-                        <th className="py-3 px-3">UPI Received</th>
-                        <th className="py-3 px-3">Diff / Due</th>
-                        <th className="py-3 px-3">Status</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-800/60 font-mono text-xs">
-                      <tr>
-                        <td className="py-3 px-3 font-sans font-bold text-slate-200">Arun Kumar (R-104)</td>
-                        <td className="py-3 px-3 text-slate-400">DRS-8821</td>
-                        <td className="py-3 px-3 text-slate-200">₹32,450</td>
-                        <td className="py-3 px-3 text-emerald-400">₹24,000</td>
-                        <td className="py-3 px-3 text-indigo-400">₹8,450</td>
-                        <td className="py-3 px-3 text-emerald-400">₹0.00</td>
-                        <td className="py-3 px-3">
-                          <span className="rounded-full bg-emerald-500/20 text-emerald-300 px-2 py-0.5 text-[10px] font-bold border border-emerald-500/30">
-                            MATCHED
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="py-3 px-3 font-sans font-bold text-slate-200">Vikas Patil (R-112)</td>
-                        <td className="py-3 px-3 text-slate-400">DRS-8824</td>
-                        <td className="py-3 px-3 text-slate-200">₹28,100</td>
-                        <td className="py-3 px-3 text-emerald-400">₹20,500</td>
-                        <td className="py-3 px-3 text-indigo-400">₹7,600</td>
-                        <td className="py-3 px-3 text-emerald-400">₹0.00</td>
-                        <td className="py-3 px-3">
-                          <span className="rounded-full bg-emerald-500/20 text-emerald-300 px-2 py-0.5 text-[10px] font-bold border border-emerald-500/30">
-                            MATCHED
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="py-3 px-3 font-sans font-bold text-slate-200">Sanjay Maurya (R-109)</td>
-                        <td className="py-3 px-3 text-slate-400">DRS-8828</td>
-                        <td className="py-3 px-3 text-slate-200">₹41,200</td>
-                        <td className="py-3 px-3 text-emerald-400">₹32,000</td>
-                        <td className="py-3 px-3 text-indigo-400">₹9,000</td>
-                        <td className="py-3 px-3 text-amber-400 font-bold">-₹200 (Due)</td>
-                        <td className="py-3 px-3">
-                          <span className="rounded-full bg-amber-500/20 text-amber-300 px-2 py-0.5 text-[10px] font-bold border border-amber-500/30">
-                            PARTIAL DUE
-                          </span>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-
-            {/* Tab 2: Dues & Recovery */}
-            {activeTab === 'dues' && (
-              <div className="p-6 sm:p-8 space-y-6">
-                <div>
-                  <h3 className="text-xl font-bold text-white">Employee Dues &amp; Recovery Ledger</h3>
-                  <p className="text-xs text-slate-400 mt-1">Automatic balance rollover from short daily collection</p>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700">
-                    <div className="text-xs text-slate-400">Total Active Riders</div>
-                    <div className="text-2xl font-bold text-white mt-1">42</div>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700">
-                    <div className="text-xs text-slate-400">Outstanding Dues</div>
-                    <div className="text-2xl font-bold text-amber-400 mt-1">₹3,420</div>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-slate-800/80 border border-slate-700">
-                    <div className="text-xs text-slate-400">Recovered Today</div>
-                    <div className="text-2xl font-bold text-emerald-400 mt-1">₹1,850</div>
-                  </div>
-                </div>
-                <div className="p-4 rounded-2xl bg-slate-800/40 border border-slate-700 text-xs text-slate-300 leading-relaxed">
-                  Every short submission registers immediately to the rider profile with reason stamps (e.g., customer
-                  change issue, pending UPI settlement). Clear audits mean zero disputes upon settlement.
-                </div>
-              </div>
-            )}
-
-            {/* Tab 3: Multi-Hub */}
-            {activeTab === 'multihub' && (
-              <div className="p-6 sm:p-8 space-y-6">
-                <div>
-                  <h3 className="text-xl font-bold text-white">Central Operations Multi-Hub Overview</h3>
-                  <p className="text-xs text-slate-400 mt-1">Live status across 5 active delivery stations</p>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl bg-slate-800/80 border border-emerald-500/30">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-white text-sm">Bangalore South Hub</span>
-                      <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-mono">
-                        CLOSED
-                      </span>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  {DASHBOARD_MODULES.map((card) => (
+                    <div key={card.label} className="rounded-lg border border-[#E5EAF1] bg-white p-3.5">
+                      <p className="text-[11px] font-medium text-[#64748B]">{card.label}</p>
+                      <div className="mt-2 h-5 w-20 rounded bg-[#EEF2F6]" />
+                      <p className="mt-2 text-[10px] text-[#64748B]">{card.note}</p>
                     </div>
-                    <div className="text-xs text-slate-400 mt-2">Collections: ₹1,84,520</div>
-                    <div className="text-xs text-emerald-400 font-semibold mt-1">Discrepancy: ₹0.00</div>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-slate-800/80 border border-amber-500/30">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-white text-sm">Whitefield Hub</span>
-                      <span className="text-[10px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded font-mono">
-                        CLOSING (85%)
-                      </span>
-                    </div>
-                    <div className="text-xs text-slate-400 mt-2">Collections: ₹2,15,800</div>
-                    <div className="text-xs text-amber-400 font-semibold mt-1">Pending Riders: 4</div>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-slate-800/80 border border-indigo-500/30">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-white text-sm">Electronic City Hub</span>
-                      <span className="text-[10px] bg-indigo-500/20 text-indigo-400 px-2 py-0.5 rounded font-mono">
-                        CLOSING (92%)
-                      </span>
-                    </div>
-                    <div className="text-xs text-slate-400 mt-2">Collections: ₹1,62,400</div>
-                    <div className="text-xs text-indigo-400 font-semibold mt-1">Pending Riders: 2</div>
-                  </div>
+                  ))}
                 </div>
-              </div>
-            )}
-
-            {/* Tab 4: Analytics */}
-            {activeTab === 'analytics' && (
-              <div className="p-6 sm:p-8 space-y-6">
-                <div>
-                  <h3 className="text-xl font-bold text-white">Employee Performance Leaderboard &amp; FAD % Metrics</h3>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Complete metrics: Total OFD, Status OFD, Delivered, COD FAD %, Prepaid FAD %, and Overall %
-                  </p>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-center">
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
-                    <div className="text-[11px] text-slate-400 font-sans">COD FAD %</div>
-                    <div className="text-lg font-bold text-emerald-400 mt-0.5">88.4%</div>
+                <div className="rounded-lg border border-[#E5EAF1] bg-white overflow-hidden">
+                  <div className="grid grid-cols-5 gap-2 border-b border-[#E5EAF1] bg-[#F5F7FA] px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    <span>Employee</span>
+                    <span>Expected COD</span>
+                    <span>Cash</span>
+                    <span>Online</span>
+                    <span>Status</span>
                   </div>
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
-                    <div className="text-[11px] text-slate-400 font-sans">Prepaid FAD %</div>
-                    <div className="text-lg font-bold text-indigo-400 mt-0.5">93.2%</div>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
-                    <div className="text-[11px] text-slate-400 font-sans">Overall Delivery %</div>
-                    <div className="text-lg font-bold text-amber-400 mt-0.5">91.8%</div>
-                  </div>
-                  <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
-                    <div className="text-[11px] text-slate-400 font-sans">FAD Delivery %</div>
-                    <div className="text-lg font-bold text-white mt-0.5">89.6%</div>
-                  </div>
-                </div>
-                <div className="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
-                  <span>Export high-resolution report snapshots formatted for WhatsApp and leadership updates.</span>
-                  <Link to="/trial-signup" className="text-amber-300 font-semibold hover:underline">
-                    View Live Leaderboard &rarr;
-                  </Link>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECTION D: 100% FREE FOREVER
-          ============================================================ */}
-      <section
-        id="free"
-        className="relative py-20 lg:py-28 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-[#05091a] dark:via-slate-950 dark:to-[#05091a] border-t border-slate-200 dark:border-amber-500/20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/40 px-4 py-1 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-300 mb-3 shadow-sm">
-              <Sparkles className="h-4 w-4 text-emerald-400" />
-              <span>100% Free Platform</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-              Every Feature Included — Completely Free
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-              No subscriptions, no trial expiry, no per-rider charges, and no hidden fees. HubVault is completely free for logistics hubs and delivery teams.
-            </p>
-          </div>
-
-          <div className="max-w-2xl mx-auto">
-            <div className="relative rounded-3xl border-2 border-emerald-400/60 bg-white dark:bg-slate-900 p-8 sm:p-10 shadow-xl flex flex-col justify-between">
-              <div className="absolute -top-4 right-8 inline-flex items-center gap-1.5 rounded-full bg-emerald-500 text-white px-4 py-1 text-xs font-black uppercase tracking-wider shadow-md">
-                <Sparkles className="h-3.5 w-3.5" />
-                Free Forever
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <h3 className="text-2xl font-black text-slate-900 dark:text-white">Full Platform Access</h3>
-                    <p className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
-                      Zero payment · Zero expiry · Unlimited hubs
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white">₹0</span>
-                    <span className="block text-xs text-slate-500 dark:text-slate-400 font-medium">Always Free</span>
-                  </div>
-                </div>
-
-                <div className="pt-6 border-t border-slate-200 dark:border-slate-800 grid sm:grid-cols-2 gap-3.5">
-                  {FREE_FEATURES.map((feature, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
-                      <Check className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5 font-bold" />
-                      <span>{feature}</span>
+                  {[
+                    { status: 'Reconciled', tone: 'text-[#118255] bg-[#ECFAF4] border-[#A3E7CB]' },
+                    { status: 'Shortage', tone: 'text-[#BA3030] bg-[#FDEFEF] border-[#F5B6B6]' },
+                    { status: 'Pending', tone: 'text-[#A46616] bg-[#FEF7EC] border-[#F9D59E]' },
+                  ].map((row, i) => (
+                    <div key={i} className="grid grid-cols-5 items-center gap-2 border-t border-[#E5EAF1] px-4 py-2.5">
+                      <div className="h-3 w-24 rounded bg-[#EEF2F6]" />
+                      <div className="h-3 w-14 rounded bg-[#EEF2F6]" />
+                      <div className="h-3 w-14 rounded bg-[#EEF2F6]" />
+                      <div className="h-3 w-14 rounded bg-[#EEF2F6]" />
+                      <div>
+                        <span className={`inline-flex rounded border px-2 py-0.5 text-[10px] font-medium ${row.tone}`}>
+                          {row.status}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
-
-              <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
-                <Link
-                  to="/trial-signup"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white px-6 py-4 text-base font-extrabold shadow-lg transition-all transform hover:scale-[1.02] active:scale-95"
-                >
-                  Create Your Free Account
-                  <ArrowRight className="h-5 w-5" />
-                </Link>
-                <div className="text-center text-[11px] text-slate-500 dark:text-slate-400 mt-2.5">
-                  No credit card required · Instant full access
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Ad slot for public monetization */}
-      <div className="mx-auto max-w-7xl px-4 py-8">
-        <AdSlot slot="4444444444" format="horizontal" className="rounded-2xl overflow-hidden" />
-      </div>
+      {/* 2. BUILT FOR LOGISTICS & LAST-MILE OPERATIONS */}
+      <section id="operations" className="bg-[#F5F7FA] border-b border-[#E5EAF1] py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-center text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-7">
+            Built for logistics and last-mile delivery operations
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {OPERATION_TYPES.map(({ icon: Icon, label }) => (
+              <div
+                key={label}
+                className="flex flex-col items-center text-center gap-2.5 rounded-lg border border-[#E5EAF1] bg-white px-4 py-4"
+              >
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F2F5FA] text-[#172B4D]">
+                  <Icon className="h-4.5 w-4.5 h-5 w-5" />
+                </div>
+                <span className="text-xs font-semibold text-[#172033]">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {/* ============================================================
-          SECTION E: FINAL FESTIVE CALL TO ACTION
-          "Start Your Journey Towards Smarter Operations"
-          ============================================================ */}
-      <section className="relative overflow-hidden py-20 lg:py-24 bg-gradient-to-r from-[#030614] via-[#0b1030] to-[#030614] text-white border-t border-amber-500/30">
-        <div className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-amber-500/10 blur-[120px] rounded-full" />
+      {/* 3. PLATFORM OVERVIEW */}
+      <section id="platform-overview" className="bg-white py-20 lg:py-24 border-b border-[#E5EAF1]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#315B9A]">Platform Overview</p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#101D36]">
+              Every daily hub workflow connected in one system
+            </h2>
+            <p className="mt-4 text-base text-[#64748B] leading-relaxed">
+              Replace scattered spreadsheets, handwritten cash slips, and chat-based follow-ups with structured records
+              from morning load assignment to evening closing approval.
+            </p>
+          </div>
+          <div id="features" className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { icon: Banknote, title: 'Collection Management', desc: 'Record daily expected COD, physical cash denominations, and online collections per employee.' },
+              { icon: Scale, title: 'COD Reconciliation', desc: 'Automatically compute cash variance, online variance, shortages, and excesses.' },
+              { icon: CalendarCheck2, title: 'Daily Closing Control', desc: 'Submit, review, approve, reject, lock, and finalize collector-wise daily closing records.' },
+              { icon: RotateCcw, title: 'Rider Dues & Recovery', desc: 'Track outstanding balances, partial or FIFO recoveries, and WhatsApp reminder templates.' },
+              { icon: Landmark, title: 'CMS Deposition', desc: 'Log cash and online CMS deposits alongside references and shortfall tracking.' },
+              { icon: Building2, title: 'Multi-Hub Management', desc: 'Operate multiple branches with scoped access for Super Admins, Hub Admins, and Supervisors.' },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="rounded-xl border border-[#E5EAF1] bg-white p-6 hover:border-[#CDD6E2] transition-colors">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F2F5FA] text-[#101D36] border border-[#E5EAF1]">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-[#101D36]">{title}</h3>
+                <p className="mt-2 text-sm text-[#64748B] leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/40 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-amber-300">
-            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-            <span>Celebrate Growth &amp; Efficiency</span>
-            <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+      {/* 4. COLLECTION MANAGEMENT & 5. COD RECONCILIATION */}
+      <section className="bg-[#F5F7FA] py-20 border-b border-[#E5EAF1]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="rounded-xl border border-[#E5EAF1] bg-white p-7 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#315B9A]">Collection Management</p>
+            <h3 className="mt-2 text-2xl font-bold text-[#101D36]">Structured daily collection entry</h3>
+            <p className="mt-3 text-sm text-[#64748B] leading-relaxed">
+              Capture each field executive’s handover in one clean modal or import rows directly from Excel/CSV templates.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm text-[#172033]">
+              {[
+                'Note-by-note Indian cash denomination counter',
+                'Separate fields for cash and online amounts',
+                'Excel/CSV bulk import with row-level validation',
+                'Offline queue support when hub connectivity drops',
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#16A36A] shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight uppercase leading-tight">
-            Start Your Journey Towards{' '}
-            <span className="bg-gradient-to-r from-amber-200 via-yellow-200 to-amber-300 bg-clip-text text-transparent">
-              Smarter Operations
-            </span>{' '}
-            This Diwali
-          </h2>
+          <div className="rounded-xl border border-[#E5EAF1] bg-white p-7 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#315B9A]">COD Reconciliation</p>
+            <h3 className="mt-2 text-2xl font-bold text-[#101D36]">Clear variance from expected to actual</h3>
+            <p className="mt-3 text-sm text-[#64748B] leading-relaxed">
+              Compare expected COD against submitted cash and online totals so every mismatch is caught before day close.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm text-[#172033]">
+              {[
+                'Automatic Reconciled, Shortage, Excess, and Pending statuses',
+                'Independent cash and online variance breakdown',
+                'Supervisor approval, rejection, and controlled reopening',
+                'Immutable daily closing audit history',
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-[#16A36A] shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
 
-          <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Join logistics and last-mile delivery operations across India that trust HubVault to reconcile collections
-            flawlessly every evening.
-          </p>
+      {/* 6. CASH & ONLINE TRACKING + 7. RIDER DUES & RECOVERY */}
+      <section className="bg-white py-20 border-b border-[#E5EAF1]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#315B9A]">Cash &amp; Online Tracking</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101D36]">
+                Keep physical cash and digital payments separate
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-[#64748B] leading-relaxed">
+                Track physical rupee denominations alongside UPI, bank transfer, and other online payment modes with
+                reference numbers—so a digital collection never masks a physical cash shortfall.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-xl border border-[#E5EAF1] bg-[#F5F7FA] p-5">
+                <Banknote className="h-5 w-5 text-[#101D36]" />
+                <h4 className="mt-3 text-sm font-semibold text-[#101D36]">Cash Handover</h4>
+                <p className="mt-1.5 text-xs text-[#64748B] leading-relaxed">
+                  Count ₹500 to ₹1 denominations, verify handover totals, and reconcile CMS cash deposits.
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#E5EAF1] bg-[#F5F7FA] p-5">
+                <Smartphone className="h-5 w-5 text-[#101D36]" />
+                <h4 className="mt-3 text-sm font-semibold text-[#101D36]">Online Payments</h4>
+                <p className="mt-1.5 text-xs text-[#64748B] leading-relaxed">
+                  Capture UPI, bank transfer, and reference details cleanly for deposit verification.
+                </p>
+              </div>
+            </div>
+          </div>
 
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              to="/trial-signup"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 px-8 py-4 text-base font-extrabold shadow-[0_0_30px_rgba(245,158,11,0.55)] transition-all transform hover:scale-105 active:scale-95"
-            >
-              Start Free Now
-              <ArrowRight className="h-5 w-5 text-slate-950" />
-            </Link>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center pt-10 border-t border-[#E5EAF1]">
+            <div className="order-2 lg:order-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-xl border border-[#E5EAF1] bg-[#F5F7FA] p-5">
+                <ClipboardCheck className="h-5 w-5 text-[#101D36]" />
+                <h4 className="mt-3 text-sm font-semibold text-[#101D36]">Chronological Statements</h4>
+                <p className="mt-1.5 text-xs text-[#64748B] leading-relaxed">
+                  View rider-wise dues, recoveries, reversals, and running balances in one clear ledger.
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#E5EAF1] bg-[#F5F7FA] p-5">
+                <RefreshCcw className="h-5 w-5 text-[#101D36]" />
+                <h4 className="mt-3 text-sm font-semibold text-[#101D36]">FIFO Recovery Allocation</h4>
+                <p className="mt-1.5 text-xs text-[#64748B] leading-relaxed">
+                  Record partial or lump-sum recoveries applied oldest-due-first with complete history.
+                </p>
+              </div>
+            </div>
+            <div className="order-1 lg:order-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#315B9A]">Rider Dues &amp; Recovery</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101D36]">
+                Accountability for every pending rupee
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-[#64748B] leading-relaxed">
+                Manage COD shortages, manual dues, penalties, advances, and recoveries with clear employee ledgers,
+                printable statements, and ready-to-send reminder messages.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <Link
-              to="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-amber-400/40 text-amber-200 hover:text-white px-8 py-4 text-base font-bold shadow-md transition-all active:scale-95"
-            >
-              Contact Our Team
-            </Link>
+      {/* 8. MULTI-HUB MANAGEMENT & 9. REPORTS AND ANALYTICS */}
+      <section className="bg-[#F5F7FA] py-20 border-b border-[#E5EAF1]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="rounded-xl border border-[#E5EAF1] bg-white p-7 sm:p-8">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F2F5FA] text-[#101D36] border border-[#E5EAF1]">
+              <Building2 className="h-5 w-5" />
+            </div>
+            <h3 className="mt-4 text-2xl font-bold text-[#101D36]">Multi-Hub Management</h3>
+            <p className="mt-3 text-sm text-[#64748B] leading-relaxed">
+              Manage one branch or an entire network of hubs from a single account. Switch views cleanly between
+              individual hubs and consolidated oversight based on your assigned role.
+            </p>
+            <div className="mt-6 grid grid-cols-3 gap-3 text-xs">
+              {['Super Admin', 'Hub Admin', 'Supervisor'].map((role) => (
+                <div key={role} className="rounded-lg border border-[#E5EAF1] bg-[#F5F7FA] px-3 py-2.5 text-center font-semibold text-[#172033]">
+                  {role}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-[#E5EAF1] bg-white p-7 sm:p-8">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F2F5FA] text-[#101D36] border border-[#E5EAF1]">
+              <BarChart3 className="h-5 w-5" />
+            </div>
+            <h3 className="mt-4 text-2xl font-bold text-[#101D36]">Reports &amp; Analytics</h3>
+            <p className="mt-3 text-sm text-[#64748B] leading-relaxed">
+              Filter by date range, hub, collector, or reconciliation status. Visualize collection trends and export
+              structured Excel and PDF reports in one click.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2 text-xs font-medium text-[#172B4D]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF1] bg-[#F5F7FA] px-3 py-1.5">
+                <FileSpreadsheet className="h-3.5 w-3.5" /> Excel Export
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF1] bg-[#F5F7FA] px-3 py-1.5">
+                <ClipboardCheck className="h-3.5 w-3.5" /> Closing PDFs
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF1] bg-[#F5F7FA] px-3 py-1.5">
+                <BarChart3 className="h-3.5 w-3.5" /> DRS Analytics
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. WHY HUBVAULT? & 11. HOW IT WORKS */}
+      <section className="bg-white py-20 border-b border-[#E5EAF1]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-20">
+          <div>
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#315B9A]">Why HubVault?</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101D36]">
+                Designed for clarity, accuracy, and daily operational speed
+              </h2>
+            </div>
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[
+                { title: '100% Free Forever', desc: 'No subscriptions, no trial expiry, and no per-hub or per-rider fees.' },
+                { title: 'Built for COD Ops', desc: 'Purpose-built workflows for Indian logistics cash, UPI, CMS, and DRS teams.' },
+                { title: 'Offline Resilient', desc: 'Continue supported collection work during network drops and sync afterward.' },
+                { title: 'Audit Traceability', desc: 'Clear history for closing approvals, reopenings, recoveries, and user actions.' },
+              ].map((item) => (
+                <div key={item.title} className="rounded-xl border border-[#E5EAF1] bg-[#F5F7FA] p-5">
+                  <h3 className="text-sm font-semibold text-[#101D36]">{item.title}</h3>
+                  <p className="mt-2 text-xs text-[#64748B] leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-12 border-t border-[#E5EAF1]">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#315B9A]">How It Works</p>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101D36]">
+                From setup to verified closing in four steps
+              </h2>
+            </div>
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-4 gap-5">
+              {[
+                { step: '01', title: 'Set Up Your Hub', desc: 'Create your free account, add your hubs, employees, and assign roles.' },
+                { step: '02', title: 'Record Collections', desc: 'Enter expected COD, cash denominations, and online amounts daily.' },
+                { step: '03', title: 'Reconcile & Close', desc: 'Review variances, verify handovers, and approve daily closing records.' },
+                { step: '04', title: 'Recover & Report', desc: 'Track pending dues, record recoveries, log deposits, and export reports.' },
+              ].map((item) => (
+                <div key={item.step} className="rounded-xl border border-[#E5EAF1] bg-white p-5">
+                  <span className="text-xs font-bold text-[#315B9A]">{item.step}</span>
+                  <h3 className="mt-2 text-sm font-semibold text-[#101D36]">{item.title}</h3>
+                  <p className="mt-1.5 text-xs text-[#64748B] leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 12. SECURITY AND DATA PROTECTION */}
+      <section id="security" className="bg-[#101D36] text-white py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#A2B9DC]">Security &amp; Data Protection</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-white">
+              Role-scoped access and structured audit trails
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-white/75 leading-relaxed">
+              Your operational records are protected through authenticated sessions, role-based access control,
+              hub-level isolation, and traceable approval history.
+            </p>
+          </div>
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              { icon: Lock, title: 'Authenticated Access', desc: 'Supabase Auth manages user sign-in, session tokens, and password recovery securely.' },
+              { icon: UserCheck, title: 'Role-Based Permissions', desc: 'Separate permissions for Super Admin, Hub Admin, Supervisor, and Employee roles.' },
+              { icon: Database, title: 'Audit & Backup Ready', desc: 'Action logs, closing history, and one-click Excel exports keep your records verifiable.' },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="rounded-xl border border-white/10 bg-[#172B4D] p-6">
+                <Icon className="h-5 w-5 text-[#A2B9DC]" />
+                <h3 className="mt-4 text-sm font-semibold text-white">{title}</h3>
+                <p className="mt-2 text-xs text-white/70 leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 flex items-center gap-2 text-xs text-white/70">
+            <ShieldCheck className="h-4 w-4 text-[#16A36A]" />
+            HubVault is a reconciliation software platform and never holds or processes your business funds.
+          </div>
+        </div>
+      </section>
+
+      {/* 13. FREQUENTLY ASKED QUESTIONS */}
+      <section className="bg-white py-20 border-b border-[#E5EAF1]">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#315B9A]">FAQ</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#101D36]">
+              Frequently Asked Questions
+            </h2>
+          </div>
+          <div className="divide-y divide-[#E5EAF1] rounded-xl border border-[#E5EAF1] bg-white">
+            {FAQS.map((item, idx) => {
+              const open = openFaq === idx;
+              return (
+                <div key={item.q}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(open ? null : idx)}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-[#F5F7FA] transition-colors"
+                  >
+                    <span className="text-sm font-semibold text-[#101D36]">{item.q}</span>
+                    <ChevronDown className={`h-4 w-4 text-[#64748B] shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
+                  </button>
+                  {open && (
+                    <div className="px-5 pb-4 text-sm text-[#64748B] leading-relaxed">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 14. FINAL CTA */}
+      <section className="bg-white py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-xl border border-[#E5EAF1] bg-[#101D36] px-6 py-12 sm:px-12 text-center text-white">
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">
+              Bring clarity to daily hub reconciliation
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-white/75 max-w-xl mx-auto leading-relaxed">
+              Create your free HubVault account and manage collections, closing, deposits, and dues from one platform.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
+                to="/trial-signup"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-white hover:bg-[#F2F5FA] text-[#101D36] px-6 py-3 text-sm font-semibold transition-colors"
+              >
+                Get Started Free
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/contact"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 hover:bg-[#172B4D] text-white px-6 py-3 text-sm font-semibold transition-colors"
+              >
+                Contact Team
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -66,13 +66,9 @@ describe('Public Cash Calculator', () => {
     const home = readFileSync(resolve('src/pages/public/Home.tsx'), 'utf8');
     const layout = readFileSync(resolve('src/components/PublicLayout.tsx'), 'utf8');
     expect(app).toContain('/tools/cash-calculator');
-    expect(home).toContain('id="tools"');
-    expect(home).toContain('Open Cash Calculator');
     expect(layout).toContain("location.pathname === '/tools/cash-calculator'");
-    expect(layout).toContain("isMobileToolMode&&'hidden'");
     const calculator = readFileSync(resolve('src/pages/public/CashCalculator.tsx'), 'utf8');
-    expect(calculator).toContain('<ThemeToggle');
-    expect(calculator).toContain('lg:hidden');
+    expect(calculator).not.toContain('ThemeToggle');
     expect(calculator).toContain('setHeroCollapsed(true),1000');
     expect(calculator).toContain('Smart Cash Calculator');
   });
@@ -87,7 +83,7 @@ describe('Public Cash Calculator', () => {
     expect(calculator).toContain('Cash Count Mode');
     expect(calculator).toContain('Reconciliation Mode');
     expect(calculator).toContain('Calculation reset');
-    expect(calculator).toContain("dark:!bg-[#282052]");
+    expect(calculator).not.toContain('dark:');
     expect(calculator).not.toContain('Indian note');
   });
 

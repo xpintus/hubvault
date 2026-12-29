@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="light">
+<html lang="en" >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -41,7 +41,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <!-- PWA / Apple specific meta tags -->
-    <meta name="theme-color" content="#6D28D9" />
+    <meta name="theme-color" content="#101D36" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="HubVault" />
@@ -195,20 +195,6 @@
   </head>
 
   <body>
-    <script>
-      (function () {
-        var theme = localStorage.getItem("hubvault_theme");
-        var root = document.documentElement;
-
-        if (theme === "dark") {
-          root.classList.add("dark");
-          root.classList.remove("light");
-        } else {
-          root.classList.add("light");
-          root.classList.remove("dark");
-        }
-      })();
-    </script>
 
     <div id="root"></div>
 

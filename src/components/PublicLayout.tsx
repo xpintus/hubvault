@@ -3,57 +3,45 @@ import { clsx } from 'clsx';
 import { ArrowRight, ChevronRight, Mail, Menu, ShieldCheck, Wallet, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { ThemeToggle } from './ui/ThemeToggle';
 
 const NAV_LINKS = [
+  { label: 'Product', path: '/#platform-overview' },
   { label: 'Features', path: '/#features' },
-  { label: 'Solutions', path: '/#solutions' },
-  { label: 'How It Works', path: '/#how-it-works' },
-  { label: 'Showcase', path: '/#showcase' },
-  { label: '100% Free', path: '/#free' },
+  { label: 'Solutions', path: '/#operations' },
   { label: 'About', path: '/about' },
+  { label: 'Contact', path: '/contact' },
 ];
 
 const FOOTER_LINKS = {
   Product: [
+    { label: 'Platform Overview', path: '/#platform-overview' },
     { label: 'Collection Reconciliation', path: '/collection-reconciliation-software' },
     { label: 'COD Reconciliation Software', path: '/cod-reconciliation-software' },
     { label: 'Daily Closing Software', path: '/daily-closing-software' },
     { label: 'Logistics Cash Management', path: '/logistics-cash-collection-software' },
-    { label: 'Features Overview', path: '/#features' },
-    { label: 'Dashboard Showcase', path: '/#showcase' },
-    { label: '100% Free Forever', path: '/#free' },
-    { label: 'Create Free Account', path: '/trial-signup' },
   ],
   'Free Tools': [
     { label: 'Cash Denomination Calculator', path: '/tools/cash-calculator' },
     { label: 'COD Reconciliation Calculator', path: '/tools/cod-reconciliation-calculator' },
-    { label: 'Daily Collection Checklist', path: '/#how-it-works' },
-    { label: 'Employee Dues Tracker', path: '/#showcase' },
-  ],
-  Solutions: [
-    { label: 'Logistics Companies & 3PLs', path: '/#solutions' },
-    { label: 'Last-Mile Delivery Partners', path: '/#solutions' },
-    { label: 'Delivery Franchises & Stations', path: '/#solutions' },
-    { label: 'Hub Managers & Cashiers', path: '/#solutions' },
-    { label: 'Operations & Finance Teams', path: '/#solutions' },
+    { label: 'Create Free Account', path: '/trial-signup' },
+    { label: 'Sign In', path: '/login' },
   ],
   Company: [
     { label: 'About HubVault', path: '/about' },
-    { label: 'Contact Us', path: '/contact' },
+    { label: 'Contact', path: '/contact' },
     { label: 'FAQ', path: '/faq' },
     { label: 'Blog & Articles', path: '/blog' },
-    { label: 'Security & Access Control', path: '/#security' },
+  ],
+  Legal: [
+    { label: 'Privacy Policy', path: '/privacy' },
+    { label: 'Terms & Conditions', path: '/terms' },
+    { label: 'Security & Data Protection', path: '/#security' },
   ],
 };
 
 const CLEAN_PUBLIC_LINKS = new Set([
   '/about',
   '/blog',
-  '/faq',
-  '/contact',
-  '/privacy',
-  '/terms',
   '/tools/cash-calculator',
   '/tools/cod-reconciliation-calculator',
   '/collection-reconciliation-software',
@@ -88,7 +76,7 @@ export default function PublicLayout() {
   }, [location.pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 4);
     onScroll();
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
@@ -107,75 +95,44 @@ export default function PublicLayout() {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
-      {/* Top Festive Utility Bar */}
-      <div className="bg-gradient-to-r from-[#030614] via-[#0b102b] to-[#030614] text-white text-xs py-2 px-4 border-b border-amber-500/25 hidden sm:block">
-        <div className="mx-auto max-w-7xl flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 text-amber-300 font-bold px-2 py-0.5 text-[11px] border border-amber-400/35 shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
-              🪔 Shubh Deepavali
-            </span>
-            <span className="text-amber-100/90 font-medium">
-              Celebrate Diwali with HubVault: Illuminate your logistics operations with zero-discrepancy reconciliation.
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-[11px] text-amber-200/80">
-            <Link to="/trial-signup" className="text-emerald-300 hover:text-white font-semibold transition-colors flex items-center gap-1">
-              100% Free Forever — Create Account &rarr;
-            </Link>
-            <span className="text-slate-600">|</span>
-            <a href="mailto:hello@hubvault.in" className="hover:text-white transition-colors">
-              hello@hubvault.in
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Sticky Header (Section 1) */}
+    <div className="min-h-screen flex flex-col bg-white text-[#172033]">
+      {/* Clean White Header */}
       <header
         className={clsx(
-          'sticky top-0 z-50 transition-all duration-200 backdrop-blur-xl',
+          'sticky top-0 z-50 bg-white border-b transition-colors',
           isMobileToolMode && 'hidden md:block',
-          scrolled
-            ? 'border-b border-slate-200/80 bg-white/90 shadow-sm dark:border-slate-800/80 dark:bg-slate-950/90'
-            : 'border-b border-transparent bg-white/70 dark:bg-slate-950/70'
+          scrolled ? 'border-[#E5EAF1] shadow-sm' : 'border-[#E5EAF1]'
         )}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between gap-4">
-            {/* Logo */}
-            <a href="/" className="flex items-center gap-3 shrink-0 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-sm ring-1 ring-slate-900/10 dark:ring-white/15 transition-transform group-hover:scale-105">
-                <Wallet className="h-5 w-5 text-amber-400" />
+            {/* Brand Logo */}
+            <a href="/" className="flex items-center gap-2.5 shrink-0">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#101D36] text-white">
+                <Wallet className="h-5 w-5" />
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[17px] font-bold text-slate-900 dark:text-white tracking-tight block leading-tight">
-                    HubVault
-                  </span>
-                  <span className="hidden xl:inline-flex items-center gap-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold px-2 py-0.5 text-[10px] border border-amber-500/30">
-                    🪔 Happy Diwali
-                  </span>
-                </div>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block leading-tight">
-                  Collection Reconciliation Suite
+              <div className="leading-tight">
+                <span className="text-[16px] font-bold tracking-tight text-[#101D36] block">
+                  HubVault
+                </span>
+                <span className="text-[10px] font-medium text-[#64748B] block">
+                  Collection Reconciliation
                 </span>
               </div>
             </a>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1">
+            {/* Desktop Nav */}
+            <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
               {NAV_LINKS.map((link) =>
                 CLEAN_PUBLIC_LINKS.has(link.path) ? (
                   <a
                     key={link.path}
                     href={link.path}
                     className={clsx(
-                      'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
-                      location.pathname === link.path.split('#')[0]
-                        ? 'text-slate-900 font-semibold dark:text-white bg-slate-100 dark:bg-slate-800/60'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/50'
+                      'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+                      location.pathname === link.path
+                        ? 'text-[#101D36] bg-[#F5F7FA]'
+                        : 'text-[#64748B] hover:text-[#101D36] hover:bg-[#F5F7FA]'
                     )}
                   >
                     {link.label}
@@ -186,10 +143,10 @@ export default function PublicLayout() {
                     to={link.path}
                     onClick={(e) => handleNavClick(e, link.path)}
                     className={clsx(
-                      'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
-                      location.pathname === link.path.split('#')[0] && !isHashLink(link.path)
-                        ? 'text-slate-900 font-semibold dark:text-white bg-slate-100 dark:bg-slate-800/60'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/50'
+                      'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
+                      location.pathname === link.path && !isHashLink(link.path)
+                        ? 'text-[#101D36] bg-[#F5F7FA]'
+                        : 'text-[#64748B] hover:text-[#101D36] hover:bg-[#F5F7FA]'
                     )}
                   >
                     {link.label}
@@ -198,51 +155,47 @@ export default function PublicLayout() {
               )}
             </nav>
 
-            {/* Desktop CTAs */}
-            <div className="hidden lg:flex items-center gap-2.5">
-              <ThemeToggle />
+            {/* Desktop Actions */}
+            <div className="hidden lg:flex items-center gap-3">
               <Link
                 to="/login"
-                className="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="rounded-lg px-3.5 py-2 text-sm font-semibold text-[#172B4D] hover:bg-[#F5F7FA] transition-colors"
               >
                 Login
               </Link>
               <Link
                 to="/trial-signup"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-100 text-white px-4 py-2 text-sm font-semibold shadow-sm transition-all active:scale-95"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#101D36] hover:bg-[#172B4D] text-white px-4 py-2 text-sm font-semibold transition-colors"
               >
                 Get Started
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
-            {/* Mobile toggle */}
-            <div className="flex items-center gap-2 lg:hidden">
-              <ThemeToggle />
-              <button
-                onClick={() => setMobileOpen((o) => !o)}
-                className="rounded-xl p-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-                aria-label="Toggle menu"
-              >
-                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
-            </div>
+            {/* Mobile Toggle */}
+            <button
+              onClick={() => setMobileOpen((o) => !o)}
+              className="lg:hidden rounded-lg p-2 text-[#172033] hover:bg-[#F5F7FA] border border-[#E5EAF1]"
+              aria-label="Toggle menu"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
         </div>
 
-        {/* Mobile nav drawer */}
+        {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xl">
+          <div className="lg:hidden border-t border-[#E5EAF1] bg-white">
             <nav className="mx-auto max-w-7xl px-4 py-4 space-y-1">
               {NAV_LINKS.map((link) =>
                 CLEAN_PUBLIC_LINKS.has(link.path) ? (
                   <a
                     key={link.path}
                     href={link.path}
-                    className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#172033] hover:bg-[#F5F7FA]"
                   >
                     {link.label}
-                    <ChevronRight className="h-4 w-4 text-slate-400" />
+                    <ChevronRight className="h-4 w-4 text-[#64748B]" />
                   </a>
                 ) : (
                   <Link
@@ -252,27 +205,27 @@ export default function PublicLayout() {
                       handleNavClick(e, link.path);
                       setMobileOpen(false);
                     }}
-                    className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+                    className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium text-[#172033] hover:bg-[#F5F7FA]"
                   >
                     {link.label}
-                    <ChevronRight className="h-4 w-4 text-slate-400" />
+                    <ChevronRight className="h-4 w-4 text-[#64748B]" />
                   </Link>
                 )
               )}
-              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div className="pt-3 mt-2 border-t border-[#E5EAF1] flex flex-col gap-2">
                 <Link
                   to="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="block rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 dark:text-slate-200 text-center border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="rounded-lg px-4 py-2.5 text-sm font-semibold text-[#101D36] text-center border border-[#E5EAF1] hover:bg-[#F5F7FA]"
                 >
                   Login
                 </Link>
                 <Link
                   to="/trial-signup"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-950 px-4 py-3 text-sm font-bold shadow-sm"
+                  className="flex items-center justify-center gap-1.5 rounded-lg bg-[#101D36] hover:bg-[#172B4D] text-white px-4 py-2.5 text-sm font-semibold"
                 >
-                  Get Started Free
+                  Get Started
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -281,61 +234,51 @@ export default function PublicLayout() {
         )}
       </header>
 
-      {/* Main content */}
-      <main className="flex-1">
+      {/* Main */}
+      <main className="flex-1 bg-white">
         <Outlet />
       </main>
 
-      {/* Footer (Section 11) */}
-      <footer
-        className={clsx(
-          'relative border-t border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400',
-          isMobileToolMode && 'hidden'
-        )}
-      >
-        {/* Festive Golden Ambient Hairline */}
-        <div className="pointer-events-none absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent" />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
-            {/* Brand Col */}
+      {/* Enterprise Footer */}
+      <footer className={clsx('border-t border-[#E5EAF1] bg-[#F5F7FA] text-[#64748B]', isMobileToolMode && 'hidden')}>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
             <div className="lg:col-span-2">
-              <a href="/" className="flex items-center gap-3 mb-4">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white ring-1 ring-slate-900/10 dark:ring-white/15">
-                  <Wallet className="h-5 w-5 text-amber-400" />
+              <a href="/" className="flex items-center gap-2.5 mb-4">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#101D36] text-white">
+                  <Wallet className="h-5 w-5" />
                 </div>
-                <div>
-                  <span className="text-[17px] font-bold text-slate-900 dark:text-white tracking-tight block leading-tight">
+                <div className="leading-tight">
+                  <span className="text-[16px] font-bold tracking-tight text-[#101D36] block">
                     HubVault
                   </span>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight">
+                  <span className="text-[10px] font-medium text-[#64748B] block">
                     Collection Reconciliation Suite
                   </span>
                 </div>
               </a>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-sm">
-                HubVault is a digital collection reconciliation platform built for logistics and last-mile delivery
-                businesses. Track COD and online collections, manage employee dues, monitor hub-wise performance, and
-                reconcile collections across multiple hubs in real time.
+              <p className="text-sm leading-relaxed text-[#64748B] max-w-sm">
+                A free, enterprise-grade platform for logistics and last-mile delivery teams to manage COD collections,
+                online payments, daily closing, and rider dues across multiple hubs.
               </p>
-              <div className="mt-5 space-y-2">
+              <div className="mt-5 space-y-2 text-sm">
                 <a
                   href="mailto:hello@hubvault.in"
-                  className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition"
+                  className="inline-flex items-center gap-2 text-[#172B4D] font-medium hover:text-[#315B9A] transition-colors"
                 >
-                  <Mail className="h-4 w-4 text-amber-500" />
+                  <Mail className="h-4 w-4" />
                   hello@hubvault.in
                 </a>
-                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  <ShieldCheck className="h-4 w-4 text-emerald-500" />
-                  End-to-End Encrypted · Multi-Hub Separation
+                <div className="flex items-center gap-2 text-xs text-[#64748B]">
+                  <ShieldCheck className="h-4 w-4 text-[#16A36A]" />
+                  Role-based access control &amp; multi-hub isolation
                 </div>
               </div>
             </div>
 
-            {/* Structured Link Columns */}
             {Object.entries(FOOTER_LINKS).map(([heading, links]) => (
               <div key={heading}>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-slate-100 mb-4">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#101D36] mb-4">
                   {heading}
                 </h3>
                 <ul className="space-y-2.5">
@@ -344,7 +287,7 @@ export default function PublicLayout() {
                       {CLEAN_PUBLIC_LINKS.has(link.path) ? (
                         <a
                           href={link.path}
-                          className="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition"
+                          className="text-sm text-[#64748B] hover:text-[#101D36] transition-colors"
                         >
                           {link.label}
                         </a>
@@ -352,7 +295,7 @@ export default function PublicLayout() {
                         <Link
                           to={link.path}
                           onClick={(e) => handleNavClick(e, link.path)}
-                          className="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition"
+                          className="text-sm text-[#64748B] hover:text-[#101D36] transition-colors"
                         >
                           {link.label}
                         </Link>
@@ -364,31 +307,12 @@ export default function PublicLayout() {
             ))}
           </div>
 
-          {/* Bottom strip */}
-          <div className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-xs text-slate-500 dark:text-slate-500">
-              &copy; {new Date().getFullYear()} {SITE_NAME}. Digital Collection Reconciliation Suite. All rights reserved.
-            </p>
+          <div className="mt-12 pt-6 border-t border-[#E5EAF1] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
+            <p>&copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved. 100% Free Platform.</p>
             <div className="flex items-center gap-6">
-              <Link
-                to="/privacy"
-                className="text-xs text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                to="/terms"
-                className="text-xs text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition"
-              >
-                Terms &amp; Conditions
-              </Link>
-              <a
-                href="/#security"
-                onClick={(e) => handleNavClick(e, '/#security')}
-                className="text-xs text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition"
-              >
-                Security Standards
-              </a>
+              <Link to="/privacy" className="hover:text-[#101D36] transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="hover:text-[#101D36] transition-colors">Terms &amp; Conditions</Link>
+              <Link to="/contact" className="hover:text-[#101D36] transition-colors">Contact</Link>
             </div>
           </div>
         </div>

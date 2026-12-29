@@ -180,7 +180,7 @@ export default function Reports() {
       {/* Header Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">Reports Hub</h2>
+          <h2 className="text-lg font-bold text-neutral-900">Reports Hub</h2>
           <p className="text-xs text-neutral-500">Generate Party Statements, Pending/Excess Dues, Cash & Online Reports</p>
         </div>
         <div className="flex items-center gap-2.5">
@@ -194,7 +194,7 @@ export default function Reports() {
       </div>
 
       {/* Report Selector Controls */}
-      <Card className="p-4 border border-neutral-200 dark:border-neutral-800 space-y-4">
+      <Card className="p-4 border border-neutral-200 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
           <Select
             label="Select Report Type"
@@ -253,13 +253,13 @@ export default function Reports() {
           message="Adjust date ranges or filters to generate the report view."
         />
       ) : (
-        <Card className="overflow-hidden border border-neutral-200 dark:border-neutral-800">
-          <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
-            <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 uppercase tracking-wide">
+        <Card className="overflow-hidden border border-neutral-200">
+          <div className="p-4 border-b border-neutral-200 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-neutral-900 uppercase tracking-wide">
               {reportType.replace(/_/g, ' ')} ({reportDisplayEntries.length} entries)
             </h3>
             {selectedParty && (
-              <span className="text-xs font-semibold text-brand-600 dark:text-brand-400">
+              <span className="text-xs font-semibold text-brand-600">
                 {selectedParty.name}
               </span>
             )}
@@ -268,7 +268,7 @@ export default function Reports() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-neutral-50 dark:bg-neutral-900/50 border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 uppercase tracking-wider font-semibold">
+                <tr className="bg-neutral-50 border-b border-neutral-200 text-neutral-500 uppercase tracking-wider font-semibold">
                   <th className="px-4 py-3">Date</th>
                   <th className="px-4 py-3">Party Name</th>
                   <th className="px-4 py-3 text-right">Received Amount</th>
@@ -280,34 +280,34 @@ export default function Reports() {
                   <th className="px-4 py-3">Remarks / Ref</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              <tbody className="divide-y divide-neutral-200">
                 {reportDisplayEntries.map((e) => (
-                  <tr key={e.id} className="hover:bg-neutral-50/60 dark:hover:bg-neutral-800/40 transition">
-                    <td className="px-4 py-3.5 font-medium whitespace-nowrap text-neutral-800 dark:text-neutral-200">
+                  <tr key={e.id} className="hover:bg-neutral-50/60 transition">
+                    <td className="px-4 py-3.5 font-medium whitespace-nowrap text-neutral-800">
                       {e.transaction_date}
                     </td>
-                    <td className="px-4 py-3.5 font-bold text-neutral-900 dark:text-neutral-100 whitespace-nowrap">
+                    <td className="px-4 py-3.5 font-bold text-neutral-900 whitespace-nowrap">
                       {e.party?.name || (selectedParty ? selectedParty.name : '-')}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-medium text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-right font-medium text-emerald-600 whitespace-nowrap">
                       {e.amount_received > 0 ? formatINRNumber(e.amount_received) : '-'}
                     </td>
-                    <td className="px-4 py-3.5 text-right text-neutral-700 dark:text-neutral-300 whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-right text-neutral-700 whitespace-nowrap">
                       {e.cash_paid > 0 ? formatINRNumber(e.cash_paid) : '-'}
                     </td>
-                    <td className="px-4 py-3.5 text-right text-neutral-700 dark:text-neutral-300 whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-right text-neutral-700 whitespace-nowrap">
                       {e.online_paid > 0 ? formatINRNumber(e.online_paid) : '-'}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-bold text-brand-600 dark:text-brand-400 whitespace-nowrap">
+                    <td className="px-4 py-3.5 text-right font-bold text-brand-600 whitespace-nowrap">
                       {formatINRNumber(e.total_paid)}
                     </td>
                     <td
                       className={`px-4 py-3.5 text-right font-bold whitespace-nowrap ${
                         e.running_balance > 0
-                          ? 'text-red-600 dark:text-red-400'
+                          ? 'text-red-600'
                           : e.running_balance < 0
-                          ? 'text-blue-600 dark:text-blue-400'
-                          : 'text-emerald-600 dark:text-emerald-400'
+                          ? 'text-blue-600'
+                          : 'text-emerald-600'
                       }`}
                     >
                       {formatINRNumber(e.running_balance)}

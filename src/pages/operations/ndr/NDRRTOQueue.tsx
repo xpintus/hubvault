@@ -37,19 +37,19 @@ export default function NDRRTOQueue() {
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-2xl bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 shadow-soft flex items-center justify-between">
+      <div className="p-4 rounded-2xl bg-[var(--card-bg)] border border-neutral-200 shadow-soft flex items-center justify-between">
         <div>
-          <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+          <h2 className="text-base font-bold text-neutral-900 flex items-center gap-2">
             <RotateCcw className="h-5 w-5 text-red-600" /> RTO (Return to Origin) Queue
           </h2>
           <p className="text-xs text-neutral-500">Shipments approved for return to origin post supervisor audit & customer verification.</p>
         </div>
-        <span className="px-3 py-1 rounded-full text-xs font-bold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
+        <span className="px-3 py-1 rounded-full text-xs font-bold bg-red-500/10 text-red-600 border border-red-500/20">
           {shipments.length} Approved RTOs
         </span>
       </div>
 
-      <div className="rounded-2xl bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 shadow-soft overflow-hidden">
+      <div className="rounded-2xl bg-[var(--card-bg)] border border-neutral-200 shadow-soft overflow-hidden">
         {loading ? (
           <div className="py-16 text-center text-neutral-500 flex flex-col items-center gap-2">
             <RefreshCw className="h-6 w-6 animate-spin text-red-600" />
@@ -60,7 +60,7 @@ export default function NDRRTOQueue() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-neutral-50 dark:bg-neutral-900/60 text-neutral-500 font-semibold border-b border-neutral-200 dark:border-neutral-800">
+              <thead className="bg-neutral-50 text-neutral-500 font-semibold border-b border-neutral-200">
                 <tr>
                   <th className="px-4 py-3">AWB</th>
                   <th className="px-4 py-3">Consignee</th>
@@ -71,12 +71,12 @@ export default function NDRRTOQueue() {
                   <th className="px-4 py-3">Timeline</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              <tbody className="divide-y divide-neutral-200">
                 {shipments.map((s) => (
-                  <tr key={s.id} className="hover:bg-neutral-50 dark:hover:bg-neutral-900/30">
+                  <tr key={s.id} className="hover:bg-neutral-50">
                     <td className="px-4 py-3"><AWBCopyButton awb={s.awb_number} /></td>
                     <td className="px-4 py-3 font-semibold">{s.consignee_name || '-'}</td>
-                    <td className="px-4 py-3 font-bold text-red-600 dark:text-red-400">{s.rto_reason || s.original_ndr_reason || '-'}</td>
+                    <td className="px-4 py-3 font-bold text-red-600">{s.rto_reason || s.original_ndr_reason || '-'}</td>
                     <td className="px-4 py-3 font-medium">{s.delivery_executive || '-'}</td>
                     <td className="px-4 py-3 font-bold">₹{s.amount_payable}</td>
                     <td className="px-4 py-3 text-neutral-500">
@@ -88,7 +88,7 @@ export default function NDRRTOQueue() {
                           setSelectedShipment(s);
                           setTimelineOpen(true);
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-xs font-medium flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-xs font-medium flex items-center gap-1"
                       >
                         <History className="h-3.5 w-3.5" /> Timeline
                       </button>

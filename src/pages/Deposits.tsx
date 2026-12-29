@@ -812,7 +812,7 @@ export default function DepositsPage() {
       {/* Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900">
             CMS Deposition Dashboard
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-neutral-500">
@@ -825,7 +825,7 @@ export default function DepositsPage() {
               <>
                 <span>·</span>
                 <Building2 className="h-4 w-4 text-neutral-500" />
-                <span className="font-semibold text-neutral-800 dark:text-neutral-200">{hubCtx.selectedHub.name}</span>
+                <span className="font-semibold text-neutral-800">{hubCtx.selectedHub.name}</span>
               </>
             )}
           </div>
@@ -838,7 +838,7 @@ export default function DepositsPage() {
               variant="outline"
               icon={<Plus className="h-4 w-4 text-amber-500" />}
               onClick={openAddShortage}
-              className="min-h-[44px] px-3.5 text-xs sm:text-sm font-semibold border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10"
+              className="min-h-[44px] px-3.5 text-xs sm:text-sm font-semibold border-amber-500/30 text-amber-600 hover:bg-amber-500/10"
             >
               + Shortage Entry
             </Button>
@@ -857,7 +857,7 @@ export default function DepositsPage() {
 
       {/* SECTION 1: Collection Summary (Field Collection Totals) */}
       <div className="space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+        <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">
           Collection Summary (Field Collection Totals)
         </p>
 
@@ -869,7 +869,7 @@ export default function DepositsPage() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
             <Card className="p-4 min-w-0">
               <p className="text-xs text-neutral-500 truncate">Total Expected COD</p>
-              <p className="mt-1 text-lg sm:text-xl font-bold text-neutral-900 dark:text-neutral-100 tabular-nums truncate">
+              <p className="mt-1 text-lg sm:text-xl font-bold text-neutral-900 tabular-nums truncate">
                 {formatINR(collectionStats.totalExpectedCod)}
               </p>
               <p className="mt-1 text-[11px] text-neutral-500">{collectionStats.entryCount} entries</p>
@@ -877,7 +877,7 @@ export default function DepositsPage() {
 
             <Card className="p-4 min-w-0">
               <p className="text-xs text-neutral-500 truncate">Total Collection</p>
-              <p className="mt-1 text-lg sm:text-xl font-bold text-blue-600 dark:text-blue-400 tabular-nums truncate">
+              <p className="mt-1 text-lg sm:text-xl font-bold text-blue-600 tabular-nums truncate">
                 {formatINR(collectionStats.totalCollection)}
               </p>
               <p className="mt-1 text-[11px] text-blue-500/80">{collectionStats.entryCount} entries</p>
@@ -885,7 +885,7 @@ export default function DepositsPage() {
 
             <Card className="p-4 min-w-0">
               <p className="text-xs text-neutral-500 truncate">Cash Collected</p>
-              <p className="mt-1 text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums truncate">
+              <p className="mt-1 text-lg sm:text-xl font-bold text-emerald-600 tabular-nums truncate">
                 {formatINR(collectionStats.totalCash)}
               </p>
               <p className="mt-1 text-[11px] text-neutral-500">Physical cash</p>
@@ -893,7 +893,7 @@ export default function DepositsPage() {
 
             <Card className="p-4 min-w-0">
               <p className="text-xs text-neutral-500 truncate">Online Collected</p>
-              <p className="mt-1 text-lg sm:text-xl font-bold text-blue-600 dark:text-blue-400 tabular-nums truncate">
+              <p className="mt-1 text-lg sm:text-xl font-bold text-blue-600 tabular-nums truncate">
                 {formatINR(collectionStats.totalOnline)}
               </p>
               <p className="mt-1 text-[11px] text-neutral-500">Digital payments</p>
@@ -918,7 +918,7 @@ export default function DepositsPage() {
       {/* SECTION 2: CMS Summary (Hub/Date-Level Deposition) - Genuine Clickable Cards */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+          <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">
             CMS Summary (Bank Deposition)
           </p>
           <span className="text-[11px] text-neutral-500">Click cards for itemized data details</span>
@@ -946,7 +946,7 @@ export default function DepositsPage() {
                 </div>
                 <p className="text-xs font-medium text-neutral-500 truncate">Total Expected CMS</p>
               </div>
-              <p className="mt-2 text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-100 tabular-nums truncate">
+              <p className="mt-2 text-xl sm:text-2xl font-bold text-neutral-900 tabular-nums truncate">
                 {formatINR(cmsSummaryStats.totalExpectedCms)}
               </p>
               <p className="mt-1 text-xs text-neutral-400">Total Expected COD</p>
@@ -968,7 +968,7 @@ export default function DepositsPage() {
                 </div>
                 <p className="text-xs font-medium text-neutral-500 truncate">Total Deposited</p>
               </div>
-              <p className="mt-2 text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400 tabular-nums truncate">
+              <p className="mt-2 text-xl sm:text-2xl font-bold text-emerald-600 tabular-nums truncate">
                 {formatINR(cmsSummaryStats.totalDeposited)}
               </p>
               <p className="mt-1 text-xs text-neutral-400">Total bank/CMS deposits</p>
@@ -1016,7 +1016,7 @@ export default function DepositsPage() {
                   </div>
                 </div>
               ) : (
-                <p className={clsx('mt-2 text-xl sm:text-2xl font-bold tabular-nums truncate', cmsSummaryStats.cmsPending > 0 ? 'text-red-500 dark:text-red-400' : 'text-blue-600 dark:text-blue-400')}>
+                <p className={clsx('mt-2 text-xl sm:text-2xl font-bold tabular-nums truncate', cmsSummaryStats.cmsPending > 0 ? 'text-red-500' : 'text-blue-600')}>
                   {cmsSummaryStats.cmsPending > 0 ? formatINR(cmsSummaryStats.cmsPending) : formatINR(cmsSummaryStats.cmsExcess)}
                 </p>
               )}
@@ -1040,7 +1040,7 @@ export default function DepositsPage() {
                 </div>
                 <p className="text-xs font-medium text-neutral-500 truncate">Deposit Count</p>
               </div>
-              <p className="mt-2 text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-100 tabular-nums truncate">
+              <p className="mt-2 text-xl sm:text-2xl font-bold text-neutral-900 tabular-nums truncate">
                 {cmsSummaryStats.depositCount}
               </p>
               <p className="mt-1 text-xs text-neutral-400">Valid deposit transactions</p>
@@ -1053,15 +1053,15 @@ export default function DepositsPage() {
       <Card className="p-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">From Date</label>
+            <label className="block text-xs font-semibold text-neutral-500 mb-1">From Date</label>
             <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="input-base py-2 text-sm min-h-[44px]" />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">To Date</label>
+            <label className="block text-xs font-semibold text-neutral-500 mb-1">To Date</label>
             <input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="input-base py-2 text-sm min-h-[44px]" />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Search Records</label>
+            <label className="block text-xs font-semibold text-neutral-500 mb-1">Search Records</label>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
               <input
@@ -1074,7 +1074,7 @@ export default function DepositsPage() {
           </div>
         </div>
 
-        <div className="mt-3 flex items-center justify-between pt-3 border-t border-neutral-200 dark:border-neutral-800">
+        <div className="mt-3 flex items-center justify-between pt-3 border-t border-neutral-200">
           <Button variant="outline" size="sm" icon={<Download className="h-4 w-4" />} onClick={handleExportRows} className="min-h-[44px] text-xs font-semibold">
             Export CMS Deposition Excel
           </Button>
@@ -1085,7 +1085,7 @@ export default function DepositsPage() {
       {/* SECTION 4: CMS Deposition Records Table */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+          <h2 className="text-sm font-bold text-neutral-900">
             CMS Deposition Records
           </h2>
           <span className="text-xs text-neutral-500">{filteredDailyRows.length} visible date rows</span>
@@ -1101,30 +1101,30 @@ export default function DepositsPage() {
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead className="bg-neutral-50 dark:bg-neutral-950/80 text-neutral-500 text-xs uppercase tracking-wide">
+                <thead className="bg-neutral-50 text-neutral-500 text-xs uppercase tracking-wide">
                   <tr>
                     <th className="text-left px-5 py-3 font-semibold">Collection Date</th>
                     {isSuperAdmin && <th className="text-left px-4 py-3 font-semibold hidden md:table-cell">Hub</th>}
                     <th className="text-right px-4 py-3 font-semibold">Expected CMS</th>
-                    <th className="text-right px-4 py-3 font-semibold text-emerald-600 dark:text-emerald-400">Cash Submitted</th>
-                    <th className="text-right px-4 py-3 font-semibold text-blue-600 dark:text-blue-400">Online Submitted</th>
-                    <th className="text-right px-4 py-3 font-semibold text-emerald-600 dark:text-emerald-400">Total Submitted</th>
+                    <th className="text-right px-4 py-3 font-semibold text-emerald-600">Cash Submitted</th>
+                    <th className="text-right px-4 py-3 font-semibold text-blue-600">Online Submitted</th>
+                    <th className="text-right px-4 py-3 font-semibold text-emerald-600">Total Submitted</th>
                     <th className="text-right px-4 py-3 font-semibold text-red-500">CMS Pending</th>
                     <th className="text-left px-4 py-3 font-semibold hidden lg:table-cell">Reference</th>
                     <th className="text-center px-4 py-3 font-semibold">Status</th>
                     <th className="text-right px-5 py-3 font-semibold">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                <tbody className="divide-y divide-neutral-200">
                   {filteredDailyRows.map((r) => (
-                    <tr key={`${r.date}_${r.hubId}`} className="group hover:bg-neutral-50 dark:hover:bg-neutral-950/70 transition-colors">
-                      <td className="px-5 py-3.5 font-semibold text-neutral-800 dark:text-neutral-200 tabular-nums">{formatDate(r.date)}</td>
+                    <tr key={`${r.date}_${r.hubId}`} className="group hover:bg-neutral-50 transition-colors">
+                      <td className="px-5 py-3.5 font-semibold text-neutral-800 tabular-nums">{formatDate(r.date)}</td>
                       {isSuperAdmin && <td className="px-4 py-3.5 text-neutral-500 hidden md:table-cell">{r.hubName}</td>}
-                      <td className="px-4 py-3.5 text-right tabular-nums font-bold text-neutral-900 dark:text-neutral-100">{formatINR(r.totalExpectedCms)}</td>
+                      <td className="px-4 py-3.5 text-right tabular-nums font-bold text-neutral-900">{formatINR(r.totalExpectedCms)}</td>
                       <td className="px-4 py-3.5 text-right tabular-nums text-emerald-600 font-medium">{formatINR(r.cashSubmitted)}</td>
                       <td className="px-4 py-3.5 text-right tabular-nums text-blue-600 font-medium">{formatINR(r.onlineSubmitted)}</td>
-                      <td className="px-4 py-3.5 text-right tabular-nums font-semibold text-emerald-600 dark:text-emerald-400">{formatINR(r.totalDeposited)}</td>
-                      <td className={clsx('px-4 py-3.5 text-right tabular-nums font-bold', r.cmsPending > 0 ? 'text-red-500 dark:text-red-400' : 'text-neutral-400')}>{formatINR(r.cmsPending)}</td>
+                      <td className="px-4 py-3.5 text-right tabular-nums font-semibold text-emerald-600">{formatINR(r.totalDeposited)}</td>
+                      <td className={clsx('px-4 py-3.5 text-right tabular-nums font-bold', r.cmsPending > 0 ? 'text-red-500' : 'text-neutral-400')}>{formatINR(r.cmsPending)}</td>
                       <td className="px-4 py-3.5 text-neutral-500 font-mono text-xs hidden lg:table-cell">
                         {r.references.length > 0 ? r.references.join(', ') : '—'}
                       </td>
@@ -1199,20 +1199,20 @@ export default function DepositsPage() {
 
           {/* Read-Only Info Box for Collection Reference */}
           {depositPreview && (
-            <div className="rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-4 space-y-3">
+            <div className="rounded-xl bg-neutral-100 border border-neutral-200 p-4 space-y-3">
               <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">Collection Reference Information (Read-Only)</p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-center">
-                <div className="bg-neutral-200/50 dark:bg-neutral-800/50 p-2 rounded-lg">
+                <div className="bg-neutral-200/50 p-2 rounded-lg">
                   <p className="text-neutral-500">Expected COD</p>
-                  <p className="font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">{formatINR(depositPreview.expectedCod)}</p>
+                  <p className="font-bold text-neutral-900 tabular-nums">{formatINR(depositPreview.expectedCod)}</p>
                 </div>
                 <div className="bg-emerald-500/10 p-2 rounded-lg">
                   <p className="text-emerald-500">Cash Collected</p>
-                  <p className="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">{formatINR(depositPreview.cashCollected)}</p>
+                  <p className="font-bold text-emerald-600 tabular-nums">{formatINR(depositPreview.cashCollected)}</p>
                 </div>
                 <div className="bg-blue-500/10 p-2 rounded-lg">
                   <p className="text-blue-500">Online Collected</p>
-                  <p className="font-bold text-blue-600 dark:text-blue-400 tabular-nums">{formatINR(depositPreview.onlineCollected)}</p>
+                  <p className="font-bold text-blue-600 tabular-nums">{formatINR(depositPreview.onlineCollected)}</p>
                 </div>
                 <div className="bg-brand-500/10 p-2 rounded-lg">
                   <p className="text-brand-600">Total Collection</p>
@@ -1221,9 +1221,9 @@ export default function DepositsPage() {
               </div>
 
               {/* Live Deposit Calculation Preview */}
-              <div className="border-t border-neutral-200 dark:border-neutral-800 pt-2 grid grid-cols-2 gap-2 text-xs">
+              <div className="border-t border-neutral-200 pt-2 grid grid-cols-2 gap-2 text-xs">
                 <div>
-                  <p className="text-neutral-500">Expected CMS: <strong className="text-neutral-900 dark:text-neutral-100">{formatINR(depositPreview.totalExpectedCms)}</strong></p>
+                  <p className="text-neutral-500">Expected CMS: <strong className="text-neutral-900">{formatINR(depositPreview.totalExpectedCms)}</strong></p>
                   <p className="text-neutral-500">Already Submitted: <strong>{formatINR(depositPreview.alreadySubmitted)}</strong></p>
                 </div>
                 <div>
@@ -1271,7 +1271,7 @@ export default function DepositsPage() {
           />
 
           <div>
-            <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">Remarks (optional)</label>
+            <label className="block text-sm font-medium text-neutral-700 mb-1.5">Remarks (optional)</label>
             <textarea
               value={form.remarks}
               onChange={(e) => setForm((f) => ({ ...f, remarks: e.target.value }))}
@@ -1327,7 +1327,7 @@ export default function DepositsPage() {
           </>
         }>
           <div className="space-y-4">
-            <div className="rounded-xl bg-neutral-100 dark:bg-neutral-900 p-4 space-y-1">
+            <div className="rounded-xl bg-neutral-100 p-4 space-y-1">
               <p className="text-xs text-neutral-500">Original Shortage: {formatINR(recoveryTargetDue.original_amount)}</p>
               <p className="text-sm font-bold text-red-500">Remaining Backlog: {formatINR(recoveryTargetDue.remaining_amount)}</p>
             </div>
@@ -1434,36 +1434,36 @@ function DetailDrawer({
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-black/60 backdrop-blur-sm flex justify-end">
-      <div className="w-full max-w-4xl bg-[var(--card-bg)] shadow-2xl h-full flex flex-col min-w-0 border-l border-neutral-200 dark:border-neutral-800 animate-slide-in">
+      <div className="w-full max-w-4xl bg-[var(--card-bg)] shadow-2xl h-full flex flex-col min-w-0 border-l border-neutral-200 animate-slide-in">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between shrink-0 bg-neutral-50 dark:bg-neutral-950">
+        <div className="p-4 sm:p-5 border-b border-neutral-200 flex items-center justify-between shrink-0 bg-neutral-50">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 dark:bg-brand-600/15 text-brand-600 ring-1 ring-brand-600/30 shrink-0">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 ring-1 ring-brand-600/30 shrink-0">
               <IconComp className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-base sm:text-lg font-bold text-neutral-900 dark:text-neutral-100 truncate">{titles[type ?? '']}</h2>
+              <h2 className="text-base sm:text-lg font-bold text-neutral-900 truncate">{titles[type ?? '']}</h2>
               <p className="text-xs text-neutral-500">{formatDate(from)} — {formatDate(to)} {selectedHubName && `· ${selectedHubName}`}</p>
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <Button variant="outline" size="sm" icon={<Download className="h-4 w-4" />} onClick={onExport} className="min-h-[44px] text-xs font-semibold">Export</Button>
-            <button onClick={onClose} className="p-2.5 rounded-xl text-neutral-500 hover:bg-neutral-200 dark:hover:bg-neutral-800 min-h-[44px] min-w-[44px] flex items-center justify-center"><X className="h-5 w-5" /></button>
+            <button onClick={onClose} className="p-2.5 rounded-xl text-neutral-500 hover:bg-neutral-200 min-h-[44px] min-w-[44px] flex items-center justify-center"><X className="h-5 w-5" /></button>
           </div>
         </div>
 
         {/* Total Amount Banner */}
-        <div className="p-4 bg-brand-50/50 dark:bg-brand-600/10 border-b border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="p-4 bg-brand-50/50 border-b border-neutral-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div>
             <p className="text-xs font-semibold text-neutral-500 uppercase">Filtered Total Amount</p>
-            <p className="text-2xl font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">
+            <p className="text-2xl font-bold text-neutral-900 tabular-nums">
               {type === 'count' ? drawerTotalAmount : formatINR(drawerTotalAmount)}
             </p>
           </div>
         </div>
 
         {/* Search Bar */}
-        <div className="p-4 border-b border-neutral-200 dark:border-neutral-800 space-y-3 shrink-0">
+        <div className="p-4 border-b border-neutral-200 space-y-3 shrink-0">
           <div className="relative w-full">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
             <input value={detailSearch} onChange={(e) => setDetailSearch(e.target.value)} placeholder="Search date, hub, reference, bank..." className="input-base pl-9 py-2 text-sm min-h-[44px]" />
@@ -1487,25 +1487,25 @@ function DetailDrawer({
                     <div className="flex flex-wrap justify-between items-start gap-2">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-neutral-900 dark:text-neutral-100">{formatDate(d.deposit_date)}</span>
-                          {d.hub?.name && <span className="text-xs text-neutral-500 bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded">{d.hub.name}</span>}
+                          <span className="font-bold text-neutral-900">{formatDate(d.deposit_date)}</span>
+                          {d.hub?.name && <span className="text-xs text-neutral-500 bg-neutral-100 px-2 py-0.5 rounded">{d.hub.name}</span>}
                         </div>
                         <p className="text-xs text-neutral-500 mt-0.5">Collection Date: <strong>{formatDate(cDate)}</strong></p>
                       </div>
-                      <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">{formatINR(totalAmt)}</span>
+                      <span className="text-lg font-bold text-emerald-600 tabular-nums">{formatINR(totalAmt)}</span>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-neutral-50 dark:bg-neutral-950 p-2.5 rounded-lg border border-neutral-200 dark:border-neutral-800">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs bg-neutral-50 p-2.5 rounded-lg border border-neutral-200">
                       <div><p className="text-neutral-500">Cash Submitted:</p><p className="font-bold text-emerald-600">{formatINR(cashAmt)}</p></div>
                       <div><p className="text-neutral-500">Online Submitted:</p><p className="font-bold text-blue-600">{formatINR(onlineAmt)}</p></div>
                       <div><p className="text-neutral-500">Reference:</p><p className="font-mono font-medium">{d.reference_number || '—'}</p></div>
                       <div><p className="text-neutral-500">Bank/CMS:</p><p className="font-medium">{d.bank_name || '—'}</p></div>
                     </div>
 
-                    {d.remarks && <p className="text-xs text-neutral-600 dark:text-neutral-400 italic">Remarks: {d.remarks}</p>}
+                    {d.remarks && <p className="text-xs text-neutral-600 italic">Remarks: {d.remarks}</p>}
 
                     {canManage && (
-                      <div className="flex justify-end gap-2 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                      <div className="flex justify-end gap-2 pt-2 border-t border-neutral-200">
                         <Button
                           size="sm"
                           variant="outline"
@@ -1539,11 +1539,11 @@ function DetailDrawer({
               filteredDaily.map((r) => (
                 <Card key={`${r.date}_${r.hubId}`} className="p-4 space-y-3">
                   <div className="flex justify-between items-center text-xs font-semibold">
-                    <span className="font-bold text-neutral-900 dark:text-neutral-100">{formatDate(r.date)}</span>
+                    <span className="font-bold text-neutral-900">{formatDate(r.date)}</span>
                     <span className="text-neutral-500">{r.hubName}</span>
                   </div>
                   <div className="grid grid-cols-4 gap-2 text-center text-xs">
-                    <div className="rounded-lg bg-neutral-100 dark:bg-neutral-900 p-2">
+                    <div className="rounded-lg bg-neutral-100 p-2">
                       <p className="text-neutral-500">Expected CMS</p>
                       <p className="font-bold tabular-nums">{formatINR(r.totalExpectedCms)}</p>
                     </div>
@@ -1575,7 +1575,7 @@ function DetailDrawer({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 flex justify-end shrink-0">
+        <div className="p-4 border-t border-neutral-200 bg-neutral-50 flex justify-end shrink-0">
           <Button variant="outline" onClick={onClose} className="min-h-[44px] px-5 font-semibold">Close</Button>
         </div>
       </div>

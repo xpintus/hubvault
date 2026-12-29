@@ -259,7 +259,7 @@ export default function Hubs() {
     <div className="space-y-5 lg:space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">Hub Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-neutral-900">Hub Management</h1>
           <p className="mt-1 text-sm text-neutral-500">Manage logistics hubs and branches across your network.</p>
           <p className="mt-2 text-sm text-neutral-500 font-medium">{visibleHubs.length} hub{visibleHubs.length !== 1 ? 's' : ''} {isSuperAdmin ? 'total' : 'accessible'}</p>
         </div>
@@ -269,7 +269,7 @@ export default function Hubs() {
       </div>
 
       <div className="relative max-w-md">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500 dark:text-neutral-400" />
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
         <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search hubs…" className="input-base pl-10" />
       </div>
 
@@ -294,55 +294,55 @@ export default function Hubs() {
                       <Building2 className="h-5 w-5" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-neutral-900 dark:text-neutral-100">{h.name}</h3>
-                      <span className="text-xs text-neutral-500 dark:text-neutral-400 font-mono">{h.code}</span>
+                      <h3 className="font-bold text-neutral-900">{h.name}</h3>
+                      <span className="text-xs text-neutral-500 font-mono">{h.code}</span>
                     </div>
                   </div>
                   <Badge color={h.status === 'active' ? 'green' : 'slate'}>{h.status}</Badge>
                 </div>
                 {h.location && (
                   <p className="text-sm text-neutral-500 flex items-center gap-1.5 mb-3">
-                    <MapPin className="h-3.5 w-3.5 text-neutral-500 dark:text-neutral-400" /> {h.location}
+                    <MapPin className="h-3.5 w-3.5 text-neutral-500" /> {h.location}
                   </p>
                 )}
-                <div className="mb-3 flex items-center gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 dark:border-neutral-800 dark:bg-neutral-950">
+                <div className="mb-3 flex items-center gap-2 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2">
                   <Truck className="h-4 w-4 text-brand-600" />
                   <div className="min-w-0">
                     <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Logistics Company</p>
-                    <p className="truncate text-xs font-bold text-neutral-800 dark:text-neutral-200">{h.logistics_company || 'Not selected — click Edit'}</p>
+                    <p className="truncate text-xs font-bold text-neutral-800">{h.logistics_company || 'Not selected — click Edit'}</p>
                   </div>
                 </div>
                 <div className="space-y-2 mb-3 text-xs">
                   {creator && (
                     <div className="flex items-center gap-1.5 text-neutral-500">
-                      <User className="h-3 w-3 text-neutral-500 dark:text-neutral-400" />
-                      <span>Created by <strong className="text-neutral-500 dark:text-neutral-400">{creator.name}</strong></span>
+                      <User className="h-3 w-3 text-neutral-500" />
+                      <span>Created by <strong className="text-neutral-500">{creator.name}</strong></span>
                     </div>
                   )}
                   {admins.length > 0 && (
                     <div className="flex items-center gap-1.5 text-neutral-500">
-                      <Shield className="h-3 w-3 text-neutral-500 dark:text-neutral-400" />
-                      <span>{admins.length} admin{admins.length !== 1 ? 's' : ''}: <strong className="text-neutral-500 dark:text-neutral-400">{admins.map((a) => a.name).join(', ')}</strong></span>
+                      <Shield className="h-3 w-3 text-neutral-500" />
+                      <span>{admins.length} admin{admins.length !== 1 ? 's' : ''}: <strong className="text-neutral-500">{admins.map((a) => a.name).join(', ')}</strong></span>
                     </div>
                   )}
                   {sups.length > 0 && (
                     <div className="flex items-center gap-1.5 text-neutral-500">
-                      <User className="h-3 w-3 text-neutral-500 dark:text-neutral-400" />
-                      <span>{sups.length} supervisor{sups.length !== 1 ? 's' : ''}: <strong className="text-neutral-500 dark:text-neutral-400">{sups.map((s) => s.name).join(', ')}</strong></span>
+                      <User className="h-3 w-3 text-neutral-500" />
+                      <span>{sups.length} supervisor{sups.length !== 1 ? 's' : ''}: <strong className="text-neutral-500">{sups.map((s) => s.name).join(', ')}</strong></span>
                     </div>
                   )}
                 </div>
                 <div className="grid grid-cols-2 gap-3 mb-4">
-                  <div className="rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800/70 p-3">
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400">Collections</p>
-                    <p className="text-base font-bold text-neutral-700 dark:text-neutral-300 tabular-nums">{s.entries}</p>
+                  <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3">
+                    <p className="text-xs text-neutral-500">Collections</p>
+                    <p className="text-base font-bold text-neutral-700 tabular-nums">{s.entries}</p>
                   </div>
-                  <div className="rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800/70 p-3">
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400">Total Amount</p>
-                    <p className="text-base font-bold text-neutral-700 dark:text-neutral-300 tabular-nums">{formatINR(s.total)}</p>
+                  <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3">
+                    <p className="text-xs text-neutral-500">Total Amount</p>
+                    <p className="text-base font-bold text-neutral-700 tabular-nums">{formatINR(s.total)}</p>
                   </div>
                 </div>
-                <div className="flex gap-2 pt-3 border-t border-neutral-200 dark:border-neutral-800">
+                <div className="flex gap-2 pt-3 border-t border-neutral-200">
                   {(isSuperAdmin || (profile?.role === 'hub_admin' && hubCtx.accessibleHubs.some((ah) => ah.id === h.id))) && (
                     <Button variant="outline" size="sm" icon={<Pencil className="h-3.5 w-3.5" />} onClick={() => openEdit(h)} className="flex-1">Edit</Button>
                   )}

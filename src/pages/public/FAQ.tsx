@@ -141,15 +141,15 @@ export default function FAQ() {
       </Helmet>
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-neutral-50 dark:from-neutral-950">
+      <section className="relative overflow-hidden bg-gradient-to-br from-neutral-50">
         <div className="absolute top-20 -right-20 w-96 h-96 rounded-full bg-brand-200/20 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="text-sm font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wide">FAQ</span>
-            <h1 className="mt-3 text-4xl lg:text-5xl font-bold tracking-tight text-neutral-800 dark:text-neutral-200 leading-[1.15]">
+            <span className="text-sm font-semibold text-brand-600 uppercase tracking-wide">FAQ</span>
+            <h1 className="mt-3 text-4xl lg:text-5xl font-bold tracking-tight text-neutral-800 leading-[1.15]">
               Frequently asked questions
             </h1>
-            <p className="mt-6 text-lg text-neutral-500 dark:text-neutral-400 leading-relaxed">
+            <p className="mt-6 text-lg text-neutral-500 leading-relaxed">
               Everything you need to know about the platform. Cannot find the answer you are looking for?{' '}
               <Link to="/contact" className="font-semibold text-brand-600 hover:text-brand-600">Contact us</Link>.
             </p>
@@ -158,7 +158,7 @@ export default function FAQ() {
       </section>
 
       {/* Category filter */}
-      <section className="py-12 lg:py-16 bg-neutral-50 dark:bg-neutral-900">
+      <section className="py-12 lg:py-16 bg-neutral-50">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
             {categories.map((cat) => (
@@ -169,7 +169,7 @@ export default function FAQ() {
                   'rounded-xl px-4 py-2 text-sm font-medium transition-all active:scale-95',
                   activeCategory === cat
                     ? 'bg-gradient-to-r from-brand-600 to-brand-400 text-white shadow-glow hover:shadow-glow'
-                    : 'bg-neutral-50 dark:bg-neutral-950 text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-900'
+                    : 'bg-neutral-50 text-neutral-500 hover:bg-neutral-100'
                 )}
               >
                 {cat}
@@ -187,11 +187,11 @@ export default function FAQ() {
                   <div key={id} className="card overflow-hidden">
                     <button
                       onClick={() => toggleItem(id)}
-                      className="flex w-full items-center justify-between gap-4 p-5 text-left transition hover:bg-neutral-100 dark:hover:bg-neutral-900/60"
+                      className="flex w-full items-center justify-between gap-4 p-5 text-left transition hover:bg-neutral-100"
                     >
                       <div className="flex items-start gap-3 min-w-0">
                         <HelpCircle className={clsx('h-5 w-5 shrink-0 mt-0.5 transition-colors', isOpen ? 'text-brand-600' : 'text-neutral-400')} />
-                        <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">{item.question}</span>
+                        <span className="text-sm font-semibold text-neutral-900">{item.question}</span>
                       </div>
                       <ChevronDown className={clsx('h-5 w-5 shrink-0 text-neutral-400 transition-transform', isOpen && 'rotate-180')} />
                     </button>
@@ -209,17 +209,17 @@ export default function FAQ() {
       </section>
 
       {/* In-content ad */}
-      <section className="py-8 bg-neutral-100 dark:bg-neutral-950">
+      <section className="py-8 bg-neutral-100">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <AdSlot slot="7777777777" className="rounded-2xl overflow-hidden" />
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-neutral-100 dark:bg-neutral-950">
+      <section className="py-16 bg-neutral-100">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">Still have questions?</h2>
-          <p className="mt-3 text-neutral-500 dark:text-neutral-400">
+          <h2 className="text-2xl font-bold text-neutral-900">Still have questions?</h2>
+          <p className="mt-3 text-neutral-500">
             Our team is happy to help. Reach out and we will get back to you within 24 hours.
           </p>
           <Link

@@ -121,7 +121,7 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
     >
       {!preview && (
         <div
-          className="border-2 border-dashed border-neutral-300 dark:border-neutral-700 rounded-2xl p-10 text-center hover:border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-600/15/30 transition cursor-pointer group"
+          className="border-2 border-dashed border-neutral-300 rounded-2xl p-10 text-center hover:border-brand-400 hover:bg-brand-50 transition cursor-pointer group"
           onClick={() => fileRef.current?.click()}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
@@ -130,11 +130,11 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
             if (f) handleFile(f);
           }}
         >
-          <div className="mx-auto h-16 w-16 rounded-2xl bg-brand-50 dark:bg-brand-600/15 text-brand-600 flex items-center justify-center mb-4 ring-1 ring-brand-600/30 group-hover:scale-110 transition-transform">
+          <div className="mx-auto h-16 w-16 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4 ring-1 ring-brand-600/30 group-hover:scale-110 transition-transform">
             <Upload className="h-8 w-8" />
           </div>
-          <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">Click to upload or drag and drop</p>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">Excel files only (.xlsx, .xls)</p>
+          <p className="text-sm font-semibold text-neutral-700">Click to upload or drag and drop</p>
+          <p className="text-xs text-neutral-500 mt-1">Excel files only (.xlsx, .xls)</p>
           <input
             ref={fileRef}
             type="file"
@@ -145,7 +145,7 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
               if (f) handleFile(f);
             }}
           />
-          <div className="mt-5 inline-flex items-center gap-1.5 text-xs text-neutral-500 rounded-lg bg-neutral-100 dark:bg-neutral-950 px-3 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700/60">
+          <div className="mt-5 inline-flex items-center gap-1.5 text-xs text-neutral-500 rounded-lg bg-neutral-100 px-3 py-2 ring-1 ring-neutral-200">
             <FileSpreadsheet className="h-4 w-4 text-brand-600" />
             Need the right format?
             <button
@@ -165,11 +165,11 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
       {preview && !result && (
         <div className="space-y-4">
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl bg-neutral-100 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800/80 p-3 text-center">
-              <p className="text-2xl font-bold text-neutral-700 dark:text-neutral-300 tabular-nums">{preview.totalRows}</p>
+            <div className="rounded-xl bg-neutral-100 border border-neutral-200 p-3 text-center">
+              <p className="text-2xl font-bold text-neutral-700 tabular-nums">{preview.totalRows}</p>
               <p className="text-xs text-neutral-500 mt-0.5">Total Rows</p>
             </div>
-            <div className="rounded-xl bg-brand-50 dark:bg-brand-600/15 border border-brand-600/30 p-3 text-center">
+            <div className="rounded-xl bg-brand-50 border border-brand-600/30 p-3 text-center">
               <p className="text-2xl font-bold text-brand-600 tabular-nums">{preview.valid.length}</p>
               <p className="text-xs text-brand-600 mt-0.5">Valid</p>
             </div>
@@ -196,10 +196,10 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
 
           {preview.valid.length > 0 && (
             <div>
-              <p className="text-sm font-semibold text-neutral-700 dark:text-neutral-300 mb-2">Preview of valid rows</p>
-              <div className="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800/80">
+              <p className="text-sm font-semibold text-neutral-700 mb-2">Preview of valid rows</p>
+              <div className="overflow-x-auto rounded-xl border border-neutral-200">
                 <table className="w-full text-xs">
-                  <thead className="bg-neutral-100 dark:bg-neutral-950/80 text-neutral-500">
+                  <thead className="bg-neutral-100 text-neutral-500">
                     <tr>
                       <th className="text-left px-3 py-2 font-semibold">Date</th>
                       <th className="text-left px-3 py-2 font-semibold">Employee</th>
@@ -209,21 +209,21 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
                       <th className="text-right px-3 py-2 font-semibold">Online</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+                  <tbody className="divide-y divide-neutral-200">
                     {preview.valid.slice(0, 10).map((r, i) => (
-                      <tr key={i} className="hover:bg-neutral-100 dark:hover:bg-neutral-900/60 transition">
-                        <td className="px-3 py-2 text-neutral-500 dark:text-neutral-400 tabular-nums">{r.collection_date}</td>
-                        <td className="px-3 py-2 text-neutral-700 dark:text-neutral-300 font-medium">{r.collectorName}</td>
+                      <tr key={i} className="hover:bg-neutral-100 transition">
+                        <td className="px-3 py-2 text-neutral-500 tabular-nums">{r.collection_date}</td>
+                        <td className="px-3 py-2 text-neutral-700 font-medium">{r.collectorName}</td>
                         <td className="px-3 py-2 text-neutral-500 font-mono">{r.employeeId}</td>
-                        <td className="px-3 py-2 text-right tabular-nums text-neutral-500 dark:text-neutral-400">{r.expected_cod}</td>
-                        <td className="px-3 py-2 text-right tabular-nums text-neutral-500 dark:text-neutral-400">{r.cash_amount}</td>
-                        <td className="px-3 py-2 text-right tabular-nums text-neutral-500 dark:text-neutral-400">{r.online_amount}</td>
+                        <td className="px-3 py-2 text-right tabular-nums text-neutral-500">{r.expected_cod}</td>
+                        <td className="px-3 py-2 text-right tabular-nums text-neutral-500">{r.cash_amount}</td>
+                        <td className="px-3 py-2 text-right tabular-nums text-neutral-500">{r.online_amount}</td>
                     </tr>
                     ))}
                   </tbody>
                 </table>
                 {preview.valid.length > 10 && (
-                  <p className="text-center text-xs text-neutral-500 dark:text-neutral-400 py-2 bg-neutral-100 dark:bg-neutral-950/80">
+                  <p className="text-center text-xs text-neutral-500 py-2 bg-neutral-100">
                     + {preview.valid.length - 10} more valid rows
                   </p>
                 )}
@@ -236,7 +236,7 @@ export default function ImportModal({ open, onClose, onImported, collectors, hub
       {result && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-brand-600/30 bg-brand-50 dark:bg-brand-600/15/50 p-5 text-center">
+            <div className="rounded-2xl border border-brand-600/30 bg-brand-50 p-5 text-center">
               <div className="mx-auto h-12 w-12 rounded-xl bg-brand-600/20 text-brand-600 flex items-center justify-center mb-3">
                 <CheckCircle2 className="h-7 w-7" />
               </div>

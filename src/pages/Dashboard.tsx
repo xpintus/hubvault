@@ -53,7 +53,6 @@ import { useCallback,useEffect,useMemo,useState } from 'react';
 
 import AvailableCollectionModal from '@/components/dashboard/AvailableCollectionModal';
 import StaffActivityMobile from '@/components/dashboard/StaffActivityMobile';
-import DiwaliCelebration from '@/components/dashboard/DiwaliCelebration';
 import StaffActivityTable from '@/components/dashboard/StaffActivityTable';
 
 type FilterStatus = 'all' | EntryStatus;
@@ -84,6 +83,14 @@ export default function Dashboard() {
   const [dues, setDues] = useState<Due[]>([]);
   const [dailyClosings, setDailyClosings] = useState<DailyClosing[]>([]);
   const [recoveries, setRecoveries] = useState<Recovery[]>([]);
+  const [drsLatest, setDrsLatest] = useState<{
+    total_ofd: number;
+    delivered: number;
+    overall_percent: number;
+    first_attempt_ofd: number;
+    first_attempt_del: number;
+    report_date: string;
+  } | null>(null);
 
   const dateStr = toISODate(date);
   const todayStr = toISODate(new Date());
@@ -210,6 +217,18 @@ export default function Dashboard() {
           return rest;
         });
         await db.recoveries.bulkPut(pureRecs);
+
+        // Read latest DRS snapshot metrics (if any) for operational overview cards
+        let drsQuery = supabase
+          .from('drs_report_history')
+          .select('total_ofd, delivered, overall_percent, first_attempt_ofd, first_attempt_del, report_date')
+          .is('deleted_at', null)
+          .order('report_date', { ascending: false })
+          .order('created_at', { ascending: false })
+          .limit(1);
+        if (effectiveHubId) drsQuery = drsQuery.eq('hub_id', effectiveHubId);
+        const { data: drsRows } = await drsQuery;
+        setDrsLatest(drsRows?.[0] ?? null);
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Failed to load dashboard data';
@@ -461,9 +480,9 @@ export default function Dashboard() {
         value: Math.abs(diff),
         formatted: formatINR(Math.abs(diff)),
         sub: `Shortfall vs Expected (${formatINR(summary.expectedCod)})`,
-        stateClass: 'text-red-500 dark:text-red-400',
+        stateClass: 'text-red-500',
         badge: 'SHORTAGE',
-        badgeClass: 'bg-red-500/10 text-red-500 dark:text-red-400',
+        badgeClass: 'bg-red-500/10 text-red-500',
       };
     } else if (diff > 0) {
       return {
@@ -473,9 +492,9 @@ export default function Dashboard() {
         value: diff,
         formatted: formatINR(diff),
         sub: `Surplus vs Expected (${formatINR(summary.expectedCod)})`,
-        stateClass: 'text-emerald-500 dark:text-emerald-400',
+        stateClass: 'text-emerald-500',
         badge: 'EXCESS',
-        badgeClass: 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400',
+        badgeClass: 'bg-emerald-500/10 text-emerald-500',
       };
     } else {
       return {
@@ -485,9 +504,9 @@ export default function Dashboard() {
         value: 0,
         formatted: '₹0',
         sub: 'Collections match expected COD',
-        stateClass: 'text-emerald-500 dark:text-emerald-400',
+        stateClass: 'text-emerald-500',
         badge: 'RECONCILED',
-        badgeClass: 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400',
+        badgeClass: 'bg-emerald-500/10 text-emerald-500',
       };
     }
   }, [summary.difference, summary.expectedCod]);
@@ -623,12 +642,12 @@ export default function Dashboard() {
   ];
 
   const accentMap: Record<string, { icon: string; ring: string; text: string }> = {
-    brand: { icon: 'bg-brand-500/10 text-brand-600 dark:text-brand-400 dark:bg-brand-500/20', ring: 'ring-1 ring-brand-500/20 dark:ring-brand-500/30', text: 'text-brand-600 dark:text-brand-400' },
-    emerald: { icon: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 dark:bg-emerald-500/20', ring: 'ring-1 ring-emerald-500/20 dark:ring-emerald-500/30', text: 'text-emerald-600 dark:text-emerald-400' },
-    blue: { icon: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 dark:bg-blue-500/20', ring: 'ring-1 ring-blue-500/20 dark:ring-blue-500/30', text: 'text-blue-600 dark:text-blue-400' },
-    red: { icon: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 dark:bg-rose-500/20', ring: 'ring-1 ring-rose-500/20 dark:ring-rose-500/30', text: 'text-rose-600 dark:text-rose-400' },
-    amber: { icon: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 dark:bg-amber-500/20', ring: 'ring-1 ring-amber-500/20 dark:ring-amber-500/30', text: 'text-amber-600 dark:text-amber-400' },
-    slate: { icon: 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400', ring: 'ring-1 ring-neutral-200 dark:ring-neutral-700/60', text: 'text-neutral-600 dark:text-neutral-400' },
+    brand: { icon: 'bg-brand-500/10 text-brand-600', ring: 'ring-1 ring-brand-500/20', text: 'text-brand-600' },
+    emerald: { icon: 'bg-emerald-500/10 text-emerald-600', ring: 'ring-1 ring-emerald-500/20', text: 'text-emerald-600' },
+    blue: { icon: 'bg-blue-500/10 text-blue-600', ring: 'ring-1 ring-blue-500/20', text: 'text-blue-600' },
+    red: { icon: 'bg-rose-500/10 text-rose-600', ring: 'ring-1 ring-rose-500/20', text: 'text-rose-600' },
+    amber: { icon: 'bg-amber-500/10 text-amber-600', ring: 'ring-1 ring-amber-500/20', text: 'text-amber-600' },
+    slate: { icon: 'bg-neutral-100 text-neutral-600', ring: 'ring-1 ring-neutral-200', text: 'text-neutral-600' },
   };
 
   const filterTabs: { key: FilterStatus; label: string; count: number }[] = [
@@ -639,43 +658,50 @@ export default function Dashboard() {
     { key: 'excess', label: 'Excess', count: counts.excess },
   ];
 
+  const activeFeCount = useMemo(
+    () => collectors.filter((c) => c.status !== 'inactive').length,
+    [collectors],
+  );
+
+  const fadPercentLabel = useMemo(() => {
+    if (!drsLatest || Number(drsLatest.first_attempt_ofd) <= 0) return '—';
+    return `${((Number(drsLatest.first_attempt_del) / Number(drsLatest.first_attempt_ofd)) * 100).toFixed(1)}%`;
+  }, [drsLatest]);
+
   return (
     <ErrorBoundary fallbackTitle="Dashboard Error">
       <div className="space-y-6 max-w-full overflow-x-hidden">
-      {/* Happy Diwali Celebration Greeting & Fireworks */}
-      <DiwaliCelebration />
-
       {/* Page Header */}
-      <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between border-b border-neutral-200/80 dark:border-neutral-800/80 pb-5">
+      <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between border-b border-[#E5EAF1] pb-5">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-50 truncate">
+            <h1 className="text-2xl font-bold tracking-tight text-[#101D36] truncate">
               Dashboard
             </h1>
-            <span className="inline-flex items-center rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide uppercase">
+            <span className="inline-flex items-center rounded-md border border-[#A3E7CB] bg-[#ECFAF4] text-[#118255] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
               Live
             </span>
           </div>
-          <p className="mt-1 text-xs sm:text-sm font-medium text-neutral-500 dark:text-neutral-400 truncate">
-            Monitor daily collections and reconciliation status.
+          <p className="mt-1 text-sm text-[#64748B] truncate">
+            Daily collections, delivery performance, COD reconciliation, and rider dues.
           </p>
           <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-850 px-2.5 py-1 font-semibold text-neutral-700 dark:text-neutral-300 border border-neutral-200/70 dark:border-neutral-800">
-              <Calendar className="h-3.5 w-3.5 shrink-0 text-neutral-500" />
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-2.5 py-1 font-medium text-[#172033] border border-[#E5EAF1]">
+              <Calendar className="h-3.5 w-3.5 shrink-0 text-[#64748B]" />
               {formatDateLong(date)}
             </span>
             {hubCtx.selectedHub && (
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-brand-50 dark:bg-brand-950/50 px-2.5 py-1 font-semibold text-brand-700 dark:text-brand-300 border border-brand-200/60 dark:border-brand-900/50 truncate max-w-[240px]">
-                <Building2 className="h-3.5 w-3.5 shrink-0 text-brand-500" />
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F2F5FA] px-2.5 py-1 font-medium text-[#172B4D] border border-[#CDDAEE] truncate max-w-[240px]">
+                <Building2 className="h-3.5 w-3.5 shrink-0 text-[#315B9A]" />
                 {hubCtx.selectedHub.name}
                 {hubCtx.selectedHub.location && (
-                  <span className="hidden xs:inline text-neutral-400 font-normal">({hubCtx.selectedHub.location})</span>
+                  <span className="hidden xs:inline text-[#64748B] font-normal">({hubCtx.selectedHub.location})</span>
                 )}
               </span>
             )}
             {hubCtx.isAllHubs && (
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-850 px-2.5 py-1 font-semibold text-neutral-800 dark:text-neutral-200 border border-neutral-200/70 dark:border-neutral-800">
-                <Building2 className="h-3.5 w-3.5 shrink-0 text-neutral-500" />
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#F2F5FA] px-2.5 py-1 font-medium text-[#172B4D] border border-[#CDDAEE]">
+                <Building2 className="h-3.5 w-3.5 shrink-0 text-[#315B9A]" />
                 All Hubs
               </span>
             )}
@@ -688,7 +714,7 @@ export default function Dashboard() {
             <Button
               icon={<Plus className="h-4 w-4" />}
               onClick={() => { setEditing(null); setEntryModalOpen(true); }}
-              className="w-full sm:w-auto min-h-[44px] shadow-glow px-4 py-2.5 font-bold text-sm"
+              className="w-full sm:w-auto px-4"
             >
               Add Entry
             </Button>
@@ -703,10 +729,37 @@ export default function Dashboard() {
         </div>
       ) : (
         <div className="space-y-6">
+          {/* Enterprise Operational KPI Grid (8 core metrics) */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {[
+              { label: 'Total FEs', value: String(activeFeCount), sub: 'Active executives', icon: Wallet, tone: 'text-[#101D36]' },
+              { label: 'Waybills Assigned', value: drsLatest ? String(drsLatest.total_ofd) : '—', sub: drsLatest ? `DRS: ${drsLatest.report_date}` : 'Upload DRS sheet', icon: Target, tone: 'text-[#101D36]' },
+              { label: 'Delivered Shipments', value: drsLatest ? String(drsLatest.delivered) : '—', sub: drsLatest ? `DRS: ${drsLatest.report_date}` : 'Upload DRS sheet', icon: CheckCircle2, tone: 'text-[#16A36A]' },
+              { label: 'Delivery Percentage', value: drsLatest ? `${Number(drsLatest.overall_percent || 0).toFixed(1)}%` : '—', sub: drsLatest ? 'Overall delivery rate' : 'No DRS snapshot yet', icon: TrendingUp, tone: 'text-[#101D36]' },
+              { label: 'FAD Percentage', value: fadPercentLabel, sub: drsLatest ? 'First-attempt delivery' : 'No DRS snapshot yet', icon: Scale, tone: 'text-[#315B9A]' },
+              { label: 'Cash Collected', value: formatINR(summary.cash), sub: 'Selected date total', icon: Banknote, tone: 'text-[#16A36A]' },
+              { label: 'Online Collection', value: formatINR(summary.online), sub: 'UPI & bank transfers', icon: Smartphone, tone: 'text-[#315B9A]' },
+              { label: 'Outstanding Dues', value: formatINR(outstandingDues), sub: 'Pending across hub', icon: TrendingDown, tone: outstandingDues > 0 ? 'text-[#DC4545]' : 'text-[#101D36]' },
+            ].map((item) => (
+              <Card key={item.label} className="p-4 sm:p-5 bg-white border border-[#E5EAF1]">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-medium text-[#64748B] truncate">{item.label}</p>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F2F5FA] text-[#172B4D] border border-[#E5EAF1] shrink-0">
+                    <item.icon className="h-4 w-4" />
+                  </div>
+                </div>
+                <p className={clsx('mt-2 text-xl sm:text-2xl font-bold tracking-tight tabular-nums truncate', item.tone)}>
+                  {item.value}
+                </p>
+                <p className="mt-1 text-[11px] text-[#64748B] truncate">{item.sub}</p>
+              </Card>
+            ))}
+          </div>
+
           {/* SECTION 1: Top Summary & Collection Breakdown */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                 Daily Summary & Collections
               </h2>
             </div>
@@ -717,7 +770,7 @@ export default function Dashboard() {
                   <Card
                     key={c.title}
                     hover
-                    className="p-4 sm:p-5 group/kpi cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md w-full min-w-0 border border-neutral-200/80 dark:border-neutral-700 rounded-2xl bg-white dark:bg-[var(--card-bg)]"
+                    className="p-4 sm:p-5 group/kpi cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md w-full min-w-0 border border-neutral-200/80 rounded-2xl bg-white"
                     role="button"
                     tabIndex={0}
                     onClick={c.openModal}
@@ -734,12 +787,12 @@ export default function Dashboard() {
                       )}
                     </div>
                     <div className="mt-3.5 min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 truncate">{c.title}</p>
-                      <p className={clsx('mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums truncate', c.stateClass || 'text-neutral-900 dark:text-neutral-50')}>
+                      <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 truncate">{c.title}</p>
+                      <p className={clsx('mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight tabular-nums truncate', c.stateClass || 'text-neutral-900')}>
                         {c.formatted}
                       </p>
-                      <p className="mt-1 text-xs font-medium text-neutral-500 dark:text-neutral-400 truncate">{c.sub}</p>
-                      <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 dark:text-brand-400 opacity-0 -translate-y-1 transition-all duration-200 group-hover/kpi:opacity-100 group-hover/kpi:translate-y-0">
+                      <p className="mt-1 text-xs font-medium text-neutral-500 truncate">{c.sub}</p>
+                      <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 opacity-0 -translate-y-1 transition-all duration-200 group-hover/kpi:opacity-100 group-hover/kpi:translate-y-0">
                         Click for details <ArrowRight className="h-3 w-3" />
                       </span>
                     </div>
@@ -756,7 +809,7 @@ export default function Dashboard() {
                   <Card
                     key={c.title}
                     hover
-                    className="p-4 sm:p-5 group/kpi cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md w-full min-w-0 border border-neutral-200/80 dark:border-neutral-700 rounded-2xl bg-white dark:bg-[var(--card-bg)]"
+                    className="p-4 sm:p-5 group/kpi cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md w-full min-w-0 border border-neutral-200/80 rounded-2xl bg-white"
                     role="button"
                     tabIndex={0}
                     onClick={c.openModal}
@@ -766,11 +819,11 @@ export default function Dashboard() {
                       <c.icon className="h-5 w-5" />
                     </div>
                     <div className="mt-3.5 min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 truncate">{c.title}</p>
-                      <p className="mt-1 text-xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-50 tabular-nums truncate">
+                      <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 truncate">{c.title}</p>
+                      <p className="mt-1 text-xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 tabular-nums truncate">
                         {c.formatted}
                       </p>
-                      <p className="mt-1 text-[11px] sm:text-xs font-medium text-neutral-500 dark:text-neutral-400 truncate">{c.sub}</p>
+                      <p className="mt-1 text-[11px] sm:text-xs font-medium text-neutral-500 truncate">{c.sub}</p>
                     </div>
                   </Card>
                 );
@@ -781,7 +834,7 @@ export default function Dashboard() {
           {/* SECTION 2: Dues & Recovery Overview */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
                 Dues & Recovery Overview
               </h2>
             </div>
@@ -792,7 +845,7 @@ export default function Dashboard() {
                   <Card
                     key={c.title}
                     hover
-                    className="p-4 sm:p-5 group/dues cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md w-full min-w-0 border border-neutral-200/80 dark:border-neutral-700 rounded-2xl bg-white dark:bg-[var(--card-bg)]"
+                    className="p-4 sm:p-5 group/dues cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md w-full min-w-0 border border-neutral-200/80 rounded-2xl bg-white"
                     role="button"
                     tabIndex={0}
                     onClick={c.openModal}
@@ -802,12 +855,12 @@ export default function Dashboard() {
                       <c.icon className="h-5 w-5" />
                     </div>
                     <div className="mt-3.5 min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 truncate">{c.title}</p>
-                      <p className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 dark:text-neutral-50 tabular-nums truncate">
+                      <p className="text-xs font-bold uppercase tracking-wider text-neutral-500 truncate">{c.title}</p>
+                      <p className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 tabular-nums truncate">
                         {c.formatted}
                       </p>
-                      <p className="mt-1 text-xs font-medium text-neutral-500 dark:text-neutral-400 truncate">{c.sub}</p>
-                      <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 dark:text-brand-400 opacity-0 -translate-y-1 transition-all duration-200 group-hover/dues:opacity-100 group-hover/dues:translate-y-0">
+                      <p className="mt-1 text-xs font-medium text-neutral-500 truncate">{c.sub}</p>
+                      <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-brand-600 opacity-0 -translate-y-1 transition-all duration-200 group-hover/dues:opacity-100 group-hover/dues:translate-y-0">
                         Click for details <ArrowRight className="h-3 w-3" />
                       </span>
                     </div>
@@ -822,23 +875,23 @@ export default function Dashboard() {
       {/* SECTION 3: Performance & Date Toolbar */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Reconciliation Rate Card */}
-        <Card className="p-4 sm:p-5 lg:col-span-1 min-w-0 border border-neutral-200/80 dark:border-neutral-800/80 rounded-2xl bg-white dark:bg-neutral-900/90">
+        <Card className="p-4 sm:p-5 lg:col-span-1 min-w-0 border border-neutral-200/80 rounded-2xl bg-white">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-extrabold text-neutral-900 dark:text-neutral-100">Reconciliation Rate</h3>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 font-medium">
+              <h3 className="text-sm font-extrabold text-neutral-900">Reconciliation Rate</h3>
+              <p className="text-xs text-neutral-500 mt-0.5 font-medium">
                 {counts.reconciled} of {entries.length} {entries.length === 1 ? 'entry' : 'entries'} reconciled
               </p>
             </div>
             <span className={clsx(
               'text-2xl sm:text-3xl font-extrabold tabular-nums',
-              reconciledRate === 100 ? 'text-brand-600 dark:text-brand-400' : reconciledRate >= 80 ? 'text-neutral-700 dark:text-neutral-300' : 'text-amber-500'
+              reconciledRate === 100 ? 'text-brand-600' : reconciledRate >= 80 ? 'text-neutral-700' : 'text-amber-500'
             )}>
               {reconciledRate}%
             </span>
           </div>
 
-          <div className="mt-3.5 h-3 w-full overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800 p-0.5">
+          <div className="mt-3.5 h-3 w-full overflow-hidden rounded-full bg-neutral-100 p-0.5">
             <div
               className={clsx('h-full rounded-full transition-all duration-700 ease-out', reconciledRate === 100 ? 'bg-gradient-to-r from-brand-600 to-emerald-500' : 'bg-gradient-to-r from-brand-600 to-indigo-500')}
               style={{ width: `${reconciledRate}%` }}
@@ -848,40 +901,40 @@ export default function Dashboard() {
           {/* Breakdown counts: compact grid for mobile */}
           <div className="mt-4 grid grid-cols-3 gap-2">
             {[
-              { label: 'Reconciled', count: counts.reconciled, color: 'text-brand-600 dark:text-brand-400', dot: 'bg-brand-500' },
+              { label: 'Reconciled', count: counts.reconciled, color: 'text-brand-600', dot: 'bg-brand-500' },
               ...(counts.pending > 0 ? [{ label: 'Pending', count: counts.pending, color: 'text-neutral-500', dot: 'bg-neutral-400' }] : []),
-              { label: 'Shortage', count: counts.shortage, color: 'text-rose-500 dark:text-rose-400', dot: 'bg-rose-500' },
-              { label: 'Excess', count: counts.excess, color: 'text-emerald-500 dark:text-emerald-400', dot: 'bg-emerald-500' },
+              { label: 'Shortage', count: counts.shortage, color: 'text-rose-500', dot: 'bg-rose-500' },
+              { label: 'Excess', count: counts.excess, color: 'text-emerald-500', dot: 'bg-emerald-500' },
             ].map((s) => (
-              <div key={s.label} className="rounded-xl bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200/60 dark:border-neutral-800/60 p-2 text-center">
+              <div key={s.label} className="rounded-xl bg-neutral-50 border border-neutral-200/60 p-2 text-center">
                 <div className="flex items-center justify-center gap-1">
                   <span className={clsx('h-1.5 w-1.5 rounded-full shrink-0', s.dot)} />
                   <span className={clsx('text-sm sm:text-base font-extrabold tabular-nums', s.color)}>{s.count}</span>
                 </div>
-                <p className="mt-0.5 text-[10px] sm:text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 truncate">{s.label}</p>
+                <p className="mt-0.5 text-[10px] sm:text-[11px] font-semibold text-neutral-500 truncate">{s.label}</p>
               </div>
             ))}
           </div>
         </Card>
 
         {/* Date Navigation Toolbar Card */}
-        <Card className="p-4 sm:p-5 lg:col-span-2 min-w-0 flex flex-col justify-between border border-neutral-200/80 dark:border-neutral-800/80 rounded-2xl bg-white dark:bg-neutral-900/90">
+        <Card className="p-4 sm:p-5 lg:col-span-2 min-w-0 flex flex-col justify-between border border-neutral-200/80 rounded-2xl bg-white">
           <div>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h3 className="text-sm font-extrabold text-neutral-900 dark:text-neutral-100">Date Navigation</h3>
-                <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-0.5">
+                <h3 className="text-sm font-extrabold text-neutral-900">Date Navigation</h3>
+                <p className="text-xs font-medium text-neutral-500 mt-0.5">
                   Select date to inspect daily collection activity
                 </p>
               </div>
               
               {/* Controls */}
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 p-1 shadow-xs">
+                <div className="flex items-center rounded-xl border border-neutral-200 bg-neutral-50 p-1 shadow-xs">
                   <button
                     onClick={() => setDate(subDays(date, 1))}
                     aria-label="Previous day"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/70 dark:hover:bg-neutral-800 transition active:scale-95 min-h-[44px] min-w-[44px]"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-200/70 transition active:scale-95 min-h-[44px] min-w-[44px]"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -891,7 +944,7 @@ export default function Dashboard() {
                       value={dateStr}
                       max={todayStr}
                       onChange={(e) => { const d = parseISO(e.target.value); if (d && !isNaN(d.getTime())) setDate(d); }}
-                      className="border-0 bg-transparent px-2 py-1 text-xs sm:text-sm font-bold text-neutral-800 dark:text-neutral-200 outline-none focus:ring-0 [color-scheme:light] dark:[color-scheme:dark] tabular-nums"
+                      className="border-0 bg-transparent px-2 py-1 text-xs sm:text-sm font-bold text-neutral-800 outline-none focus:ring-0 [color-scheme:light] tabular-nums"
                     />
                   </div>
                   <button
@@ -899,10 +952,10 @@ export default function Dashboard() {
                     disabled={isNextDisabled}
                     aria-label="Next day"
                     className={clsx(
-                      'flex h-9 w-9 items-center justify-center rounded-lg text-neutral-600 dark:text-neutral-400 transition active:scale-95 min-h-[44px] min-w-[44px]',
+                      'flex h-9 w-9 items-center justify-center rounded-lg text-neutral-600 transition active:scale-95 min-h-[44px] min-w-[44px]',
                       isNextDisabled
                         ? 'opacity-30 cursor-not-allowed'
-                        : 'hover:bg-neutral-200/70 dark:hover:bg-neutral-800'
+                        : 'hover:bg-neutral-200/70'
                     )}
                   >
                     <ChevronRight className="h-4 w-4" />
@@ -920,7 +973,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-neutral-200/80 dark:border-neutral-800/80 pt-4">
+          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-neutral-200/80 pt-4">
             <Button
               variant="outline"
               size="sm"
@@ -941,7 +994,7 @@ export default function Dashboard() {
                 Import Excel
               </Button>
             )}
-            <div className="ml-auto flex items-center gap-1.5 text-xs font-medium text-neutral-500 dark:text-neutral-400 bg-neutral-50 dark:bg-neutral-950 px-2.5 py-1 rounded-lg border border-neutral-200/60 dark:border-neutral-800/60">
+            <div className="ml-auto flex items-center gap-1.5 text-xs font-medium text-neutral-500 bg-neutral-50 px-2.5 py-1 rounded-lg border border-neutral-200/60">
               <Clock className="h-3.5 w-3.5 shrink-0 text-neutral-400" />
               <span>{filtered.length} of {entries.length} shown</span>
             </div>
@@ -957,7 +1010,7 @@ export default function Dashboard() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by employee name, employee ID, or phone…"
-            className="input-base pl-10 min-h-[44px] text-sm rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xs focus:ring-2 focus:ring-brand-500/20"
+            className="input-base pl-10 min-h-[44px] text-sm rounded-xl border border-neutral-200 bg-white shadow-xs focus:ring-2 focus:ring-brand-500/20"
           />
         </div>
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
@@ -968,14 +1021,14 @@ export default function Dashboard() {
               className={clsx(
                 'inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium transition-all active:scale-95 min-h-[44px]',
                 filter === f.key
-                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-sm font-bold'
-                  : 'bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:border-neutral-300 dark:hover:border-neutral-700'
+                  ? 'bg-neutral-900 text-white shadow-sm font-bold'
+                  : 'bg-white border border-neutral-200/80 text-neutral-600 hover:border-neutral-300'
               )}
             >
               {f.label}
               <span className={clsx(
                 'rounded-full px-2 py-0.5 text-[10px] font-extrabold tabular-nums',
-                filter === f.key ? 'bg-white/20 dark:bg-neutral-900/20 text-current' : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 border border-neutral-200/60 dark:border-neutral-700/60'
+                filter === f.key ? 'bg-white/20 text-current' : 'bg-neutral-100 text-neutral-600 border border-neutral-200/60'
               )}>
                 {f.count}
               </span>
@@ -987,11 +1040,11 @@ export default function Dashboard() {
       {/* SECTION 5: Staff Activity Table & Denomination Summary */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <div className="xl:col-span-2 min-w-0">
-          <Card className="overflow-hidden border border-neutral-200/80 dark:border-neutral-800/80 rounded-2xl bg-white dark:bg-neutral-900/90 shadow-xs">
-            <div className="px-4 sm:px-5 py-4 border-b border-neutral-200/80 dark:border-neutral-800/80 flex items-center justify-between">
+          <Card className="overflow-hidden border border-neutral-200/80 rounded-2xl bg-white shadow-xs">
+            <div className="px-4 sm:px-5 py-4 border-b border-neutral-200/80 flex items-center justify-between">
               <div>
-                <h2 className="font-extrabold text-neutral-900 dark:text-neutral-100 text-sm sm:text-base">Staff Activity</h2>
-                <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-0.5">Collection records for {formatDate(date)}</p>
+                <h2 className="font-extrabold text-neutral-900 text-sm sm:text-base">Staff Activity</h2>
+                <p className="text-xs font-medium text-neutral-500 mt-0.5">Collection records for {formatDate(date)}</p>
               </div>
             </div>
             {loading ? (
@@ -1013,11 +1066,11 @@ export default function Dashboard() {
 
         {/* Denomination Summary */}
         <div className="min-w-0">
-          <Card className="p-4 sm:p-5 border border-neutral-200/80 dark:border-neutral-800/80 rounded-2xl bg-white dark:bg-neutral-900/90 shadow-xs">
+          <Card className="p-4 sm:p-5 border border-neutral-200/80 rounded-2xl bg-white shadow-xs">
             <div className="flex items-center justify-between gap-2 mb-1">
               <div>
-                <h3 className="font-extrabold text-neutral-900 dark:text-neutral-100 text-sm sm:text-base">Denomination Summary</h3>
-                <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mt-0.5">Aggregated notes for {formatDate(date)}</p>
+                <h3 className="font-extrabold text-neutral-900 text-sm sm:text-base">Denomination Summary</h3>
+                <p className="text-xs font-medium text-neutral-500 mt-0.5">Aggregated notes for {formatDate(date)}</p>
               </div>
               <CopyDenominationButton entries={filtered} />
             </div>
@@ -1073,34 +1126,34 @@ export default function Dashboard() {
               <kpiDetail.icon className="h-6 w-6 sm:h-7 sm:w-7" />
             </div>
             <div className="min-w-0">
-              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 tabular-nums truncate">
+              <p className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 tabular-nums truncate">
                 {kpiDetail.isGap && kpiDetail.value < 0 ? '-' : kpiDetail.isGap && kpiDetail.value > 0 ? '+' : ''}
                 {formatINR(Math.abs(kpiDetail.value))}
               </p>
-              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 font-medium truncate">{kpiDetail.label}</p>
+              <p className="text-xs sm:text-sm text-neutral-500 font-medium truncate">{kpiDetail.label}</p>
             </div>
           </div>
           <div className="mt-5">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">Amount Breakdown</p>
-            <div className="max-h-80 overflow-y-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
+            <div className="max-h-80 overflow-y-auto rounded-xl border border-neutral-200">
               <table className="w-full text-sm">
-                <thead className="sticky top-0 bg-neutral-50 dark:bg-neutral-950 text-neutral-500 text-xs uppercase tracking-wide">
+                <thead className="sticky top-0 bg-neutral-50 text-neutral-500 text-xs uppercase tracking-wide">
                   <tr>
                     <th className="text-left px-4 py-2.5 font-semibold">Name / Detail</th>
                     <th className="text-right px-4 py-2.5 font-semibold">Amount</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800/70">
+                <tbody className="divide-y divide-neutral-200">
                   {kpiDetail.breakdown.length === 0 ? (
                     <tr><td colSpan={2} className="px-4 py-8 text-center text-neutral-500">No records available</td></tr>
                   ) : (
                     kpiDetail.breakdown.map((b, i) => (
-                      <tr key={i} className="hover:bg-neutral-50 dark:hover:bg-neutral-950/50 transition-colors">
+                      <tr key={i} className="hover:bg-neutral-50 transition-colors">
                         <td className="px-4 py-2.5">
-                          <div className="font-medium text-neutral-800 dark:text-neutral-200">{b.label}</div>
+                          <div className="font-medium text-neutral-800">{b.label}</div>
                           {b.sub && <div className="text-xs text-neutral-500">{b.sub}</div>}
                         </td>
-                        <td className={clsx('px-4 py-2.5 text-right font-bold tabular-nums', kpiDetail.isGap && b.amount < 0 ? 'text-red-500' : kpiDetail.isGap && b.amount > 0 ? 'text-amber-500' : 'text-neutral-800 dark:text-neutral-200')}>
+                        <td className={clsx('px-4 py-2.5 text-right font-bold tabular-nums', kpiDetail.isGap && b.amount < 0 ? 'text-red-500' : kpiDetail.isGap && b.amount > 0 ? 'text-amber-500' : 'text-neutral-800')}>
                           {kpiDetail.isGap && b.amount < 0 ? '-' : kpiDetail.isGap && b.amount > 0 ? '+' : ''}{formatINR(Math.abs(b.amount))}
                         </td>
                       </tr>
@@ -1204,8 +1257,8 @@ function CopyDenominationButton({ entries }: { entries: CollectionEntry[] }) {
       className={clsx(
         'inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-all active:scale-95 shrink-0 min-h-[44px]',
         copied
-          ? 'border-brand-600/30 bg-brand-50 dark:bg-brand-600/15 text-brand-600'
-          : 'border-neutral-200 dark:border-neutral-800 bg-[var(--card-bg)] text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-900 hover:text-neutral-700 dark:hover:text-neutral-300'
+          ? 'border-brand-600/30 bg-brand-50 text-brand-600'
+          : 'border-neutral-200 bg-[var(--card-bg)] text-neutral-500 hover:bg-neutral-100 hover:text-neutral-700'
       )}
     >
       {copied ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -1244,20 +1297,20 @@ function ViewEntryModal({ entry, onClose }: { entry: CollectionEntry | null; onC
               { label: 'Online', value: formatINR(entry.online_amount) },
               { label: 'Total Collection', value: formatINR(entry.total_collection) },
             ].map((s) => (
-              <div key={s.label} className="rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800/70 p-3">
+              <div key={s.label} className="rounded-xl bg-neutral-50 border border-neutral-200 p-3">
                 <p className="text-xs text-neutral-500">{s.label}</p>
-                <p className="text-base font-bold text-neutral-800 dark:text-neutral-200 tabular-nums mt-0.5">{s.value}</p>
+                <p className="text-base font-bold text-neutral-800 tabular-nums mt-0.5">{s.value}</p>
               </div>
             ))}
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800/70 p-3 flex items-center justify-between">
+            <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3 flex items-center justify-between">
               <span className="text-sm text-neutral-500">Gap</span>
               <span className={clsx('font-bold tabular-nums', entry.gap < 0 ? 'text-red-500' : entry.gap > 0 ? 'text-amber-500' : 'text-brand-600')}>
                 {entry.gap < 0 ? '-' : entry.gap > 0 ? '+' : ''}{formatINR(Math.abs(Number(entry.gap)))}
               </span>
             </div>
-            <div className="rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800/70 p-3 flex items-center justify-between">
+            <div className="rounded-xl bg-neutral-50 border border-neutral-200 p-3 flex items-center justify-between">
               <span className="text-sm text-neutral-500">Status</span>
               <StatusBadge status={entry.status} size="sm" />
             </div>
@@ -1268,7 +1321,7 @@ function ViewEntryModal({ entry, onClose }: { entry: CollectionEntry | null; onC
           {entry.remarks && (
             <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3">
               <p className="text-xs font-semibold text-amber-500 mb-1">Remarks</p>
-              <p className="text-sm text-neutral-800 dark:text-neutral-200">{entry.remarks}</p>
+              <p className="text-sm text-neutral-800">{entry.remarks}</p>
             </div>
           )}
         </div>

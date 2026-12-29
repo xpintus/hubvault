@@ -22,10 +22,10 @@ export default function DuesBookKPIs({ kpis, loading = false }: DuesBookKPIsProp
         {Array.from({ length: 6 }).map((_, i) => (
           <div
             key={i}
-            className="h-28 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 animate-pulse"
+            className="h-28 rounded-2xl bg-white border border-slate-200 p-4 animate-pulse"
           >
-            <div className="h-4 w-24 bg-slate-200 dark:bg-slate-800 rounded mb-3" />
-            <div className="h-7 w-32 bg-slate-200 dark:bg-slate-800 rounded" />
+            <div className="h-4 w-24 bg-slate-200 rounded mb-3" />
+            <div className="h-7 w-32 bg-slate-200 rounded" />
           </div>
         ))}
       </div>
@@ -38,18 +38,18 @@ export default function DuesBookKPIs({ kpis, loading = false }: DuesBookKPIsProp
       value: kpis.totalRidersWithDues.toLocaleString('en-IN'),
       subtext: 'Active field staff with balance',
       icon: Users,
-      color: 'text-indigo-600 dark:text-indigo-400',
-      bgColor: 'bg-indigo-50 dark:bg-indigo-950/40',
-      borderColor: 'border-indigo-100 dark:border-indigo-900/50',
+      color: 'text-indigo-600',
+      bgColor: 'bg-indigo-50',
+      borderColor: 'border-indigo-100',
     },
     {
       title: 'Total Outstanding',
       value: formatINR(kpis.totalOutstandingAmount),
       subtext: 'Pending collection balance',
       icon: AlertTriangle,
-      color: 'text-rose-600 dark:text-rose-400',
-      bgColor: 'bg-rose-50 dark:bg-rose-950/40',
-      borderColor: 'border-rose-100 dark:border-rose-900/50',
+      color: 'text-rose-600',
+      bgColor: 'bg-rose-50',
+      borderColor: 'border-rose-100',
       isPrimaryRed: true,
     },
     {
@@ -57,9 +57,9 @@ export default function DuesBookKPIs({ kpis, loading = false }: DuesBookKPIsProp
       value: formatINR(kpis.totalDuesGenerated),
       subtext: 'All recorded short/due entries',
       icon: Wallet,
-      color: 'text-slate-800 dark:text-slate-200',
-      bgColor: 'bg-slate-50 dark:bg-slate-800/60',
-      borderColor: 'border-slate-200 dark:border-slate-800',
+      color: 'text-slate-800',
+      bgColor: 'bg-slate-50',
+      borderColor: 'border-slate-200',
     },
     {
       title: 'Total Recovered',
@@ -70,9 +70,9 @@ export default function DuesBookKPIs({ kpis, loading = false }: DuesBookKPIsProp
           : '0'
       }% recovery rate`,
       icon: CheckCircle2,
-      color: 'text-emerald-600 dark:text-emerald-400',
-      bgColor: 'bg-emerald-50 dark:bg-emerald-950/40',
-      borderColor: 'border-emerald-100 dark:border-emerald-900/50',
+      color: 'text-emerald-600',
+      bgColor: 'bg-emerald-50',
+      borderColor: 'border-emerald-100',
       isPrimaryGreen: true,
     },
     {
@@ -80,18 +80,18 @@ export default function DuesBookKPIs({ kpis, loading = false }: DuesBookKPIsProp
       value: formatINR(kpis.todaysRecovery),
       subtext: 'Recovered today so far',
       icon: TrendingUp,
-      color: 'text-teal-600 dark:text-teal-400',
-      bgColor: 'bg-teal-50 dark:bg-teal-950/40',
-      borderColor: 'border-teal-100 dark:border-teal-900/50',
+      color: 'text-teal-600',
+      bgColor: 'bg-teal-50',
+      borderColor: 'border-teal-100',
     },
     {
       title: 'Overdue Amount',
       value: formatINR(kpis.overdueAmount),
       subtext: 'Unsettled dues > 7 days',
       icon: Clock,
-      color: 'text-amber-600 dark:text-amber-400',
-      bgColor: 'bg-amber-50 dark:bg-amber-950/40',
-      borderColor: 'border-amber-100 dark:border-amber-900/50',
+      color: 'text-amber-600',
+      bgColor: 'bg-amber-50',
+      borderColor: 'border-amber-100',
     },
   ];
 
@@ -102,10 +102,10 @@ export default function DuesBookKPIs({ kpis, loading = false }: DuesBookKPIsProp
         return (
           <div
             key={idx}
-            className={`relative rounded-2xl bg-white dark:bg-slate-900 border ${card.borderColor} p-4 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5`}
+            className={`relative rounded-2xl bg-white border ${card.borderColor} p-4 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-tight">
+              <span className="text-xs font-semibold text-slate-500 tracking-tight">
                 {card.title}
               </span>
               <div className={`p-1.5 rounded-xl ${card.bgColor} ${card.color}`}>
@@ -117,15 +117,15 @@ export default function DuesBookKPIs({ kpis, loading = false }: DuesBookKPIsProp
               <div
                 className={`text-xl font-bold tracking-tight ${
                   card.isPrimaryRed
-                    ? 'text-rose-600 dark:text-rose-400'
+                    ? 'text-rose-600'
                     : card.isPrimaryGreen
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-slate-900 dark:text-white'
+                    ? 'text-emerald-600'
+                    : 'text-slate-900'
                 }`}
               >
                 {card.value}
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+              <p className="text-[11px] text-slate-500 mt-0.5 truncate">
                 {card.subtext}
               </p>
             </div>

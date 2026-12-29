@@ -21,14 +21,14 @@ export const NDRToast: React.FC<NDRToastProps> = ({ message, onClose, duration =
 
   return (
     <div className="fixed bottom-6 right-6 z-50 animate-bounce-in">
-      <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 shadow-2xl border border-neutral-700/50 dark:border-neutral-300/50">
-        <CheckCircle2 className="h-5 w-5 text-emerald-400 dark:text-emerald-600 shrink-0" />
+      <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-neutral-900 text-white shadow-2xl border border-neutral-700/50">
+        <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
         <span className="text-xs font-bold">{message}</span>
         <button
           onClick={onClose}
-          className="p-1 rounded-lg hover:bg-neutral-800 dark:hover:bg-neutral-200 transition"
+          className="p-1 rounded-lg hover:bg-neutral-800 transition"
         >
-          <X className="h-4 w-4 text-neutral-400 hover:text-white dark:hover:text-neutral-900" />
+          <X className="h-4 w-4 text-neutral-400 hover:text-white" />
         </button>
       </div>
     </div>

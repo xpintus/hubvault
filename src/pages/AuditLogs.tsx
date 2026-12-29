@@ -35,7 +35,7 @@ const badgeColorMap: Record<string, string> = {
   red: 'bg-red-500/10 text-red-400 ring-red-500/30',
   amber: 'bg-amber-500/10 text-amber-400 ring-amber-500/30',
   brand: 'bg-brand-600/15 text-brand-600 ring-brand-600/30',
-  slate: 'bg-neutral-100 dark:bg-neutral-900 text-neutral-500 dark:text-neutral-400 ring-neutral-200 dark:ring-neutral-700/60',
+  slate: 'bg-neutral-100 text-neutral-500 ring-neutral-200',
 };
 
 export default function AuditLogs() {
@@ -85,14 +85,14 @@ export default function AuditLogs() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">Audit Logs</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-neutral-900">Audit Logs</h1>
         <p className="mt-1 text-sm text-neutral-500">Track all access changes, role updates, and hub management actions.</p>
         <p className="mt-2 text-sm text-neutral-500 font-medium">{logs.length} log entr{logs.length !== 1 ? 'ies' : 'y'} (last 200)</p>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500 dark:text-neutral-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by user, hub, or details…" className="input-base pl-10" />
         </div>
         <Select value={actionFilter} onChange={(e) => setActionFilter(e.target.value)} className="sm:w-52">
@@ -109,11 +109,11 @@ export default function AuditLogs() {
         <Card><EmptyState icon={<ShieldAlert className="h-7 w-7" />} title="No audit logs" message="Access changes and user management actions will appear here." /></Card>
       ) : (
         <Card className="overflow-hidden">
-          <div className="divide-y divide-neutral-200 dark:divide-neutral-800">
+          <div className="divide-y divide-neutral-200">
             {filtered.map((log) => {
               const color = ACTION_COLORS[log.action] ?? 'slate';
               return (
-                <div key={log.id} className="flex items-start gap-4 p-4 hover:bg-neutral-100 dark:hover:bg-neutral-950/70 transition-colors">
+                <div key={log.id} className="flex items-start gap-4 p-4 hover:bg-neutral-100 transition-colors">
                   <div className={clsx('shrink-0 rounded-xl p-2.5 ring-1', badgeColorMap[color])}>
                     <ShieldAlert className="h-4 w-4" />
                   </div>
@@ -122,10 +122,10 @@ export default function AuditLogs() {
                       <span className={clsx('inline-flex rounded-lg px-2 py-0.5 text-xs font-semibold ring-1 ring-inset', badgeColorMap[color])}>
                         {ACTION_LABELS[log.action] ?? log.action}
                       </span>
-                      <span className="text-xs text-neutral-500 dark:text-neutral-400">{formatDate(log.created_at)}</span>
+                      <span className="text-xs text-neutral-500">{formatDate(log.created_at)}</span>
                     </div>
-                    <p className="mt-1.5 text-sm text-neutral-700 dark:text-neutral-300">{log.details}</p>
-                    <div className="mt-1.5 flex flex-wrap gap-3 text-xs text-neutral-500 dark:text-neutral-400">
+                    <p className="mt-1.5 text-sm text-neutral-700">{log.details}</p>
+                    <div className="mt-1.5 flex flex-wrap gap-3 text-xs text-neutral-500">
                       {log.performer && (
                         <span className="flex items-center gap-1">
                           <User className="h-3 w-3" /> by {log.performer.name}

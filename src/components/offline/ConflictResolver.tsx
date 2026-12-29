@@ -31,7 +31,7 @@ export default function ConflictResolver() {
   return (
     <Modal open={true} onClose={() => {}} title="Sync Conflict Detected">
       <div className="p-4 space-y-4">
-        <div className="bg-amber-50 dark:bg-amber-900/20 text-amber-800 dark:text-amber-200 p-3 rounded-lg flex items-start gap-3">
+        <div className="bg-amber-50 text-amber-800 p-3 rounded-lg flex items-start gap-3">
           <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
           <div className="text-sm">
             <p className="font-medium mb-1">Record was modified by someone else</p>
@@ -40,12 +40,12 @@ export default function ConflictResolver() {
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          <div className="border border-slate-200 dark:border-slate-700 rounded-lg p-3">
-            <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-medium mb-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+          <div className="border border-slate-200 rounded-lg p-3">
+            <div className="flex items-center gap-2 text-slate-700 font-medium mb-2 border-b border-slate-100 pb-2">
               <Server className="w-4 h-4 text-blue-500" />
               Server Version
             </div>
-            <pre className="text-xs overflow-auto max-h-40 bg-slate-50 dark:bg-slate-900 p-2 rounded">
+            <pre className="text-xs overflow-auto max-h-40 bg-slate-50 p-2 rounded">
               {JSON.stringify(serverData, null, 2)}
             </pre>
             <p className="text-xs text-slate-500 mt-2">
@@ -53,12 +53,12 @@ export default function ConflictResolver() {
             </p>
           </div>
 
-          <div className="border border-slate-200 dark:border-slate-700 rounded-lg p-3">
-            <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-medium mb-2 border-b border-slate-100 dark:border-slate-800 pb-2">
+          <div className="border border-slate-200 rounded-lg p-3">
+            <div className="flex items-center gap-2 text-slate-700 font-medium mb-2 border-b border-slate-100 pb-2">
               <Smartphone className="w-4 h-4 text-emerald-500" />
               Your Offline Version
             </div>
-            <pre className="text-xs overflow-auto max-h-40 bg-slate-50 dark:bg-slate-900 p-2 rounded">
+            <pre className="text-xs overflow-auto max-h-40 bg-slate-50 p-2 rounded">
               {JSON.stringify(localData, null, 2)}
             </pre>
              <p className="text-xs text-slate-500 mt-2">
@@ -67,7 +67,7 @@ export default function ConflictResolver() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 pt-4 border-t border-slate-200 dark:border-slate-700">
+        <div className="flex flex-col gap-2 pt-4 border-t border-slate-200">
           <Button
             variant="outline"
             onClick={() => handleResolve('keep_server')}

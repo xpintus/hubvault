@@ -279,7 +279,7 @@ export default function CollectionEntryModal({
       ? 'bg-red-500/15 text-red-400 ring-red-500/30'
       : status === 'excess'
       ? 'bg-amber-500/15 text-amber-400 ring-amber-500/30'
-      : 'bg-[var(--card-bg)] text-neutral-500 dark:text-neutral-400 ring-neutral-300 dark:ring-neutral-700/60';
+      : 'bg-[var(--card-bg)] text-neutral-500 ring-neutral-300';
 
   return (
     <Modal
@@ -340,7 +340,7 @@ export default function CollectionEntryModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">Online Collection</label>
+              <label className="block text-sm font-medium text-neutral-700 mb-1.5">Online Collection</label>
               <div className="relative">
                 <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
                 <input
@@ -379,8 +379,8 @@ export default function CollectionEntryModal({
           />
 
           {/* Live calculation summary */}
-          <div className="rounded-xl bg-gradient-to-br from-neutral-50 dark:from-neutral-950 to-neutral-100 dark:to-neutral-900/50 border border-neutral-200 dark:border-neutral-800/80 p-4 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-neutral-700 dark:text-neutral-300">
+          <div className="rounded-xl bg-gradient-to-br from-neutral-50 to-neutral-100 border border-neutral-200 p-4 space-y-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-neutral-700">
               <div className="rounded-lg bg-brand-600/20 p-1.5 text-brand-600">
                 <Calculator className="h-4 w-4" />
               </div>
@@ -391,30 +391,30 @@ export default function CollectionEntryModal({
                 <span className="text-neutral-500 flex items-center gap-1.5">
                   <Banknote className="h-3.5 w-3.5 text-brand-600" /> Cash
                 </span>
-                <span className="font-semibold tabular-nums text-neutral-700 dark:text-neutral-300">{formatINR(cashTotal)}</span>
+                <span className="font-semibold tabular-nums text-neutral-700">{formatINR(cashTotal)}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-neutral-500 flex items-center gap-1.5">
                   <Smartphone className="h-3.5 w-3.5 text-blue-500" /> Online
                 </span>
-                <span className="font-semibold tabular-nums text-neutral-700 dark:text-neutral-300">{formatINR(online)}</span>
+                <span className="font-semibold tabular-nums text-neutral-700">{formatINR(online)}</span>
               </div>
-              <div className="flex items-center justify-between border-t border-neutral-200 dark:border-neutral-800/80 pt-2.5">
-                <span className="text-neutral-500 dark:text-neutral-400 font-medium">Total Collection</span>
-                <span className="font-bold tabular-nums text-neutral-800 dark:text-neutral-200">{formatINR(total)}</span>
+              <div className="flex items-center justify-between border-t border-neutral-200 pt-2.5">
+                <span className="text-neutral-500 font-medium">Total Collection</span>
+                <span className="font-bold tabular-nums text-neutral-800">{formatINR(total)}</span>
               </div>
-              <div className="flex items-center justify-between border-t border-neutral-200 dark:border-neutral-800/80 pt-2.5">
-                <span className="text-neutral-500 dark:text-neutral-400 font-medium">Expected COD</span>
-                <span className="font-bold tabular-nums text-neutral-800 dark:text-neutral-200">{formatINR(expectedCod)}</span>
+              <div className="flex items-center justify-between border-t border-neutral-200 pt-2.5">
+                <span className="text-neutral-500 font-medium">Expected COD</span>
+                <span className="font-bold tabular-nums text-neutral-800">{formatINR(expectedCod)}</span>
               </div>
-              <div className="col-span-2 flex items-center justify-between border-t border-neutral-200 dark:border-neutral-800/80 pt-2.5">
-                <span className="text-neutral-700 dark:text-neutral-300 font-bold">Gap</span>
+              <div className="col-span-2 flex items-center justify-between border-t border-neutral-200 pt-2.5">
+                <span className="text-neutral-700 font-bold">Gap</span>
                 <span className={`font-bold tabular-nums ${gap < 0 ? 'text-red-400' : gap > 0 ? 'text-amber-400' : 'text-brand-600'}`}>
                   {gap < 0 ? '-' : gap > 0 ? '+' : ''}{formatINR(Math.abs(gap))}
                 </span>
               </div>
               <div className="col-span-2 flex items-center justify-between">
-                <span className="text-neutral-700 dark:text-neutral-300 font-bold">Status</span>
+                <span className="text-neutral-700 font-bold">Status</span>
                 <span className={`rounded-lg px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${statusColor}`}>
                   {status.charAt(0).toUpperCase() + status.slice(1)}
                 </span>

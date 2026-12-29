@@ -5,7 +5,7 @@ import { ArrowDownRight,ArrowUpRight,CheckCircle2,Clock } from 'lucide-react';
 export default function StatusBadge({ status, size = 'md' }: { status: EntryStatus; size?: 'sm' | 'md' }) {
   const config: Record<EntryStatus, { color: string; icon: typeof CheckCircle2 }> = {
     reconciled: { color: 'bg-brand-600/15 text-brand-600 ring-brand-600/30', icon: CheckCircle2 },
-    pending: { color: 'bg-[var(--card-bg)] text-neutral-500 dark:text-neutral-400 ring-neutral-300 dark:ring-neutral-700/60', icon: Clock },
+    pending: { color: 'bg-[var(--card-bg)] text-neutral-500 ring-neutral-300', icon: Clock },
     shortage: { color: 'bg-red-500/10 text-red-400 ring-red-500/30', icon: ArrowDownRight },
     excess: { color: 'bg-amber-500/10 text-amber-400 ring-amber-500/30', icon: ArrowUpRight },
   };

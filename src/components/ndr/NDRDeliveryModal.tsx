@@ -70,19 +70,19 @@ export const NDRDeliveryModal: React.FC<NDRDeliveryModalProps> = ({ shipment, is
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
-      <div className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl bg-[var(--card-bg)] border border-neutral-200 dark:border-neutral-800 shadow-2xl overflow-hidden">
+      <div className="w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl bg-[var(--card-bg)] border border-neutral-200 shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-neutral-200">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-600/15 text-emerald-600 dark:text-emerald-400">
+            <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-600">
               <CheckCircle2 className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">Mark Delivered After NDR</h2>
+              <h2 className="text-lg font-bold text-neutral-900">Mark Delivered After NDR</h2>
               <div className="mt-1 text-xs text-neutral-500"><AWBCopyButton awb={shipment.awb_number} /></div>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 rounded-lg text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200">
+          <button onClick={onClose} className="p-2 rounded-lg text-neutral-400 hover:text-neutral-600">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -97,64 +97,64 @@ export const NDRDeliveryModal: React.FC<NDRDeliveryModalProps> = ({ shipment, is
           )}
 
           {/* Amount Comparison Card */}
-          <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-200 dark:border-neutral-800 grid grid-cols-2 gap-3 text-xs">
+          <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 grid grid-cols-2 gap-3 text-xs">
             <div>
               <span className="text-neutral-500 block">Expected Payable COD</span>
-              <span className="text-base font-bold text-neutral-900 dark:text-neutral-100">₹{expectedAmount}</span>
+              <span className="text-base font-bold text-neutral-900">₹{expectedAmount}</span>
             </div>
             <div>
               <span className="text-neutral-500 block">Payment Mode</span>
-              <span className="text-sm font-semibold uppercase text-brand-600 dark:text-brand-400">{shipment.payment_type}</span>
+              <span className="text-sm font-semibold uppercase text-brand-600">{shipment.payment_type}</span>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Delivery Date *</label>
+              <label className="block text-xs font-semibold text-neutral-700 mb-1">Delivery Date *</label>
               <input
                 type="date"
                 required
                 value={deliveryDate}
                 onChange={(e) => setDeliveryDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-medium"
+                className="w-full px-3 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-xs font-medium"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Delivered By (Executive) *</label>
+              <label className="block text-xs font-semibold text-neutral-700 mb-1">Delivered By (Executive) *</label>
               <input
                 type="text"
                 required
                 value={deliveredByText}
                 onChange={(e) => setDeliveredByText(e.target.value)}
                 placeholder="Name of executive who delivered"
-                className="w-full px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs"
+                className="w-full px-3 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-xs"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">POD Reference / Signature ID *</label>
+              <label className="block text-xs font-semibold text-neutral-700 mb-1">POD Reference / Signature ID *</label>
               <input
                 type="text"
                 required
                 value={podReference}
                 onChange={(e) => setPodReference(e.target.value)}
                 placeholder="POD-998811 / OTP verified / Customer sign"
-                className="w-full px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-mono"
+                className="w-full px-3 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-xs font-mono"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Actual COD Collected (₹) *</label>
+              <label className="block text-xs font-semibold text-neutral-700 mb-1">Actual COD Collected (₹) *</label>
               <input
                 type="number"
                 step="0.01"
                 required
                 value={codCollectedAmount}
                 onChange={(e) => setCodCollectedAmount(parseFloat(e.target.value) || 0)}
-                className="w-full px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-bold text-emerald-600 dark:text-emerald-400"
+                className="w-full px-3 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-xs font-bold text-emerald-600"
               />
             </div>
           </div>
@@ -162,11 +162,11 @@ export const NDRDeliveryModal: React.FC<NDRDeliveryModalProps> = ({ shipment, is
           {/* COD Mismatch Exception Warning & Field */}
           {isMismatch && (
             <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2">
-              <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 text-xs font-bold">
+              <div className="flex items-center gap-2 text-amber-600 text-xs font-bold">
                 <AlertTriangle className="h-4 w-4" /> COD Mismatch Detected: Expected ₹{expectedAmount} vs Collected ₹
                 {codCollectedAmount}
               </div>
-              <label className="block text-xs font-semibold text-neutral-800 dark:text-neutral-200">
+              <label className="block text-xs font-semibold text-neutral-800">
                 COD Exception Remark * (Mandatory for discrepancy audit)
               </label>
               <textarea
@@ -175,27 +175,27 @@ export const NDRDeliveryModal: React.FC<NDRDeliveryModalProps> = ({ shipment, is
                 placeholder="Explain reason for shortage/excess COD collected..."
                 value={codExceptionRemark}
                 onChange={(e) => setCodExceptionRemark(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-amber-500/40 text-xs"
+                className="w-full px-3 py-2 rounded-xl bg-neutral-50 border border-amber-500/40 text-xs"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">Delivery Remarks</label>
+            <label className="block text-xs font-semibold text-neutral-700 mb-1">Delivery Remarks</label>
             <textarea
               rows={2}
               placeholder="Additional delivery comments..."
               value={deliveryRemarks}
               onChange={(e) => setDeliveryRemarks(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs"
+              className="w-full px-3 py-2 rounded-xl bg-neutral-50 border border-neutral-200 text-xs"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-neutral-200 dark:border-neutral-800">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-neutral-200">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+              className="px-4 py-2 rounded-xl text-xs font-medium text-neutral-600 hover:bg-neutral-100"
             >
               Cancel
             </button>

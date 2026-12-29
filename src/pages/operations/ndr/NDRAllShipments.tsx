@@ -238,40 +238,40 @@ export default function NDRAllShipments() {
   };
 
   return (
-    <div className="space-y-4 rounded-[28px] border border-neutral-200/70 bg-gradient-to-br from-slate-50 via-white to-indigo-50/30 p-4 shadow-sm dark:border-neutral-800 dark:from-neutral-950 dark:via-neutral-950 dark:to-indigo-950/20 sm:p-5">
+    <div className="space-y-4 rounded-[28px] border border-neutral-200/70 bg-gradient-to-br from-slate-50 via-white to-indigo-50/30 p-4 shadow-sm sm:p-5">
       {/* Active Filters Pill Banner */}
       {hasActiveFilters && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brand-200 bg-brand-50/70 px-4 py-3 text-xs dark:border-brand-800/40 dark:bg-brand-900/20">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brand-200 bg-brand-50/70 px-4 py-3 text-xs">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-bold text-brand-700 dark:text-brand-300 flex items-center gap-1.5">
+            <span className="font-bold text-brand-700 flex items-center gap-1.5">
               <Filter className="h-3.5 w-3.5" /> Active Filters:
             </span>
             {workflowStatus !== 'ALL' && (
-              <span className="px-2.5 py-1 rounded-lg bg-brand-100 dark:bg-brand-800 text-brand-800 dark:text-brand-200 font-semibold flex items-center gap-1">
+              <span className="px-2.5 py-1 rounded-lg bg-brand-100 text-brand-800 font-semibold flex items-center gap-1">
                 Status: {workflowStatus}
                 <button onClick={() => clearFilter('workflowStatus')} className="hover:text-rose-500 font-bold ml-1">✕</button>
               </span>
             )}
             {reason !== 'ALL' && (
-              <span className="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 font-semibold flex items-center gap-1">
+              <span className="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold flex items-center gap-1">
                 Reason Filter: {reason}
                 <button onClick={() => clearFilter('reason')} className="hover:text-rose-500 font-bold ml-1">✕</button>
               </span>
             )}
             {otpStatus !== 'ALL' && (
-              <span className="px-2.5 py-1 rounded-lg bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-200 font-semibold flex items-center gap-1">
+              <span className="px-2.5 py-1 rounded-lg bg-yellow-100 text-yellow-800 font-semibold flex items-center gap-1">
                 OTP Status: {otpStatus}
                 <button onClick={() => clearFilter('otpStatus')} className="hover:text-rose-500 font-bold ml-1">✕</button>
               </span>
             )}
             {aging && (
-              <span className="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200 font-semibold flex items-center gap-1">
+              <span className="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 font-semibold flex items-center gap-1">
                 Aging &gt; {aging} Hours
                 <button onClick={() => clearFilter('aging')} className="hover:text-rose-500 font-bold ml-1">✕</button>
               </span>
             )}
             {search.trim() && (
-              <span className="px-2.5 py-1 rounded-lg bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 font-semibold flex items-center gap-1">
+              <span className="px-2.5 py-1 rounded-lg bg-neutral-200 text-neutral-800 font-semibold flex items-center gap-1">
                 Search: "{search}"
                 <button onClick={() => clearFilter('search')} className="hover:text-rose-500 font-bold ml-1">✕</button>
               </span>
@@ -279,7 +279,7 @@ export default function NDRAllShipments() {
           </div>
           <button
             onClick={clearAllFilters}
-            className="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 font-bold transition"
+            className="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 font-bold transition"
           >
             Clear All
           </button>
@@ -287,7 +287,7 @@ export default function NDRAllShipments() {
       )}
 
       {/* Top Filter Bar */}
-      <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-neutral-200/80 bg-white p-3 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 md:flex-row sm:p-4">
+      <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-neutral-200/80 bg-white p-3 shadow-sm md:flex-row sm:p-4">
         <div className="flex w-full flex-1 flex-col items-stretch gap-3 sm:flex-row">
           <div className="relative flex-1">
             <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-neutral-400" />
@@ -299,7 +299,7 @@ export default function NDRAllShipments() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="w-full rounded-xl border border-neutral-200 bg-neutral-50 py-2.5 pl-10 pr-4 text-xs font-medium text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-500/10 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100"
+              className="w-full rounded-xl border border-neutral-200 bg-neutral-50 py-2.5 pl-10 pr-4 text-xs font-medium text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-500/10"
             />
           </div>
 
@@ -309,7 +309,7 @@ export default function NDRAllShipments() {
               setWorkflowStatus(e.target.value as any);
               setPage(1);
             }}
-            className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-xs font-semibold text-neutral-800 outline-none focus:border-brand-400 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-200"
+            className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-xs font-semibold text-neutral-800 outline-none focus:border-brand-400"
           >
             <option value="ALL">All Statuses</option>
             <option value={NDR_WORKFLOW_STATUS.CALLING_PENDING}>Calling Pending</option>
@@ -326,7 +326,7 @@ export default function NDRAllShipments() {
               setAttempts(e.target.value);
               setPage(1);
             }}
-            className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-xs font-semibold text-neutral-800 outline-none focus:border-brand-400 dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-200"
+            className="rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2.5 text-xs font-semibold text-neutral-800 outline-none focus:border-brand-400"
           >
             <option value="ALL">All Shipments</option>
             <option value="fresh">Fresh (Attempt 1)</option>
@@ -339,7 +339,7 @@ export default function NDRAllShipments() {
           <button
             onClick={handleCopyAllAwbs}
             disabled={loading || exportingExcel || exportingCSV || totalCount === 0}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2.5 text-xs font-bold text-violet-700 transition hover:bg-violet-100 disabled:opacity-50 dark:border-violet-900 dark:bg-violet-950/40 dark:text-violet-300 md:flex-none"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2.5 text-xs font-bold text-violet-700 transition hover:bg-violet-100 disabled:opacity-50 md:flex-none"
             title="Copy every AWB matching the active filters"
           >
             <Copy className="h-3.5 w-3.5" /> Copy All AWBs ({totalCount})
@@ -347,7 +347,7 @@ export default function NDRAllShipments() {
           <button
             onClick={handleExportExcel}
             disabled={loading || exportingExcel || exportingCSV || totalCount === 0}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100 disabled:opacity-50 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300 md:flex-none"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100 disabled:opacity-50 md:flex-none"
             title="Download all shipments across all pages to Excel"
           >
             {exportingExcel ? (
@@ -369,7 +369,7 @@ export default function NDRAllShipments() {
           <button
             onClick={handleExportCSV}
             disabled={loading || exportingExcel || exportingCSV || totalCount === 0}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-xs font-bold text-blue-700 transition hover:bg-blue-100 disabled:opacity-50 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300 md:flex-none"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2.5 text-xs font-bold text-blue-700 transition hover:bg-blue-100 disabled:opacity-50 md:flex-none"
             title="Download all shipments across all pages to CSV"
           >
             {exportingCSV ? (
@@ -392,7 +392,7 @@ export default function NDRAllShipments() {
       </div>
 
       {/* Main Shipments Data Table */}
-      <div className="overflow-hidden rounded-2xl border border-neutral-200/80 bg-white shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="overflow-hidden rounded-2xl border border-neutral-200/80 bg-white shadow-sm">
         {loading ? (
           <div className="py-16 text-center text-neutral-500 flex flex-col items-center gap-2">
             <RefreshCw className="h-6 w-6 animate-spin text-brand-600" />
@@ -403,7 +403,7 @@ export default function NDRAllShipments() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-neutral-200 bg-slate-100/80 font-bold uppercase tracking-wider text-neutral-500 dark:border-neutral-800 dark:bg-neutral-950/70">
+              <thead className="border-b border-neutral-200 bg-slate-100/80 font-bold uppercase tracking-wider text-neutral-500">
                 <tr>
                   <th className="px-4 py-3">AWB</th>
                   <th className="px-4 py-3">Attempt & Type</th>
@@ -418,7 +418,7 @@ export default function NDRAllShipments() {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800">
+              <tbody className="divide-y divide-neutral-200">
                 {shipments.map((s) => (
                   <tr
                     key={s.id}
@@ -426,7 +426,7 @@ export default function NDRAllShipments() {
                       setSelectedShipment(s);
                       setTimelineOpen(true);
                     }}
-                    className="cursor-pointer transition hover:bg-indigo-50/60 dark:hover:bg-indigo-950/20"
+                    className="cursor-pointer transition hover:bg-indigo-50/60"
                   >
                     <td className="px-4 py-3"><AWBCopyButton awb={s.awb_number} /></td>
 
@@ -445,16 +445,16 @@ export default function NDRAllShipments() {
 
 
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-neutral-900 dark:text-neutral-100">{s.consignee_name || '-'}</p>
+                      <p className="font-semibold text-neutral-900">{s.consignee_name || '-'}</p>
                       <p className="text-[11px] text-neutral-500">{s.client_name || 'Client'}</p>
                     </td>
 
                     <td className="px-4 py-3">
-                      <p className="font-medium text-neutral-800 dark:text-neutral-200">{s.delivery_executive || '-'}</p>
+                      <p className="font-medium text-neutral-800">{s.delivery_executive || '-'}</p>
                       <p className="text-[11px] text-neutral-500">{s.partner_name || '-'}</p>
                     </td>
 
-                    <td className="px-4 py-3 max-w-[180px] truncate text-amber-600 dark:text-amber-400 font-medium">
+                    <td className="px-4 py-3 max-w-[180px] truncate text-amber-600 font-medium">
                       {s.original_ndr_reason || '-'}
                     </td>
 
@@ -462,15 +462,15 @@ export default function NDRAllShipments() {
                       <NDRStatusBadge status={s.ndr_workflow_status} size="sm" />
                     </td>
 
-                    <td className="px-4 py-3 font-bold text-neutral-800 dark:text-neutral-200">
+                    <td className="px-4 py-3 font-bold text-neutral-800">
                       {s.shipment_status_current}
                     </td>
 
-                    <td className="px-4 py-3 max-w-[180px] truncate text-neutral-700 dark:text-neutral-300">
+                    <td className="px-4 py-3 max-w-[180px] truncate text-neutral-700">
                       {s.last_caller_remark || <span className="text-neutral-400 italic">No call remark</span>}
                     </td>
 
-                    <td className="px-4 py-3 max-w-[180px] truncate text-neutral-700 dark:text-neutral-300">
+                    <td className="px-4 py-3 max-w-[180px] truncate text-neutral-700">
                       {s.last_supervisor_remark || <span className="text-neutral-400 italic">No supervisor remark</span>}
                     </td>
 
@@ -485,7 +485,7 @@ export default function NDRAllShipments() {
                             setSelectedShipment(s);
                             setTimelineOpen(true);
                           }}
-                          className="p-1.5 rounded-lg text-neutral-500 hover:text-brand-600 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                          className="p-1.5 rounded-lg text-neutral-500 hover:text-brand-600 hover:bg-neutral-100"
                           title="View Operational Timeline"
                         >
                           <History className="h-4 w-4" />
@@ -495,7 +495,7 @@ export default function NDRAllShipments() {
                             setSelectedShipment(s);
                             setSupervisorModalOpen(true);
                           }}
-                          className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-900/30"
+                          className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50"
                           title="Supervisor Action"
                         >
                           <ShieldCheck className="h-4 w-4" />
@@ -510,21 +510,21 @@ export default function NDRAllShipments() {
         )}
 
         {/* Pagination Footer */}
-        <div className="flex items-center justify-between border-t border-neutral-200 bg-neutral-50/70 px-4 py-3 text-xs text-neutral-500 dark:border-neutral-800 dark:bg-neutral-950/30">
-          <span>Showing <strong className="text-neutral-800 dark:text-neutral-200">{shipments.length}</strong> of <strong className="text-neutral-800 dark:text-neutral-200">{totalCount}</strong> shipments</span>
+        <div className="flex items-center justify-between border-t border-neutral-200 bg-neutral-50/70 px-4 py-3 text-xs text-neutral-500">
+          <span>Showing <strong className="text-neutral-800">{shipments.length}</strong> of <strong className="text-neutral-800">{totalCount}</strong> shipments</span>
           <div className="flex items-center gap-2">
             <button
               disabled={page === 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="p-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 disabled:opacity-40"
+              className="p-1.5 rounded-lg border border-neutral-200 disabled:opacity-40"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
-            <span className="font-semibold text-neutral-900 dark:text-neutral-100">Page {page}</span>
+            <span className="font-semibold text-neutral-900">Page {page}</span>
             <button
               disabled={shipments.length < 25}
               onClick={() => setPage((p) => p + 1)}
-              className="p-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 disabled:opacity-40"
+              className="p-1.5 rounded-lg border border-neutral-200 disabled:opacity-40"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

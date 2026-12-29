@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { ButtonHTMLAttributes,forwardRef,HTMLAttributes,InputHTMLAttributes,ReactNode,SelectHTMLAttributes,TextareaHTMLAttributes } from 'react';
+import { ButtonHTMLAttributes, forwardRef, HTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react';
 
 type Variant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 type Size = 'sm' | 'md' | 'lg';
@@ -12,17 +12,17 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-600/40 shadow-soft hover:shadow-soft-lg',
-  secondary: 'bg-brand-50 text-brand-700 hover:bg-brand-100 focus:ring-brand-600/30 dark:bg-brand-600/10 dark:text-brand-300 dark:hover:bg-brand-600/20',
-  outline: 'border border-neutral-200 bg-[var(--card-bg)] text-neutral-700 dark:text-neutral-300 hover:border-brand-400 hover:text-brand-600 dark:hover:text-brand-400 focus:ring-brand-600/20',
-  ghost: 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100 focus:ring-neutral-400/30',
-  danger: 'bg-error-600 text-white hover:bg-error-700 focus:ring-error-500/30 shadow-soft hover:shadow-soft-lg',
+  primary: 'bg-[#101D36] text-white hover:bg-[#172B4D] focus:ring-[#315B9A]/30 shadow-sm',
+  secondary: 'bg-[#F2F5FA] text-[#101D36] hover:bg-[#E8EEF7] focus:ring-[#315B9A]/25 border border-[#E5EAF1]',
+  outline: 'border border-[#E5EAF1] bg-white text-[#172033] hover:border-[#B8C4D4] hover:bg-[#F5F7FA] focus:ring-[#315B9A]/20',
+  ghost: 'text-[#64748B] hover:bg-[#F5F7FA] hover:text-[#101D36] focus:ring-[#315B9A]/20',
+  danger: 'bg-[#DC4545] text-white hover:bg-[#BA3030] focus:ring-[#DC4545]/30 shadow-sm',
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'px-3 py-1.5 text-xs gap-1.5',
-  md: 'px-4 py-2.5 text-sm gap-2',
-  lg: 'px-5 py-3 text-sm gap-2',
+  sm: 'px-3 py-1.5 text-xs gap-1.5 min-h-[2rem]',
+  md: 'px-4 py-2 text-sm gap-2 min-h-[2.5rem]',
+  lg: 'px-5 py-2.5 text-sm gap-2 min-h-[2.75rem]',
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -50,29 +50,29 @@ export function Card({ className, children, hover = false, ...rest }: { classNam
 
 export function Badge({ children, color = 'slate', className }: { children: ReactNode; color?: string; className?: string }) {
   const colors: Record<string, string> = {
-    slate: 'bg-neutral-100 text-neutral-600 ring-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:ring-neutral-700',
-    green: 'bg-success-50 text-success-700 ring-success-200 dark:bg-success-500/15 dark:text-success-400 dark:ring-success-500/30',
-    red: 'bg-error-50 text-error-700 ring-error-200 dark:bg-error-500/15 dark:text-error-400 dark:ring-error-500/30',
-    amber: 'bg-warning-50 text-warning-700 ring-warning-200 dark:bg-warning-500/15 dark:text-warning-400 dark:ring-warning-500/30',
-    blue: 'bg-brand-50 text-brand-700 ring-brand-200 dark:bg-brand-500/15 dark:text-brand-300 dark:ring-brand-500/30',
-    yellow: 'bg-warning-50 text-warning-700 ring-warning-200 dark:bg-warning-500/15 dark:text-warning-400 dark:ring-warning-500/30',
+    slate: 'bg-[#F5F7FA] text-[#475569] ring-[#E5EAF1]',
+    green: 'bg-[#ECFAF4] text-[#118255] ring-[#A3E7CB]',
+    red: 'bg-[#FDEFEF] text-[#BA3030] ring-[#F5B6B6]',
+    amber: 'bg-[#FEF7EC] text-[#A46616] ring-[#F9D59E]',
+    blue: 'bg-[#F2F5FA] text-[#172B4D] ring-[#CDDAEE]',
+    yellow: 'bg-[#FEF7EC] text-[#A46616] ring-[#F9D59E]',
   };
   return (
-    <span className={clsx('inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset', colors[color] || colors.slate, className)}>
+    <span className={clsx('inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset', colors[color] || colors.slate, className)}>
       {children}
     </span>
   );
 }
 
 export function Spinner({ className }: { className?: string }) {
-  return <span className={clsx('inline-block rounded-full border-2 border-brand-600 border-t-transparent animate-spin', className || 'h-5 w-5')} />;
+  return <span className={clsx('inline-block rounded-full border-2 border-[#101D36] border-t-transparent animate-spin', className || 'h-5 w-5')} />;
 }
 
 export function FullPageSpinner({ message }: { message?: string }) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-3" style={{ background: 'var(--page-bg)' }}>
-      <Spinner className="h-8 w-8" />
-      {message && <p className="text-sm text-neutral-500 font-medium">{message}</p>}
+    <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#F5F7FA]">
+      <Spinner className="h-7 w-7" />
+      {message && <p className="text-sm text-[#64748B] font-medium">{message}</p>}
     </div>
   );
 }
@@ -84,8 +84,8 @@ export function Skeleton({ className }: { className?: string }) {
 export function SkeletonCard({ lines = 3 }: { lines?: number }) {
   return (
     <div className="card p-5 space-y-3">
-      <Skeleton className="h-10 w-10 rounded-xl" />
-      <Skeleton className="h-4 w-24" />
+      <Skeleton className="h-9 w-9 rounded-lg" />
+      <Skeleton className="h-3.5 w-24" />
       <Skeleton className="h-7 w-32" />
       {lines > 3 && <Skeleton className="h-3 w-20" />}
     </div>
@@ -104,12 +104,12 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={inputId} className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+          <label htmlFor={inputId} className="block text-sm font-medium text-[#172033] mb-1.5">
             {label}
           </label>
         )}
-        <input ref={ref} id={inputId} className={clsx('input-base', error && 'border-error-400 focus:border-error-500 focus:ring-error-500/15', className)} {...rest} />
-        {error ? <p className="mt-1.5 text-xs text-error-600 dark:text-error-400 font-medium flex items-center gap-1">{error}</p> : hint ? <p className="mt-1.5 text-xs text-neutral-500">{hint}</p> : null}
+        <input ref={ref} id={inputId} className={clsx('input-base', error && 'border-[#DC4545] focus:border-[#DC4545] focus:ring-[#DC4545]/15', className)} {...rest} />
+        {error ? <p className="mt-1.5 text-xs text-[#DC4545] font-medium">{error}</p> : hint ? <p className="mt-1.5 text-xs text-[#64748B]">{hint}</p> : null}
       </div>
     );
   }
@@ -128,17 +128,24 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={selectId} className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+          <label htmlFor={selectId} className="block text-sm font-medium text-[#172033] mb-1.5">
             {label}
           </label>
         )}
-        <select ref={ref} id={selectId} className={clsx('input-base appearance-none bg-no-repeat pr-9', error && 'border-error-400', className)}
-          style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394A3B8' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E\")", backgroundPosition: 'right 0.6rem center', backgroundSize: '1.1rem' }}
+        <select
+          ref={ref}
+          id={selectId}
+          className={clsx('input-base appearance-none bg-no-repeat pr-9', error && 'border-[#DC4545]', className)}
+          style={{
+            backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748B' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E\")",
+            backgroundPosition: 'right 0.65rem center',
+            backgroundSize: '1rem',
+          }}
           {...rest}
         >
           {children}
         </select>
-        {error && <p className="mt-1.5 text-xs text-error-600 dark:text-error-400 font-medium">{error}</p>}
+        {error && <p className="mt-1.5 text-xs text-[#DC4545] font-medium">{error}</p>}
       </div>
     );
   }
@@ -156,12 +163,12 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="w-full">
         {label && (
-          <label htmlFor={taId} className="block text-sm font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
+          <label htmlFor={taId} className="block text-sm font-medium text-[#172033] mb-1.5">
             {label}
           </label>
         )}
-        <textarea ref={ref} id={taId} className={clsx('input-base resize-none', error && 'border-error-400', className)} {...rest} />
-        {error && <p className="mt-1.5 text-xs text-error-600 dark:text-error-400 font-medium">{error}</p>}
+        <textarea ref={ref} id={taId} className={clsx('input-base resize-none', error && 'border-[#DC4545]', className)} {...rest} />
+        {error && <p className="mt-1.5 text-xs text-[#DC4545] font-medium">{error}</p>}
       </div>
     );
   }
@@ -170,10 +177,10 @@ Textarea.displayName = 'Textarea';
 
 export function EmptyState({ icon, title, message, action }: { icon?: ReactNode; title: string; message?: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center py-16 px-4 text-center animate-fade-in">
-      {icon && <div className="mb-4 rounded-2xl bg-brand-50 dark:bg-brand-600/10 p-4 text-brand-600 dark:text-brand-400 ring-1 ring-brand-200 dark:ring-brand-600/20">{icon}</div>}
-      <p className="text-sm font-semibold text-neutral-800 dark:text-neutral-200">{title}</p>
-      {message && <p className="mt-1.5 text-sm text-neutral-500 max-w-sm leading-relaxed">{message}</p>}
+    <div className="flex flex-col items-center justify-center py-14 px-4 text-center">
+      {icon && <div className="mb-3.5 rounded-xl bg-[#F2F5FA] p-3.5 text-[#172B4D] border border-[#E5EAF1]">{icon}</div>}
+      <p className="text-sm font-semibold text-[#172033]">{title}</p>
+      {message && <p className="mt-1 text-sm text-[#64748B] max-w-sm leading-relaxed">{message}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
