@@ -30,7 +30,7 @@ function buildWorkbookBuffer(rows: unknown[][], sheetName = 'Shipments'): ArrayB
 describe('Hardstop Check Engine', () => {
   const referenceDate = new Date(2026, 11, 30); // 2026-12-30 local
 
-  it('auto-detects all required Excel columns accurately', () => {
+  it('auto-detects required and optional Excel columns without mapping Last Scan/Attempt dates', () => {
     const mapping = detectHardstopColumns([
       'Waybill_No',
       'Status',
@@ -38,6 +38,7 @@ describe('Hardstop Check Engine', () => {
       'LM_Inscan_Date',
       'Age_Of_Shipment',
       'Last_Delivery_Attempt_Date',
+      'Last_Scan_Date',
       'Consignee_Name',
       'City',
     ]);
@@ -48,7 +49,6 @@ describe('Hardstop Check Engine', () => {
       location: 'Location',
       lmInscanDate: 'LM_Inscan_Date',
       ageOfShipment: 'Age_Of_Shipment',
-      lastDeliveryAttemptDate: 'Last_Delivery_Attempt_Date',
       consigneeName: 'Consignee_Name',
       city: 'City',
     });
@@ -69,7 +69,7 @@ describe('Hardstop Check Engine', () => {
     expect(parseCalendarDate(excelSerial)).toBe('2026-12-28');
   });
 
-  it('excludes ONLY DEL status, includes all other statuses, falls back to LM_Inscan_Date, and deduplicates waybills', () => {
+  it('uses ONLY LM_Inscan_Date for ageing, ignores Last_Delivery_Attempt_Date/Last_Scan_Date, excludes ONLY DEL, and deduplicates waybills', () => {
     const buffer = buildWorkbookBuffer([
       ['Hub Shipment Report - Generated Automatically'], // title row to test auto header detection
       [
@@ -79,26 +79,28 @@ describe('Hardstop Check Engine', () => {
         'LM_Inscan_Date',
         'Age_Of_Shipment',
         'Last_Delivery_Attempt_Date',
+        'Last_Scan_Date',
         'Consignee_Name',
         'City',
       ],
-      ['WB1001', 'DEL', 'Patna Hub', '2026-12-20', 10, '2026-12-29', 'Amit Kumar', 'Patna'],
-      ['WB1002', ' del ', 'Patna Hub', '2026-12-25', 5, '2026-12-28', 'Ravi Verma', 'Patna'],
-      ['WB1003', 'INWARD', 'Patna Hub', '2026-12-30', 0, '', 'Sonia Devi', 'Gaya'], // 0 days, fallback LM_Inscan
-      ['WB1004', 'OFD', 'Muzaffarpur Hub', '2026-12-29', 1, '2026-12-29', 'Karan Singh', 'Muzaffarpur'], // 1 day Normal
-      ['WB1005', 'UNDEL', 'Patna Hub', '2026-12-26', 4, '2026-12-28', 'Neha Sharma', 'Patna'], // 2 days Hardstop
-      ['WB1006', 'RTO', 'Gaya Hub', '2026-12-24', 6, '2026-12-27', 'Mohit Raj', 'Gaya'], // 3 days Hardstop
-      ['WB1007', 'HOLD', 'Patna Hub', '2026-12-24', 6, '', 'Priya Kumari', 'Patna'], // 6 days Hardstop (fallback LM_Inscan)
-      ['WB1005', 'UNDEL', 'Patna Hub', '2026-12-26', 4, '2026-12-28', 'Neha Sharma', 'Patna'], // duplicate of WB1005
-      ['WB1008', 'OFD', 'Gaya Hub', '2026-12-26', 4, '2026-12-26', 'Arjun Das', 'Gaya'],
-      ['WB1008', 'DEL', 'Gaya Hub', '2026-12-26', 4, '2026-12-29', 'Arjun Das', 'Gaya'], // newer DEL overrides older OFD
-      ['', 'OFD', 'Patna Hub', '2026-12-28', 2, '2026-12-28', 'Invalid Blank WB', 'Patna'], // invalid
-      ['WB1009', 'INWARD', 'Patna Hub', '', '', '', 'Invalid No Date', 'Patna'], // invalid
+      ['WB1001', 'DEL', 'Patna Hub', '2026-12-20', 10, '2026-12-29', '2026-12-29', 'Amit Kumar', 'Patna'],
+      ['WB1002', ' del ', 'Patna Hub', '2026-12-25', 5, '2026-12-28', '2026-12-28', 'Ravi Verma', 'Patna'],
+      ['WB1003', 'INWARD', 'Patna Hub', '2026-12-30', 0, '2026-12-20', '2026-12-20', 'Sonia Devi', 'Gaya'], // 0d Normal from LM_Inscan (ignores older attempt/scan)
+      ['WB1004', 'OFD', 'Muzaffarpur Hub', '2026-12-29', 1, '2026-12-21', '2026-12-21', 'Karan Singh', 'Muzaffarpur'], // 1d Normal from LM_Inscan
+      ['WB1005', 'UNDEL', 'Patna Hub', '2026-12-28', 4, '2026-12-30', '2026-12-30', 'Neha Sharma', 'Patna'], // 2d Hardstop from LM_Inscan (ignores today's attempt/scan)
+      ['WB1006', 'RTO', 'Gaya Hub', '2026-12-27', 6, '2026-12-30', '2026-12-30', 'Mohit Raj', 'Gaya'], // 3d Hardstop from LM_Inscan
+      ['WB1007', 'HOLD', 'Patna Hub', '2026-12-24', 6, '2026-12-30', '2026-12-30', 'Priya Kumari', 'Patna'], // 6d Hardstop from LM_Inscan
+      ['WB1005', 'UNDEL', 'Patna Hub', '2026-12-28', 4, '2026-12-30', '2026-12-30', 'Neha Sharma', 'Patna'], // duplicate of WB1005
+      ['WB1008', 'OFD', 'Gaya Hub', '2026-12-26', 4, '2026-12-26', '2026-12-26', 'Arjun Das', 'Gaya'],
+      ['WB1008', 'DEL', 'Gaya Hub', '2026-12-29', 4, '2026-12-29', '2026-12-29', 'Arjun Das', 'Gaya'], // newer LM_Inscan DEL overrides older OFD
+      ['', 'OFD', 'Patna Hub', '2026-12-28', 2, '2026-12-28', '2026-12-28', 'Invalid Blank WB', 'Patna'], // invalid
+      ['WB1009', 'INWARD', 'Patna Hub', '', '', '2026-12-29', '2026-12-29', 'Invalid No LM Inscan', 'Patna'], // invalid even with attempt/scan date
     ]);
 
     const parsed = parseHardstopWorkbookBuffer(buffer, 'test_shipments.xlsx');
     expect(parsed.headerRowIndex).toBe(1);
     expect(parsed.detectedColumns.waybillNo).toBe('Waybill_No');
+    expect(parsed.detectedColumns.lmInscanDate).toBe('LM_Inscan_Date');
 
     const result = processHardstopRows(
       parsed.rows,
@@ -123,12 +125,14 @@ describe('Hardstop Check Engine', () => {
     });
 
     const wb1003 = result.records.find((r) => r.waybillNo === 'WB1003');
-    expect(wb1003?.lastScanSource).toBe('lm_inscan_date');
-    expect(wb1003?.lastScanDate).toBe('2026-12-30');
+    expect(wb1003?.lmInscanDate).toBe('2026-12-30');
 
     const wb1005 = result.records.find((r) => r.waybillNo === 'WB1005');
     expect(wb1005?.status).toBe('UNDEL');
-    expect(wb1005?.lastScanSource).toBe('last_delivery_attempt_date');
+    expect(wb1005?.lmInscanDate).toBe('2026-12-28');
+
+    const invalidWb1009 = result.invalidRows.find((r) => r.waybillNo === 'WB1009');
+    expect(invalidWb1009?.reason).toBe('Missing valid LM_Inscan_Date');
 
     // Verify zero DEL records leak through
     expect(result.records.some((r) => r.status.toUpperCase() === 'DEL')).toBe(false);
@@ -154,12 +158,12 @@ describe('Hardstop Check Engine', () => {
     expect(calculateAgeingDays('2026-12-28', referenceDate)).toBe(2);
   });
 
-  it('filters and sorts shipments accurately across search, status, location, ageing, and dates', () => {
+  it('filters and sorts shipments accurately across search, status, location, ageing, and LM_Inscan_Date', () => {
     const buffer = buildWorkbookBuffer([
       ['Waybill_No', 'Status', 'Location', 'LM_Inscan_Date', 'Last_Delivery_Attempt_Date', 'Consignee_Name', 'City'],
-      ['AWB-1', 'INWARD', 'Hub A', '2026-12-29', '', 'Alpha', 'Patna'],
-      ['AWB-2', 'UNDEL', 'Hub A', '2026-12-25', '2026-12-28', 'Beta', 'Patna'],
-      ['AWB-3', 'RTO', 'Hub B', '2026-12-20', '2026-12-24', 'Gamma', 'Gaya'],
+      ['AWB-1', 'INWARD', 'Hub A', '2026-12-29', '2026-12-20', 'Alpha', 'Patna'],
+      ['AWB-2', 'UNDEL', 'Hub A', '2026-12-28', '2026-12-30', 'Beta', 'Patna'],
+      ['AWB-3', 'RTO', 'Hub B', '2026-12-24', '2026-12-30', 'Gamma', 'Gaya'],
     ]);
 
     const parsed = parseHardstopWorkbookBuffer(buffer, 'filter_test.xlsx');
@@ -181,7 +185,7 @@ describe('Hardstop Check Engine', () => {
       status: 'UNDEL',
       location: 'Hub A',
       ageFilter: '2',
-      sortField: 'lastScanDate',
+      sortField: 'lmInscanDate',
       sortDirection: 'asc',
     });
     expect(hubA.map((r) => r.waybillNo)).toEqual(['AWB-2']);

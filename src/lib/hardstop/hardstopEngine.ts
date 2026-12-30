@@ -10,7 +10,6 @@ import type {
   HardstopProcessResult,
   HardstopShipmentRecord,
   InvalidHardstopRow,
-  LastScanSource,
 } from '@/types/hardstop';
 
 const MS_PER_DAY = 86_400_000;
@@ -23,15 +22,8 @@ export const HARDSTOP_FIELD_META: Array<{
 }> = [
   { field: 'waybillNo', label: 'Waybill No', required: true, expectedName: 'Waybill_No' },
   { field: 'status', label: 'Status', required: true, expectedName: 'Status' },
+  { field: 'lmInscanDate', label: 'LM Inscan Date', required: true, expectedName: 'LM_Inscan_Date' },
   { field: 'location', label: 'Location', required: false, expectedName: 'Location' },
-  { field: 'lastScanDate', label: 'Last Scan Date', required: false, expectedName: 'Last_Scan_Date' },
-  {
-    field: 'lastDeliveryAttemptDate',
-    label: 'Last Delivery Attempt Date',
-    required: false,
-    expectedName: 'Last_Delivery_Attempt_Date',
-  },
-  { field: 'lmInscanDate', label: 'LM Inscan Date', required: false, expectedName: 'LM_Inscan_Date' },
   { field: 'ageOfShipment', label: 'Age Of Shipment', required: false, expectedName: 'Age_Of_Shipment' },
   { field: 'consigneeName', label: 'Consignee Name', required: false, expectedName: 'Consignee_Name' },
   { field: 'city', label: 'City', required: false, expectedName: 'City' },
@@ -94,23 +86,6 @@ const HEADER_ALIASES: Record<HardstopField, string[]> = {
     'age',
     'age_days',
     'days',
-  ],
-  lastDeliveryAttemptDate: [
-    'last_delivery_attempt_date',
-    'last_attempt_date',
-    'delivery_attempt_date',
-    'last_delivery_attempt',
-    'last_attempt',
-    'attempt_date',
-    'latest_attempt_date',
-  ],
-  lastScanDate: [
-    'last_scan_date',
-    'last_scan',
-    'latest_scan_date',
-    'scan_date',
-    'last_updated_date',
-    'last_status_date',
   ],
   consigneeName: [
     'consignee_name',
@@ -189,7 +164,6 @@ export function detectHardstopColumns(headers: string[]): HardstopColumnMap {
       found = normalizedPairs.find((p) => {
         if (usedHeaders.has(p.raw) || !p.norm) return false;
         if (field === 'status' && p.norm.includes('date')) return false;
-        if (field === 'lastScanDate' && p.norm.includes('attempt')) return false;
         return aliases.some((alias) => alias.length >= 5 && p.norm.includes(alias));
       });
     }
@@ -390,23 +364,6 @@ function parseOptionalInt(value: unknown): number | null {
   return Math.max(0, Math.round(n));
 }
 
-function resolveLastScanDate(
-  explicitLastScanDate: string | null,
-  lastDeliveryAttemptDate: string | null,
-  lmInscanDate: string | null
-): { date: string | null; source: LastScanSource } {
-  if (explicitLastScanDate) {
-    return { date: explicitLastScanDate, source: 'last_scan_date' };
-  }
-  if (lastDeliveryAttemptDate) {
-    return { date: lastDeliveryAttemptDate, source: 'last_delivery_attempt_date' };
-  }
-  if (lmInscanDate) {
-    return { date: lmInscanDate, source: 'lm_inscan_date' };
-  }
-  return { date: null, source: 'missing' };
-}
-
 function scoreHeaderRow(cells: unknown[]): number {
   const nonEmpty = cells.map((c) => cleanText(c)).filter(Boolean);
   if (nonEmpty.length < 2) return 0;
@@ -414,8 +371,7 @@ function scoreHeaderRow(cells: unknown[]): number {
   let score = Object.keys(mapping).length;
   if (mapping.waybillNo) score += 3;
   if (mapping.status) score += 2;
-  if (mapping.lastDeliveryAttemptDate || mapping.lastScanDate) score += 2;
-  if (mapping.lmInscanDate) score += 1;
+  if (mapping.lmInscanDate) score += 3;
   return score;
 }
 
@@ -522,8 +478,8 @@ interface CandidateRow {
  * 1. Includes all shipment statuses.
  * 2. Excludes ONLY `DEL` status (exact match after trim + uppercase).
  * 3. Includes INWARD, OFD, UNDEL, RTO, and every other status.
- * 4. Resolves Last Scan Date (explicit Last_Scan_Date -> Last_Delivery_Attempt_Date -> LM_Inscan_Date).
- * 5. Removes duplicate Waybill_No records (keeps latest date, ties broken by later row).
+ * 4. Uses ONLY `LM_Inscan_Date` for ageing calculation (never Last Scan Date or Last Delivery Attempt Date).
+ * 5. Removes duplicate Waybill_No records (keeps latest LM_Inscan_Date, ties broken by DEL or later row).
  * 6. Computes dynamic ageing stats against referenceDate.
  */
 export function processHardstopRows(
@@ -534,6 +490,9 @@ export function processHardstopRows(
 ): HardstopProcessResult {
   if (!mapping.waybillNo) {
     throw new Error('Waybill_No column could not be detected. Please map it manually.');
+  }
+  if (!mapping.lmInscanDate) {
+    throw new Error('LM_Inscan_Date column could not be detected. Please map it manually.');
   }
 
   const invalidRows: InvalidHardstopRow[] = [];
@@ -561,24 +520,16 @@ export function processHardstopRows(
       return;
     }
 
-    const explicitLastScanDate = parseCalendarDate(readField(row, 'lastScanDate'));
-    const lastDeliveryAttemptDate = parseCalendarDate(readField(row, 'lastDeliveryAttemptDate'));
     const lmInscanDate = parseCalendarDate(readField(row, 'lmInscanDate'));
-    const { date: lastScanDate, source: lastScanSource } = resolveLastScanDate(
-      explicitLastScanDate,
-      lastDeliveryAttemptDate,
-      lmInscanDate
-    );
-
     const normalizedWaybill = waybillNo.toUpperCase();
 
-    // Even if a duplicate is DEL, record it so latest scan status takes precedence accurately.
-    if (normalizedStatus !== 'DEL' && !lastScanDate) {
+    // Non-DEL rows require a valid LM_Inscan_Date; Last Scan / Attempt dates are intentionally ignored.
+    if (normalizedStatus !== 'DEL' && !lmInscanDate) {
       invalidRows.push({
         row: sourceRow,
         waybillNo,
         status: normalizedStatus || 'UNSPECIFIED',
-        reason: 'Missing valid Last Scan Date / Last Delivery Attempt Date / LM Inscan Date',
+        reason: 'Missing valid LM_Inscan_Date',
       });
       return;
     }
@@ -586,16 +537,13 @@ export function processHardstopRows(
     const candidate: CandidateRow = {
       normalizedWaybill,
       normalizedStatus: normalizedStatus || 'UNSPECIFIED',
-      sortDate: lastScanDate ?? '',
+      sortDate: lmInscanDate ?? '',
       record: {
         id: `hs-${normalizedWaybill}`,
         waybillNo,
         status: normalizedStatus || 'UNSPECIFIED',
         location: cleanText(readField(row, 'location')),
         lmInscanDate,
-        lastDeliveryAttemptDate,
-        lastScanDate,
-        lastScanSource,
         reportedAge: parseOptionalInt(readField(row, 'ageOfShipment')),
         consigneeName: cleanText(readField(row, 'consigneeName')),
         city: cleanText(readField(row, 'city')),
@@ -608,7 +556,7 @@ export function processHardstopRows(
       byWaybill.set(normalizedWaybill, candidate);
     } else {
       duplicateCount += 1;
-      // Keep the row with the newer scan date; on ties, prefer DEL or later row in file.
+      // Keep the row with the newer LM_Inscan_Date; on ties, prefer DEL or later row in file.
       if (candidate.sortDate > existing.sortDate) {
         byWaybill.set(normalizedWaybill, candidate);
       } else if (candidate.sortDate === existing.sortDate) {
@@ -651,7 +599,7 @@ export function computeHardstopRecords(
   referenceDate: Date = new Date()
 ): ComputedHardstopRecord[] {
   return records.map((rec) => {
-    const ageingDays = calculateAgeingDays(rec.lastScanDate, referenceDate);
+    const ageingDays = calculateAgeingDays(rec.lmInscanDate, referenceDate);
     const hardstopStatus = ageingDays >= 2 ? 'Hardstop' : 'Normal';
     const ageBucket = getAgeBucket(ageingDays);
     return {
@@ -750,9 +698,9 @@ export function filterAndSortHardstopRecords(
         if (a.ageingDays !== b.ageingDays) return (a.ageingDays - b.ageingDays) * factor;
         return a.waybillNo.localeCompare(b.waybillNo);
       }
-      case 'lastScanDate': {
-        const da = a.lastScanDate ?? '';
-        const db = b.lastScanDate ?? '';
+      case 'lmInscanDate': {
+        const da = a.lmInscanDate ?? '';
+        const db = b.lmInscanDate ?? '';
         if (da !== db) return da.localeCompare(db) * factor;
         return a.waybillNo.localeCompare(b.waybillNo);
       }
@@ -766,19 +714,6 @@ export function filterAndSortHardstopRecords(
         return a.waybillNo.localeCompare(b.waybillNo) * factor;
     }
   });
-}
-
-export function getLastScanSourceLabel(source: LastScanSource): string {
-  switch (source) {
-    case 'last_scan_date':
-      return 'Last Scan';
-    case 'last_delivery_attempt_date':
-      return 'Last Attempt';
-    case 'lm_inscan_date':
-      return 'LM Inscan';
-    default:
-      return '—';
-  }
 }
 
 export function exportHardstopExcel(
@@ -799,10 +734,7 @@ export function exportHardstopExcel(
     'Waybill No': rec.waybillNo,
     Status: rec.status,
     Location: rec.location || '-',
-    'Last Scan Date': rec.lastScanDate ?? '-',
-    'Date Source': getLastScanSourceLabel(rec.lastScanSource),
     'LM Inscan Date': rec.lmInscanDate ?? '-',
-    'Last Delivery Attempt Date': rec.lastDeliveryAttemptDate ?? '-',
     'Ageing Days': rec.ageingDays,
     'Hardstop Status': rec.hardstopStatus,
     'Consignee Name': rec.consigneeName || '-',
@@ -815,23 +747,21 @@ export function exportHardstopExcel(
     { wch: 22 },
     { wch: 14 },
     { wch: 22 },
-    { wch: 15 },
-    { wch: 14 },
-    { wch: 15 },
-    { wch: 24 },
+    { wch: 16 },
     { wch: 13 },
     { wch: 16 },
     { wch: 26 },
     { wch: 18 },
   ];
   if (exportRows.length > 0) {
-    dataSheet['!autofilter'] = { ref: `A1:L${exportRows.length + 1}` };
+    dataSheet['!autofilter'] = { ref: `A1:I${exportRows.length + 1}` };
   }
 
   const summaryRows = [
     { Metric: 'Report', Value: 'HubVault Hardstop Check Export' },
     { Metric: 'Hub', Value: meta.hubName || 'All Hubs' },
     { Metric: 'Source Upload', Value: meta.fileName || '-' },
+    { Metric: 'Ageing Date Basis', Value: 'LM_Inscan_Date (only)' },
     { Metric: 'Ageing Calculated As Of', Value: refIso },
     { Metric: 'Active Filters', Value: meta.filterSummary || 'None (All Active Shipments)' },
     { Metric: 'Total Exported Shipments', Value: records.length },

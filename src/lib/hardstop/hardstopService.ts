@@ -123,12 +123,6 @@ function mapSupabaseShipment(row: Record<string, unknown>): HardstopShipmentReco
     status: String(row.status || 'UNSPECIFIED'),
     location: String(row.location || ''),
     lmInscanDate: row.lm_inscan_date ? String(row.lm_inscan_date).slice(0, 10) : null,
-    lastDeliveryAttemptDate: row.last_delivery_attempt_date
-      ? String(row.last_delivery_attempt_date).slice(0, 10)
-      : null,
-    lastScanDate: row.last_scan_date ? String(row.last_scan_date).slice(0, 10) : null,
-    lastScanSource:
-      (row.last_scan_source as HardstopShipmentRecord['lastScanSource']) || 'lm_inscan_date',
     reportedAge: row.reported_age == null ? null : Number(row.reported_age),
     consigneeName: String(row.consignee_name || ''),
     city: String(row.city || ''),
@@ -195,7 +189,7 @@ export async function loadHardstopBatch(
         .from('hardstop_shipments')
         .select('*')
         .eq('batch_id', batchId)
-        .order('last_scan_date', { ascending: true })
+        .order('lm_inscan_date', { ascending: true })
         .range(offset, offset + PAGE_SIZE - 1);
 
       if (pageError || !page) {
@@ -281,9 +275,9 @@ export async function saveHardstopUpload(params: {
             status: rec.status,
             location: rec.location,
             lm_inscan_date: rec.lmInscanDate,
-            last_delivery_attempt_date: rec.lastDeliveryAttemptDate,
-            last_scan_date: rec.lastScanDate,
-            last_scan_source: rec.lastScanSource,
+            last_delivery_attempt_date: null,
+            last_scan_date: rec.lmInscanDate,
+            last_scan_source: 'lm_inscan_date',
             reported_age: rec.reportedAge,
             consignee_name: rec.consigneeName,
             city: rec.city,

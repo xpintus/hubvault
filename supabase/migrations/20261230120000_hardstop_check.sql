@@ -31,11 +31,11 @@ CREATE TABLE IF NOT EXISTS public.hardstop_shipments (
   waybill_normalized text NOT NULL,
   status text NOT NULL DEFAULT 'UNSPECIFIED',
   location text NOT NULL DEFAULT '',
-  lm_inscan_date date,
+  lm_inscan_date date NOT NULL,
   last_delivery_attempt_date date,
-  last_scan_date date NOT NULL,
+  last_scan_date date,
   last_scan_source text NOT NULL DEFAULT 'lm_inscan_date'
-    CHECK (last_scan_source IN ('last_scan_date', 'last_delivery_attempt_date', 'lm_inscan_date', 'missing')),
+    CHECK (last_scan_source IN ('lm_inscan_date', 'missing')),
   reported_age integer,
   consignee_name text NOT NULL DEFAULT '',
   city text NOT NULL DEFAULT '',
@@ -53,8 +53,8 @@ CREATE INDEX IF NOT EXISTS idx_hardstop_shipments_batch
 CREATE INDEX IF NOT EXISTS idx_hardstop_shipments_hub_status
   ON public.hardstop_shipments (hub_id, status);
 
-CREATE INDEX IF NOT EXISTS idx_hardstop_shipments_last_scan_date
-  ON public.hardstop_shipments (batch_id, last_scan_date);
+CREATE INDEX IF NOT EXISTS idx_hardstop_shipments_lm_inscan_date
+  ON public.hardstop_shipments (batch_id, lm_inscan_date);
 
 -- Normalize waybill before insert/update
 CREATE OR REPLACE FUNCTION public.normalize_hardstop_waybill()

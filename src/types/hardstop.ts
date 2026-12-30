@@ -4,18 +4,10 @@ export type HardstopField =
   | 'location'
   | 'lmInscanDate'
   | 'ageOfShipment'
-  | 'lastDeliveryAttemptDate'
-  | 'lastScanDate'
   | 'consigneeName'
   | 'city';
 
 export type HardstopColumnMap = Partial<Record<HardstopField, string>>;
-
-export type LastScanSource =
-  | 'last_scan_date'
-  | 'last_delivery_attempt_date'
-  | 'lm_inscan_date'
-  | 'missing';
 
 export type HardstopStatus = 'Normal' | 'Hardstop';
 
@@ -26,10 +18,7 @@ export interface HardstopShipmentRecord {
   waybillNo: string;
   status: string;
   location: string;
-  lmInscanDate: string | null; // YYYY-MM-DD calendar date
-  lastDeliveryAttemptDate: string | null; // YYYY-MM-DD calendar date
-  lastScanDate: string | null; // YYYY-MM-DD calendar date (resolved)
-  lastScanSource: LastScanSource;
+  lmInscanDate: string | null; // YYYY-MM-DD calendar date — ONLY date used for ageing
   reportedAge: number | null;
   consigneeName: string;
   city: string;
@@ -114,7 +103,7 @@ export type HardstopAgeFilter =
   | '4+';
 
 export type HardstopSortField =
-  | 'lastScanDate'
+  | 'lmInscanDate'
   | 'ageingDays'
   | 'waybillNo'
   | 'status';

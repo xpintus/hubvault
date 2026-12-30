@@ -41,7 +41,6 @@ import {
   exportHardstopExcel,
   filterAndSortHardstopRecords,
   formatDisplayDate,
-  getLastScanSourceLabel,
   getTodayISODate,
   HARDSTOP_FIELD_META,
   parseHardstopExcelFile,
@@ -284,14 +283,8 @@ export default function HardstopCheck() {
       setUploadError('Please map the Waybill_No column.');
       return;
     }
-    if (
-      !columnMapping.lastScanDate &&
-      !columnMapping.lastDeliveryAttemptDate &&
-      !columnMapping.lmInscanDate
-    ) {
-      setUploadError(
-        'Please map at least one date column (Last Delivery Attempt Date, Last Scan Date, or LM Inscan Date).'
-      );
+    if (!columnMapping.lmInscanDate) {
+      setUploadError('Please map the LM_Inscan_Date column.');
       return;
     }
 
@@ -421,7 +414,7 @@ export default function HardstopCheck() {
       return {
         ...prev,
         sortField: field,
-        sortDirection: field === 'ageingDays' ? 'desc' : field === 'lastScanDate' ? 'asc' : 'asc',
+        sortDirection: field === 'ageingDays' ? 'desc' : field === 'lmInscanDate' ? 'asc' : 'asc',
       };
     });
   };
@@ -453,13 +446,7 @@ export default function HardstopCheck() {
     if (!pendingParsed) return [];
     const missing: string[] = [];
     if (!columnMapping.waybillNo) missing.push('Waybill_No');
-    if (
-      !columnMapping.lastScanDate &&
-      !columnMapping.lastDeliveryAttemptDate &&
-      !columnMapping.lmInscanDate
-    ) {
-      missing.push('Last Scan / Attempt / LM Inscan Date');
-    }
+    if (!columnMapping.lmInscanDate) missing.push('LM_Inscan_Date');
     return missing;
   }, [pendingParsed, columnMapping]);
 
@@ -645,7 +632,6 @@ export default function HardstopCheck() {
               'Location',
               'LM_Inscan_Date',
               'Age_Of_Shipment',
-              'Last_Delivery_Attempt_Date',
               'Consignee_Name',
               'City',
             ].map((col) => (
@@ -682,9 +668,9 @@ export default function HardstopCheck() {
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
-              <p className="text-xs font-bold text-[#101D36]">Smart Ageing Fallback</p>
+              <p className="text-xs font-bold text-[#101D36]">LM Inscan Date Ageing</p>
               <p className="mt-1 text-[11px] text-slate-600">
-                Uses Last Scan Date (or Last Delivery Attempt Date), falling back to LM Inscan Date.
+                Ageing is calculated exclusively from <strong className="text-slate-800">LM_Inscan_Date</strong> and today&apos;s date.
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
@@ -964,8 +950,8 @@ export default function HardstopCheck() {
                   >
                     <option value="ageingDays:desc">Ageing: High to Low</option>
                     <option value="ageingDays:asc">Ageing: Low to High</option>
-                    <option value="lastScanDate:asc">Last Scan Date: Oldest First</option>
-                    <option value="lastScanDate:desc">Last Scan Date: Newest First</option>
+                    <option value="lmInscanDate:asc">LM Inscan Date: Oldest First</option>
+                    <option value="lmInscanDate:desc">LM Inscan Date: Newest First</option>
                     <option value="waybillNo:asc">Waybill No: A–Z</option>
                     <option value="status:asc">Status: A–Z</option>
                   </select>
@@ -1047,14 +1033,14 @@ export default function HardstopCheck() {
                     <th className="px-4 py-3.5">
                       <button
                         type="button"
-                        onClick={() => toggleSort('lastScanDate')}
+                        onClick={() => toggleSort('lmInscanDate')}
                         className="inline-flex items-center gap-1 hover:text-[#101D36]"
                       >
-                        Last Scan Date
+                        LM Inscan Date
                         <ArrowUpDown
                           className={clsx(
                             'h-3 w-3',
-                            filters.sortField === 'lastScanDate' && 'text-[#101D36]'
+                            filters.sortField === 'lmInscanDate' && 'text-[#101D36]'
                           )}
                         />
                       </button>
@@ -1115,14 +1101,9 @@ export default function HardstopCheck() {
                           {rec.location || '—'}
                         </td>
                         <td className="px-4 py-3.5">
-                          <div className="flex flex-col">
-                            <span className="font-semibold text-slate-800">
-                              {formatDisplayDate(rec.lastScanDate)}
-                            </span>
-                            <span className="text-[10px] font-medium text-slate-400">
-                              {getLastScanSourceLabel(rec.lastScanSource)}
-                            </span>
-                          </div>
+                          <span className="font-semibold text-slate-800">
+                            {formatDisplayDate(rec.lmInscanDate)}
+                          </span>
                         </td>
                         <td className="px-4 py-3.5 text-center">
                           <span
@@ -1237,9 +1218,9 @@ export default function HardstopCheck() {
                         </p>
                       </div>
                       <div>
-                        <p className="text-[10px] font-semibold uppercase text-slate-400">Last Scan</p>
+                        <p className="text-[10px] font-semibold uppercase text-slate-400">LM Inscan Date</p>
                         <p className="mt-0.5 font-semibold text-slate-800">
-                          {formatDisplayDate(rec.lastScanDate)}
+                          {formatDisplayDate(rec.lmInscanDate)}
                         </p>
                       </div>
                       <div>
@@ -1449,11 +1430,11 @@ export default function HardstopCheck() {
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] text-slate-600">
-              <strong className="text-[#101D36]">Calculation Rule:</strong> Last Scan Date uses{' '}
-              <code>Last_Scan_Date</code> → <code>Last_Delivery_Attempt_Date</code> →{' '}
-              <code>LM_Inscan_Date</code> fallback. Ageing updates automatically from today&apos;s date (
-              {formatDisplayDate(todayIso)}). Only <strong>DEL</strong> status is excluded; INWARD, OFD,
-              UNDEL, RTO &amp; all other statuses are included.
+              <strong className="text-[#101D36]">Calculation Rule:</strong> Ageing is calculated
+              exclusively from <code>LM_Inscan_Date</code> and today&apos;s date (
+              {formatDisplayDate(todayIso)}). Last Scan Date and Last Delivery Attempt Date are not
+              used. Only <strong>DEL</strong> status is excluded; INWARD, OFD, UNDEL, RTO &amp; all
+              other statuses are included.
             </div>
           </div>
         )}
