@@ -1,4 +1,4 @@
-import { BarChart3, Mail, PackageCheck, PackageX, Truck } from 'lucide-react';
+import { BarChart3, Mail, PackageCheck, PackageX, ShieldAlert, Truck } from 'lucide-react';
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { clsx } from 'clsx';
 import { useHub } from '@/lib/hubContext';
@@ -40,6 +40,13 @@ const OPERATION_TABS = [
     icon: Mail,
     match: '/operations/rto-pre-alert-mail',
   },
+  {
+    to: '/operations/hardstop-check',
+    label: 'Hardstop Check',
+    description: 'Monitor aged & hardstop shipments',
+    icon: ShieldAlert,
+    match: '/operations/hardstop-check',
+  },
 ];
 
 export default function HubOperationsLayout() {
@@ -61,7 +68,7 @@ export default function HubOperationsLayout() {
           </span>
         </div>
 
-        <nav className="grid gap-2 p-2 sm:grid-cols-2 xl:grid-cols-5">
+        <nav className="grid gap-2 p-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {OPERATION_TABS.map((tab) => {
             const Icon = tab.icon;
             return (

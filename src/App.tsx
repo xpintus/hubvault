@@ -66,6 +66,7 @@ const DRSPerformanceReport = lazy(() => import('@/pages/operations/drs/DRSPerfor
 const RTOBulkUpload = lazy(() => import('@/pages/operations/rto/RTOBulkUpload'));
 const RTOPreAlertMail = lazy(() => import('@/pages/operations/rto/RTOPreAlertMail'));
 const RouteLoadDistributor = lazy(() => import('@/pages/operations/RouteLoadDistributor'));
+const HardstopCheck = lazy(() => import('@/pages/operations/hardstop/HardstopCheck'));
 const HubOperationsLayout = lazy(() => import('@/pages/operations/HubOperationsLayout'));
 
 function ProtectedRoutes() {
@@ -256,6 +257,14 @@ export default function App() {
                             element={
                               <Suspense fallback={<FullPageSpinner message="Loading Route Load Distributor…" />}>
                                 <RouteLoadDistributor />
+                              </Suspense>
+                            }
+                          />
+                          <Route
+                            path="/operations/hardstop-check"
+                            element={
+                              <Suspense fallback={<FullPageSpinner message="Loading Hardstop Check…" />}>
+                                <HardstopCheck />
                               </Suspense>
                             }
                           />
