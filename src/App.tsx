@@ -1,3 +1,4 @@
+import AnalyticsTracker from '@/components/AnalyticsTracker';
 import AppLayout from '@/components/AppLayout';
 import PublicLayout from '@/components/PublicLayout';
 import { FullPageSpinner } from '@/components/ui/primitives';
@@ -117,6 +118,7 @@ export default function App() {
                 <SyncProvider>
                   {isCleanPublicSeoUrl ? (
                     <BrowserRouter>
+                      <AnalyticsTracker routerType="browser" />
                       <Routes>
                         <Route element={<PublicLayout />}>
                           <Route path="/buy-hubvault" element={<Navigate to="/trial-signup" replace />} />
@@ -138,6 +140,7 @@ export default function App() {
                     </BrowserRouter>
                   ) : (
                     <HashRouter>
+                      <AnalyticsTracker routerType="hash" />
                       <Routes>
                         {/* Public routes */}
                         <Route element={<PublicLayout />}>
